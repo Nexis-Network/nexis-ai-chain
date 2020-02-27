@@ -1,5 +1,5 @@
 use sp_core::{Pair, Public, sr25519};
-use experimental_node_runtime::{
+use nexis_blockchain_runtime::{
 	AccountId, AuraConfig, BalancesConfig, GenesisConfig, GrandpaConfig,
 	SudoConfig, IndicesConfig, SystemConfig, WASM_BINARY, Signature
 };
