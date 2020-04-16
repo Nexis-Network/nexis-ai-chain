@@ -1,5 +1,7 @@
 # Nexis Blockchain
 
+<img align="right" width="320" src="docs/static/web3 foundation_grants_badge_black.svg" alt="Funded by the web3 foundation">
+
 Nexis Network is a TEE-Blockchain hybrid architecture implementing Confidential Contract. This repo
 includes:
 
