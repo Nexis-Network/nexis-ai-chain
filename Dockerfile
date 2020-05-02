@@ -39,8 +39,7 @@ WORKDIR /root
 
 # ====== download Nexis ======
 
-# RUN git clone https://github.com/Nexis-Network/nexis-blockchain.git
-# RUN cd nexis-blockclchain && git submodule update --init
+# RUN git clone --recursive https://github.com/Nexis-Network/nexis-blockchain.git
 
 # ====== download Nexis ======
 RUN mkdir nexis-blockchain
