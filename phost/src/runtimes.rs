@@ -55,3 +55,30 @@ impl System for NexisNodeRuntime {
 impl Balances for NexisNodeRuntime {
     type Balance = u128;
 }
+
+pub mod grandpa {
+    use super::NexisNodeRuntime;
+    use codec::Encode;
+    use subxt::{module, Store, system::{System, SystemEventsDecoder}};
+    use core::marker::PhantomData;
+    use pallet_grandpa::fg_primitives::SetId;
+
+    #[module]
+    pub trait Grandpa: System {}
+    impl Grandpa for NexisNodeRuntime {}
+
+    #[derive(Clone, Debug, Eq, PartialEq, Store, Encode)]
+    pub struct CurrentSetIdStore<T: Grandpa> {
+        #[store(returns = SetId)]
+        /// Runtime marker.
+        pub _runtime: PhantomData<T>,
+    }
+
+    impl<T: Grandpa> CurrentSetIdStore<T> {
+        pub fn new() -> Self {
+            Self {
+                _runtime: Default::default()
+            }
+        }
+    }
+}
