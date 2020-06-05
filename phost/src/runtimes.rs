@@ -46,7 +46,7 @@ impl System for NexisNodeRuntime {
     type Hash = Hash;
     type Hashing = BlakeTwo256;
     type AccountId = AccountId;
-    type Address = Self::AccountId;
+    type Address = pallet_indices::address::Address<Self::AccountId, u32>;
     type Header = Header;
     type Extrinsic = OpaqueExtrinsic;
     type AccountData = AccountData<<Self as Balances>::Balance>;
@@ -55,6 +55,8 @@ impl System for NexisNodeRuntime {
 impl Balances for NexisNodeRuntime {
     type Balance = u128;
 }
+
+impl nexis::NexisModule for NexisNodeRuntime {}
 
 pub mod grandpa {
     use super::NexisNodeRuntime;
@@ -80,5 +82,32 @@ pub mod grandpa {
                 _runtime: Default::default()
             }
         }
+    }
+}
+
+pub mod nexis {
+    use codec::Encode;
+    use subxt::{module, Call, system::{System, SystemEventsDecoder}, balances::{Balances, BalancesEventsDecoder}};
+    use core::marker::PhantomData;
+
+    /// The subset of the `pallet_nexis::Trait` that a client must implement.
+    #[module]
+    pub trait NexisModule: System + Balances {}
+
+    /// The call to transfer_to_tee
+    #[derive(Clone, Debug, PartialEq, Call, Encode)]
+    pub struct TransferToTeeCall<T: NexisModule> {
+        /// The amount will transfer to tee account
+        #[codec(compact)]
+        pub amount: <T as Balances>::Balance,
+    }
+
+    /// The call to transfer_to_chain
+    #[derive(Clone, Debug, PartialEq, Call, Encode)]
+    pub struct TransferToChainCall<T: NexisModule> {
+        /// Runtime marker
+        pub _runtime: PhantomData<T>,
+        /// The transfer transaction data, SCALA encoded
+        pub data: Vec<u8>,
     }
 }
