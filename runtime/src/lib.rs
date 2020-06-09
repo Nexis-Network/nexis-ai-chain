@@ -731,6 +731,7 @@ impl pallet_vesting::Trait for Runtime {
 
 impl pallet_nexis::Trait for Runtime {
 	type Event = Event;
+	type Currency = Balances;
 }
 
 construct_runtime!(
