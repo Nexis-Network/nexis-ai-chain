@@ -47,8 +47,7 @@ ADD . nexis-blockchain
 
 # ====== build nexis ======
 
-RUN cd nexis-blockchain/node && PATH="$PATH:$HOME/.cargo/bin" bash ./scripts/console.sh wrap-build
-RUN cd nexis-blockchain/phost && PATH="$PATH:$HOME/.cargo/bin" bash ./scripts/console.sh build --release
+RUN cd nexis-blockchain && PATH="$PATH:$HOME/.cargo/bin" cargo build --release
 RUN cd nexis-blockchain/pruntime && PATH="$PATH:$HOME/.cargo/bin" SGX_SDK="/opt/sgxsdk" SGX_MODE=SW make
 
 # ====== clean up ======

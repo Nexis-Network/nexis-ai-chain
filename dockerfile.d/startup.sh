@@ -3,9 +3,9 @@
 nginx
 
 echo "----------- starting blockchain ----------"
-cd /root/nexis-blockchain/node && bash ./scripts/console.sh purge
-cd /root/nexis-blockchain/node && bash ./scripts/console.sh start alice  > /root/alice.out 2>&1 &
-cd /root/nexis-blockchain/node && bash ./scripts/console.sh start bob > /root/bob.out 2>&1 &
+cd /root/nexis-blockchain && bash ./scripts/console.sh purge
+cd /root/nexis-blockchain && bash ./scripts/console.sh start alice  > /root/alice.out 2>&1 &
+cd /root/nexis-blockchain && bash ./scripts/console.sh start bob > /root/bob.out 2>&1 &
 
 echo "----------- starting pruntime ----------"
 source /opt/sgxsdk/environment
@@ -18,6 +18,6 @@ if [ ! -f "/tmp/alice/chains/local_testnet/genesis-info.txt" ]; then
 fi
 
 echo "----------- starting phost -------------"
-cd /root/nexis-blockchain/phost && ./target/release/phost > /root/phost.out 2>&1 &
+cd /root/nexis-blockchain && ./target/release/phost > /root/phost.out 2>&1 &
 
 tail -f /root/alice.out /root/bob.out /root/pruntime.out /root/phost.out
