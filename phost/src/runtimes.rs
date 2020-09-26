@@ -34,7 +34,10 @@ use subxt::{
     contracts::Contracts,
     sudo::Sudo,
     system::System,
-    Runtime
+    session::Session,
+    staking::Staking,
+    Runtime,
+    BasicSessionKeys
 };
 
 /// NexisNode concrete type definitions compatible with those for kusama, v0.7
@@ -45,6 +48,8 @@ use subxt::{
 /// Also the contracts module is not part of the kusama runtime.
 #[derive(Debug, Clone, Eq, PartialEq)]
 pub struct NexisNodeRuntime;
+
+impl Staking for NexisNodeRuntime {}
 
 impl Runtime for NexisNodeRuntime {
     type Signature = MultiSignature;
@@ -70,6 +75,11 @@ impl Balances for NexisNodeRuntime {
 impl Contracts for NexisNodeRuntime {}
 
 impl Sudo for NexisNodeRuntime {}
+
+impl Session for NexisNodeRuntime {
+    type ValidatorId = <Self as System>::AccountId;
+    type Keys = BasicSessionKeys;
+}
 
 impl nexis::NexisModule for NexisNodeRuntime {}
 
