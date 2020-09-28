@@ -45,7 +45,7 @@ ADD . nexis-blockchain
 # ====== build nexis ======
 
 RUN cd nexis-blockchain && PATH="$PATH:$HOME/.cargo/bin" cargo build --release
-RUN cd nexis-blockchain/pruntime && PATH="$PATH:$HOME/.cargo/bin" SGX_SDK="/opt/sgxsdk" SGX_MODE=SW make
+RUN cd nexis-blockchain/pruntime && PATH="$PATH:$HOME/.cargo/bin" SGX_SDK="/opt/sgxsdk" SGX_MODE=HW make
 
 # ====== clean up ======
 
@@ -53,8 +53,11 @@ ADD dockerfile.d/cleanup.sh .
 RUN bash cleanup.sh
 
 # ====== start nexis ======
-ADD dockerfile.d/startup.sh .
+ADD dockerfile.d/startup.hw.sh ./startup.sh
 ADD dockerfile.d/api.nginx.conf /etc/nginx/sites-enabled/default
 CMD bash ./startup.sh
 
 EXPOSE 8080
+EXPOSE 9933
+EXPOSE 9944
+EXPOSE 30333
