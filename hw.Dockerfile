@@ -47,10 +47,20 @@ ADD . nexis-blockchain
 RUN cd nexis-blockchain && PATH="$PATH:$HOME/.cargo/bin" cargo build --release
 RUN cd nexis-blockchain/pruntime && PATH="$PATH:$HOME/.cargo/bin" SGX_SDK="/opt/sgxsdk" SGX_MODE=HW make
 
+# ====== copy compiled ======
+
+RUN mkdir prebuilt
+RUN cp nexis-blockchain/target/release/phost prebuilt
+RUN cp nexis-blockchain/target/release/nexis-node prebuilt
+RUN cp nexis-blockchain/pruntime/bin/app prebuilt
+RUN cp nexis-blockchain/pruntime/bin/enclave.signed.so prebuilt
+RUN cp nexis-blockchain/pruntime/bin/Rocket.toml prebuilt
+
 # ====== clean up ======
 
 ADD dockerfile.d/cleanup.sh .
 RUN bash cleanup.sh
+RUN rm -rf nexis-blockchain
 
 # ====== start nexis ======
 ADD dockerfile.d/startup.hw.sh ./startup.sh
