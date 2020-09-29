@@ -44,10 +44,10 @@ ADD . nexis-blockchain
 
 # ====== build nexis ======
 
+RUN cd nexis-blockchain && PATH="$PATH:$HOME/.cargo/bin" cargo build --release
+
 ARG SGX_SPID=''
 ARG SGX_IAS_API_KEY=''
-
-RUN cd nexis-blockchain && PATH="$PATH:$HOME/.cargo/bin" cargo build --release
 RUN cd nexis-blockchain/pruntime && PATH="$PATH:$HOME/.cargo/bin" SGX_SDK="/opt/sgxsdk" SGX_MODE=SW make
 
 # ====== copy compiled ======
