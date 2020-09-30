@@ -1,12 +1,12 @@
 {
-  "name": "Nexis PoC-2",
-  "id": "nexis_poc_2",
+  "name": "Nexis PoC-3",
+  "id": "nexis_poc_3",
   "chainType": "Live",
   "bootNodes": [
-      "/dns4/poc2-1.nexis.network/tcp/31333/p2p/12D3KooWFKMgePf28263EKSkmuJHSu36vBEkzQa1ddWGJr7o1wMV",
-      "/dns4/poc2-2.nexis.network/tcp/32333/p2p/12D3KooWJaRHcftjzNDwQV2C83cZJZZX5jjUzZCsuWbfSowGKD1q",
-      "/dns4/poc2-2.nexis.network/tcp/33333/p2p/12D3KooWKkHx8iAsyaymgWHB17AHsBzH7LoXeCKNtFForWQYVp5W",
-      "/dns4/poc2-2.nexis.network/tcp/34333/p2p/12D3KooWE8EHqGKRiNV6uF7kwDGaSsTj8CoFuhUmkTiyydHdUDkk"
+      "/dns4/poc3-1.nexis.network/tcp/31333/p2p/12D3KooWF1G6KTZqkHdhymmGKPWLpsoghxge5ySxmWYujrXywrXr",
+      "/dns4/poc3-2.nexis.network/tcp/32333/p2p/12D3KooWDsHCQmzEuDeQMbamHpV4sWpivd8P1s3wyZt87L28kjep",
+      "/dns4/poc3-2.nexis.network/tcp/33333/p2p/12D3KooW9s87y3Pb2jbxEkVm7Sxi4ELurjvBF9sPaNMAbHQSEWkf",
+      "/dns4/poc3-2.nexis.network/tcp/34333/p2p/12D3KooWEYw1KWCVmRVhHtLNrbGcVTM2nnBxhRzzhwqkSDDbGFCe"
   ],
   "telemetryEndpoints": [
     [
