@@ -1,7 +1,7 @@
 [package]
 name = "nexis-node"
 version = "2.0.0"
-authors = ["Jasl"]
+authors = ["Nexis Network"]
 description = "Nexis Substrate Node"
 build = "build.rs"
 edition = "2018"
