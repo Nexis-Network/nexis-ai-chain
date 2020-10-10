@@ -159,10 +159,19 @@ pub mod nexis {
     }
 
     #[derive(Clone, Debug, Eq, PartialEq, Store, Encode)]
-    pub struct SequenceStore<T: NexisModule> {
-        #[store(returns = u32)]
+    pub struct IngressSequenceStore<T: NexisModule> {
+        #[store(returns = u64)]
         /// Runtime marker.
         pub _runtime: PhantomData<T>,
+        pub contract_id: u32,
+    }
+    impl<T: NexisModule> IngressSequenceStore<T> {
+        pub fn new(contract_id: u32) -> Self {
+            Self {
+                _runtime: Default::default(),
+                contract_id,
+            }
+        }
     }
 
     /// The call to transfer_to_chain
@@ -174,11 +183,4 @@ pub mod nexis {
         pub data: Vec<u8>,
     }
 
-    impl<T: NexisModule> SequenceStore<T> {
-        pub fn new() -> Self {
-            Self {
-                _runtime: Default::default()
-            }
-        }
-    }
 }
