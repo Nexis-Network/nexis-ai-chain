@@ -209,11 +209,11 @@ fn test_force_register_worker() {
 #[test]
 fn test_mine() {
 	new_test_ext().execute_with(|| {
-		assert_noop!(NexisModule::start_mine(Origin::signed(1)), Error::<Test>::ControllerNotFound);
-		assert_noop!(NexisModule::stop_mine(Origin::signed(1)), Error::<Test>::ControllerNotFound);
+		assert_noop!(NexisModule::start_mining_intention(Origin::signed(1)), Error::<Test>::ControllerNotFound);
+		assert_noop!(NexisModule::stop_mining_intention(Origin::signed(1)), Error::<Test>::ControllerNotFound);
 		assert_ok!(NexisModule::set_stash(Origin::signed(1), 1));
-		assert_ok!(NexisModule::start_mine(Origin::signed(1)));
-		assert_ok!(NexisModule::stop_mine(Origin::signed(1)));
+		assert_ok!(NexisModule::start_mining_intention(Origin::signed(1)));
+		assert_ok!(NexisModule::stop_mining_intention(Origin::signed(1)));
 	});
 }
 
@@ -245,6 +245,75 @@ fn test_transfer() {
 		assert_ok!(NexisModule::transfer_to_chain(Origin::signed(1), data.encode()));
 		// check balance
 		assert_eq!(10, Balances::free_balance(2));
+	});
+}
+
+use crate::types::HeartbeatData;
+use codec::Decode;
+
+#[test]
+fn test_heartbeat() {
+	new_test_ext().execute_with(|| {
+		let machine_id = hex!["f59715bec175f87ae09ffdd51528da56"].to_vec();
+		let pubkey = hex!["02effbf21d3b4b00cc25b19ab2accaa9db7942b16c9c5d3f3705b829b41d8ab881"].to_vec();
+
+		System::set_block_number(1);
+		assert_ok!(NexisModule::set_stash(Origin::signed(1), 2));
+		assert_ok!(NexisModule::force_register_worker(RawOrigin::Root.into(), 1, machine_id, pubkey));
+
+		let encoded_heartbeat_data = "djkAAAUB/6kP4m8OHyYl/WTZG7ygK+PU2DgLwsSpBxqhuLQPvopaTYQ4GKRpCj4GVaOkW18tT/PdmtXA7sv2bCv0L8fH/gE=";
+		let heartbeat_data: Vec<u8> = match base64::decode(encoded_heartbeat_data) {
+			Ok(x) => x,
+			Err(_) => panic!("decode encoded_heartbeat_data failed")
+		};
+
+		assert_ok!(NexisModule::heartbeat(Origin::signed(2), heartbeat_data));
+	});
+}
+
+#[test]
+fn test_heartbeat_offline() {
+	new_test_ext().execute_with(|| {
+		System::set_block_number(1);
+		for _ in 0..10 {
+			NexisModule::add_heartbeat(&1);
+		}
+		NexisModule::add_heartbeat(&2);
+		assert_eq!(NexisModule::heartbeats(1), 10);
+		assert_eq!(NexisModule::heartbeats(2), 1);
+		assert_eq!(NexisModule::max_heartbeats(), 10);
+		// Account 2 is offline because it's lower than threshold (2.6) and 1/4 max (2.5)
+		assert_eq!(NexisModule::offline_accounts(), [2]);
+		// Account 2 is marked as offline
+		assert_ok!(NexisModule::dbg_next_round(RawOrigin::Root.into()));
+		assert_eq!(events().as_slice(), [
+			TestEvent::nexis(RawEvent::Offline(2))
+		]);
+	});
+}
+
+#[test]
+fn test_mark_violation() {
+	new_test_ext().execute_with(|| {
+		System::set_block_number(1);
+		assert_ok!(NexisModule::set_stash(Origin::signed(1), 2));
+		assert_ok!(NexisModule::force_register_worker(RawOrigin::Root.into(), 1, vec![0], vec![1]));
+		assert_ok!(NexisModule::start_mining_intention(Origin::signed(2)));  // called by controller
+		assert_ok!(NexisModule::dbg_next_round(RawOrigin::Root.into()));
+		assert_eq!(events().as_slice(), [
+			TestEvent::nexis(RawEvent::WorkerRegistered(1, vec![0]))
+		]);
+
+		System::set_block_number(100);
+		assert_ok!(NexisModule::dbg_mark_violation(RawOrigin::Root.into(), 1));
+		assert_ok!(NexisModule::dbg_next_round(RawOrigin::Root.into()));
+		// The worker should get 99 blocks * 100 score credits.
+		assert_eq!(NexisModule::credits(1), 9900);
+		assert_eq!(events().as_slice(), [
+			TestEvent::nexis(RawEvent::GotCredits(1, 9900, 9900)),
+			TestEvent::nexis(RawEvent::Slash(1, 0, 0)),
+			TestEvent::nexis(RawEvent::MiningStateUpdated(vec![1]))
+		]);
 	});
 }
 
