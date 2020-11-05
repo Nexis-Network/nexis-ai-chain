@@ -1,12 +1,11 @@
 [package]
-authors = ['Nexis.network']
+authors = ['Nexis Network']
 edition = '2018'
 name = 'pallet-nexis'
 version = "2.0.0"
 license = "Apache 2.0"
-homepage = "https://substrate.dev"
-repository = "https://github.com/paritytech/substrate/"
-description = "FRAME pallet template"
+homepage = "https://nexis.network/"
+repository = "https://github.com/Nexis-Network/nexis-blockchain"
 
 [package.metadata.docs.rs]
 targets = ["x86_64-unknown-linux-gnu"]
