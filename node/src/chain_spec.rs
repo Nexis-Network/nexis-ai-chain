@@ -469,7 +469,7 @@ pub fn nexis_testnet_local_config() -> ChainSpec {
 
 	ChainSpec::from_genesis(
 		"Nexis PoC-3",
-		"nexis_poc_3",
+		"nexis_poc_3a",
 		ChainType::Local,
 		nexis_testnet_config_genesis,
 		boot_nodes,
