@@ -81,7 +81,9 @@ impl Session for NexisNodeRuntime {
     type Keys = BasicSessionKeys;
 }
 
-impl nexis::NexisModule for NexisNodeRuntime {}
+impl nexis::NexisModule for NexisNodeRuntime {
+    type BlockRewardInfo = nexis_types::BlockRewardInfo;
+}
 
 pub mod grandpa {
     use super::NexisNodeRuntime;
@@ -111,13 +113,20 @@ pub mod grandpa {
 }
 
 pub mod nexis {
-    use codec::Encode;
-    use subxt::{module, Call, Store, system::{System, SystemEventsDecoder}, balances::{Balances, BalancesEventsDecoder}};
+    use codec::{Encode, Decode};
+    use subxt::{
+        module, Call, Store,
+        system::{System, SystemEventsDecoder},
+        balances::{Balances, BalancesEventsDecoder}
+    };
     use core::marker::PhantomData;
 
     /// The subset of the `pallet_nexis::Trait` that a client must implement.
     #[module]
-    pub trait NexisModule: System + Balances {}
+    pub trait NexisModule: System + Balances {
+        // Define the additional types used in pallet events
+        type BlockRewardInfo: Encode + Decode + PartialEq + Eq + Default + Send + Sync + 'static;
+    }
 
     #[derive(Clone, Debug, PartialEq, Call, Encode)]
     pub struct PushCommandCall<T: NexisModule> {
