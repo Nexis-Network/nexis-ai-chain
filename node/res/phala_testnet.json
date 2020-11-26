@@ -2,7 +2,12 @@
   "name": "Nexis PoC-3",
   "id": "nexis_poc_3a",
   "chainType": "Local",
-  "bootNodes": [],
+  "bootNodes": [
+    "/dns/poc3a-2.nexis.network/tcp/31333/p2p/12D3KooWJYxid8MMaHc33Cfu3oNaoezGjDHokvNohUR5HauRxgUK",
+    "/dns/poc3a-2.nexis.network/tcp/32333/p2p/12D3KooWDQNTcsJN6wRhzuHVD4EEBAjULC6Jntrm9cdwcdcyysyQ",
+    "/dns/poc3a-2.nexis.network/tcp/33333/p2p/12D3KooWFK6jWTh4jyRQcnag3jWDDrXuAX7LQyS2Nwx5F1W8hte8",
+    "/dns/poc3a-2.nexis.network/tcp/34333/p2p/12D3KooWA9Y725C2F547ouioFqrv5sw9NSSshqAo4aFKtGRGa59H"
+  ],
   "telemetryEndpoints": [
     [
       "/dns/telemetry.polkadot.io/tcp/443/x-parity-wss/%2Fsubmit%2F",
