@@ -1,7 +1,7 @@
 {
   "name": "Nexis PoC-3",
   "id": "nexis_poc_3a",
-  "chainType": "Local",
+  "chainType": "Live",
   "bootNodes": [
     "/dns/poc3a-2.nexis.network/tcp/31333/p2p/12D3KooWJYxid8MMaHc33Cfu3oNaoezGjDHokvNohUR5HauRxgUK",
     "/dns/poc3a-2.nexis.network/tcp/32333/p2p/12D3KooWDQNTcsJN6wRhzuHVD4EEBAjULC6Jntrm9cdwcdcyysyQ",
