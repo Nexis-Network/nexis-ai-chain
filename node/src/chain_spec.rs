@@ -462,7 +462,7 @@ fn nexis_testnet_config_genesis() -> GenesisConfig {
 /// Local testnet config (multivalidator Alice + Bob)
 pub fn nexis_testnet_local_config() -> ChainSpec {
 	let boot_nodes = vec![];
-	let protocol_id: &str = "phat3";
+	let protocol_id: &str = "phat4";
 	let properties = {
 		let mut p = Properties::new();
 		p.insert("tokenSymbol".into(), "PHA".into());
@@ -472,8 +472,8 @@ pub fn nexis_testnet_local_config() -> ChainSpec {
 	};
 
 	ChainSpec::from_genesis(
-		"Nexis PoC-3",
-		"nexis_poc_3a",
+		"Nexis PoC-4",
+		"nexis_poc_4",
 		ChainType::Local,
 		nexis_testnet_config_genesis,
 		boot_nodes,
@@ -485,7 +485,7 @@ pub fn nexis_testnet_local_config() -> ChainSpec {
 	)
 }
 
-/// Nexis PoC-3 testnet generator
+/// Nexis PoC-4 testnet generator
 pub fn nexis_testnet_config() -> Result<ChainSpec, String> {
 	ChainSpec::from_json_bytes(&include_bytes!("../res/nexis_testnet.json")[..])
 }
