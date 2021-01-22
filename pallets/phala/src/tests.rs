@@ -478,9 +478,9 @@ fn test_force_add_fire() {
 			vec![1, 2],
 			vec![100, 200],
 		));
-		assert_eq!(NexisModule::fire(0), 0);
-		assert_eq!(NexisModule::fire(1), 100);
-		assert_eq!(NexisModule::fire(2), 200);
+		assert_eq!(NexisModule::fire2(0), 0);
+		assert_eq!(NexisModule::fire2(1), 100);
+		assert_eq!(NexisModule::fire2(2), 200);
 	});
 }
 
