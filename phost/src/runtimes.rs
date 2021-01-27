@@ -46,10 +46,8 @@ use subxt::{
 ///
 /// Main difference is `type Address = AccountId`.
 /// Also the contracts module is not part of the kusama runtime.
-#[derive(Debug, Clone, Eq, PartialEq)]
+#[derive(Debug, Clone, Eq, PartialEq, Default)]
 pub struct NexisNodeRuntime;
-
-impl Staking for NexisNodeRuntime {}
 
 impl Runtime for NexisNodeRuntime {
     type Signature = MultiSignature;
@@ -74,6 +72,8 @@ impl Balances for NexisNodeRuntime {
 
 impl Contracts for NexisNodeRuntime {}
 
+impl Staking for NexisNodeRuntime {}
+
 impl Sudo for NexisNodeRuntime {}
 
 impl Session for NexisNodeRuntime {
@@ -86,6 +86,8 @@ impl nexis::NexisModule for NexisNodeRuntime {
     type EthereumTxHash = nexis::EthereumTxHash;
     type EthereumAddress = nexis::EthereumAddress;
 }
+
+impl mining_staking::MiningStaking for NexisNodeRuntime {}
 
 pub mod grandpa {
     use super::NexisNodeRuntime;
@@ -128,7 +130,6 @@ pub mod nexis {
     #[derive(Encode, Decode, Debug, Default, Clone, PartialEq, Eq)]
     pub struct EthereumAddress([u8; 20]);
 
-    /// The subset of the `pallet_nexis::Trait` that a client must implement.
     #[module]
     pub trait NexisModule: System + Balances {
         // Define the additional types used in pallet events
@@ -249,6 +250,27 @@ pub mod nexis {
         }
     }
 
+    /// Storage: OnlineWorkers
+    #[derive(Clone, Debug, Eq, PartialEq, Store, Encode, Default)]
+    pub struct OnlineWorkers<T: NexisModule> {
+        #[store(returns = u32)]
+        pub _runtime: PhantomData<T>,
+    }
+    /// Storage: ComputeWorkers
+    #[derive(Clone, Debug, Eq, PartialEq, Store, Encode, Default)]
+    pub struct ComputeWorkers<T: NexisModule> {
+        #[store(returns = u32)]
+        pub _runtime: PhantomData<T>,
+    }
+
+    /// Storage: WorkerState
+    #[derive(Clone, Debug, Eq, PartialEq, Store, Encode)]
+    pub struct WorkerStateStore<T: NexisModule> {
+        #[store(returns = nexis_types::WorkerInfo<T::BlockNumber>)]
+        pub _runtime: PhantomData<T>,
+        pub account_id: T::AccountId,
+    }
+
     /// The call to sync_worker_message
     #[derive(Clone, Debug, PartialEq, Call, Encode)]
     pub struct SyncWorkerMessageCall<T: NexisModule> {
@@ -258,4 +280,32 @@ pub mod nexis {
         pub msg: Vec<u8>,
     }
 
+}
+
+pub mod mining_staking {
+    use codec::Encode;
+    use subxt::{
+        module, Store,
+        system::{System, SystemEventsDecoder},
+        balances::{Balances, BalancesEventsDecoder}
+    };
+    use core::marker::PhantomData;
+
+    #[module]
+    pub trait MiningStaking: System + Balances {}
+
+    #[derive(Clone, Debug, Eq, PartialEq, Store, Encode)]
+    pub struct StakedStore<T: MiningStaking> {
+        #[store(returns = <T as Balances>::Balance)]
+        pub _runtime: PhantomData<T>,
+        pub from: T::AccountId,
+        pub to: T::AccountId,
+    }
+
+    #[derive(Clone, Debug, Eq, PartialEq, Store, Encode)]
+    pub struct StakeReceivedStore<T: MiningStaking> {
+        #[store(returns = <T as Balances>::Balance)]
+        pub _runtime: PhantomData<T>,
+        pub to: T::AccountId,
+    }
 }
