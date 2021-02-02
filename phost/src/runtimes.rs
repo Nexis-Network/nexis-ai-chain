@@ -81,11 +81,7 @@ impl Session for NexisNodeRuntime {
     type Keys = BasicSessionKeys;
 }
 
-impl nexis::NexisModule for NexisNodeRuntime {
-    type BlockRewardInfo = nexis_types::BlockRewardInfo;
-    type EthereumTxHash = nexis::EthereumTxHash;
-    type EthereumAddress = nexis::EthereumAddress;
-}
+impl nexis::NexisModule for NexisNodeRuntime {}
 
 impl mining_staking::MiningStaking for NexisNodeRuntime {}
 
@@ -125,18 +121,21 @@ pub mod nexis {
     };
     use core::marker::PhantomData;
 
+    use nexis_types::{BlockRewardInfo, PayoutReason};
+
     #[derive(Encode, Decode, Debug, Default, Clone, PartialEq, Eq)]
     pub struct EthereumTxHash([u8; 32]);
     #[derive(Encode, Decode, Debug, Default, Clone, PartialEq, Eq)]
     pub struct EthereumAddress([u8; 20]);
 
+
     #[module]
     pub trait NexisModule: System + Balances {
-        // Define the additional types used in pallet events
-        type BlockRewardInfo: Encode + Decode + PartialEq + Eq + Default + Send + Sync + 'static;
-        // A kind of hack
-        type EthereumTxHash: Encode + Decode + PartialEq + Eq + Default + Send + Sync + 'static;
-        type EthereumAddress: Encode + Decode + PartialEq + Eq + Default + Send + Sync + 'static;
+        #![event_type(BlockRewardInfo)]
+        #![event_type(PayoutReason)]
+        // Types used by pallets/claim
+        #![event_type(EthereumTxHash)]
+        #![event_type(EthereumAddress)]
     }
 
     #[derive(Clone, Debug, PartialEq, Call, Encode)]
