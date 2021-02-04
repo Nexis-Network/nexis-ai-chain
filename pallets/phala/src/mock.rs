@@ -1,15 +1,16 @@
 // Creating mock runtime here
 
+use crate as nexis;
 use crate::{Module, Trait};
-use sp_core::H256;
-use frame_support::{impl_outer_origin, impl_outer_event, parameter_types, weights::Weight};
-use sp_runtime::{
-	Permill,
-	traits::{BlakeTwo256, IdentityLookup}, testing::Header, Perbill,
-};
+use frame_support::{impl_outer_event, impl_outer_origin, parameter_types, weights::Weight};
 use frame_system as system;
 use pallet_balances as balances;
-use crate as nexis;
+use sp_core::H256;
+use sp_runtime::{
+	testing::Header,
+	traits::{BlakeTwo256, IdentityLookup},
+	Perbill, Permill,
+};
 
 pub(crate) type Balance = u128;
 pub(crate) type BlockNumber = u64;
@@ -98,6 +99,7 @@ parameter_types! {
 	pub const TreasuryRation: u32 = 20_000;
 	pub const RewardRation: u32 = 80_000;
 	pub const OnlineRewardPercentage: Permill = Permill::from_parts(375_000);
+	pub const ComputeRewardPercentage: Permill = Permill::from_parts(625_000);
 }
 
 impl Trait for Test {
@@ -106,6 +108,7 @@ impl Trait for Test {
 	type TEECurrency = Balances;
 	type UnixTime = pallet_timestamp::Module<Test>;
 	type Treasury = ();
+	type OnRoundEnd = ();
 
 	// Parameters
 	type MaxHeartbeatPerWorkerPerHour = MaxHeartbeatPerWorkerPerHour;
@@ -116,6 +119,7 @@ impl Trait for Test {
 	type TreasuryRation = TreasuryRation;
 	type RewardRation = RewardRation;
 	type OnlineRewardPercentage = OnlineRewardPercentage;
+	type ComputeRewardPercentage = ComputeRewardPercentage;
 }
 
 mod test_events {
@@ -130,10 +134,14 @@ pub type NexisModule = Module<Test>;
 // This function basically just builds a genesis storage key/value store according to
 // our desired mockup.
 pub fn new_test_ext() -> sp_io::TestExternalities {
-	let mut t = system::GenesisConfig::default().build_storage::<Test>().unwrap();
+	let mut t = system::GenesisConfig::default()
+		.build_storage::<Test>()
+		.unwrap();
 	crate::GenesisConfig::<Test> {
 		stakers: Default::default(),
-		contract_keys: Default::default()
-	}.assimilate_storage(&mut t).unwrap();
+		contract_keys: Default::default(),
+	}
+	.assimilate_storage(&mut t)
+	.unwrap();
 	sp_io::TestExternalities::new(t)
 }
