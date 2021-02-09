@@ -843,8 +843,8 @@ fn test_slash_offline() {
 			TestEvent::nexis(RawEvent::WorkerStateUpdated(1)),
 			TestEvent::nexis(RawEvent::NewMiningRound(1)),
 			TestEvent::nexis(RawEvent::MinerStopped(1, 1)),
-			TestEvent::nexis(RawEvent::Slash(1, 1, 100, 2, 50))
-		]);
+			TestEvent::nexis(RawEvent::Slash(1, 1, x, 2, y))
+		] if *x == 100 * DOLLARS && *y == 50 * DOLLARS);
 		// Check cannot be slashed twice
 		assert_noop!(
 			NexisModule::report_offline(Origin::signed(2), 1, 2),
