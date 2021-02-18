@@ -74,8 +74,8 @@ impl_opaque_keys! {
 
 /// This runtime version.
 pub const VERSION: RuntimeVersion = RuntimeVersion {
-	spec_name: create_runtime_str!("nexis-parachain"),
-	impl_name: create_runtime_str!("nexis-parachain"),
+	spec_name: create_runtime_str!("nexis-collator"),
+	impl_name: create_runtime_str!("nexis-collator"),
 	authoring_version: 1,
 	spec_version: 1,
 	impl_version: 1,
