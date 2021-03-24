@@ -1217,6 +1217,8 @@ fn handle_execution(
     );
 }
 
+const GRANDPA_ENGINE_ID: sp_runtime::ConsensusEngineId = *b"FRNK";
+
 fn sync_header(input: SyncHeaderReq) -> Result<Value, Value> {
     // Parse base64 to data
     let parsed_data: Result<Vec<_>, _> = (&input.headers_b64).iter().map(base64::decode).collect();
@@ -1238,6 +1240,8 @@ fn sync_header(input: SyncHeaderReq) -> Result<Value, Value> {
             .as_ref()
             .ok_or_else(|| error_msg("Missing justification"))?
             .clone();
+            // .into_justification(GRANDPA_ENGINE_ID)
+            // .unwrap();
         let last_header = last_header.header.clone();
         // 2. check header sequence
         for (i, header) in headers.iter().enumerate() {
@@ -1441,9 +1445,9 @@ fn validate_worker_snapshot(
     println!("validate_worker_snapshot()");
     use light_validation::utils::storage_prefix;
     use nexis_types::WorkerStateEnum;
-    let prefix_onlineworkers = storage_prefix("NexisModule", "OnlineWorkers");
-    let prefix_computeworkers = storage_prefix("NexisModule", "ComputeWorkers");
-    let prefix_workerstate = storage_prefix("NexisModule", "WorkerState");
+    let prefix_onlineworkers = storage_prefix("Nexis", "OnlineWorkers");
+    let prefix_computeworkers = storage_prefix("Nexis", "ComputeWorkers");
+    let prefix_workerstate = storage_prefix("Nexis", "WorkerState");
     let prefix_stakereceived = storage_prefix("MiningStaking", "StakeReceived");
 
     let cond = [

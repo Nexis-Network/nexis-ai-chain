@@ -142,16 +142,16 @@ fn test_register_worker() {
 		System::set_block_number(1);
 		Timestamp::set_timestamp(1613315656);
 
-		assert_ok!(NexisModule::add_mrenclave(Origin::root(), MR_ENCLAVE.to_vec(), MR_SIGNER.to_vec(), ISV_PROD_ID.to_vec(), ISV_SVN.to_vec()));
-		assert_ok!(NexisModule::set_stash(Origin::signed(1), 1));
-		assert_ok!(NexisModule::register_worker(
+		assert_ok!(NexisPallet::add_mrenclave(Origin::root(), MR_ENCLAVE.to_vec(), MR_SIGNER.to_vec(), ISV_PROD_ID.to_vec(), ISV_SVN.to_vec()));
+		assert_ok!(NexisPallet::set_stash(Origin::signed(1), 1));
+		assert_ok!(NexisPallet::register_worker(
 			Origin::signed(1),
 			ENCODED_RUNTIME_INFO.to_vec(),
 			ias_report_sample(),
 			sig.clone(),
 			sig_cert_dec.clone()
 		));
-		assert_ok!(NexisModule::register_worker(
+		assert_ok!(NexisPallet::register_worker(
 			Origin::signed(1),
 			ENCODED_RUNTIME_INFO.to_vec(),
 			ias_report_sample(),
@@ -164,9 +164,9 @@ fn test_register_worker() {
 		System::set_block_number(1);
 		Timestamp::set_timestamp(1633310550);
 
-		assert_ok!(NexisModule::add_mrenclave(Origin::root(), MR_ENCLAVE.to_vec(), MR_SIGNER.to_vec(), ISV_PROD_ID.to_vec(), ISV_SVN.to_vec()));
-		assert_ok!(NexisModule::set_stash(Origin::signed(1), 1));
-		assert_err!(NexisModule::register_worker(Origin::signed(1), ENCODED_RUNTIME_INFO.to_vec(), ias_report_sample(), sig.clone(), sig_cert_dec.clone()), Error::<Test>::OutdatedIASReport);
+		assert_ok!(NexisPallet::add_mrenclave(Origin::root(), MR_ENCLAVE.to_vec(), MR_SIGNER.to_vec(), ISV_PROD_ID.to_vec(), ISV_SVN.to_vec()));
+		assert_ok!(NexisPallet::set_stash(Origin::signed(1), 1));
+		assert_err!(NexisPallet::register_worker(Origin::signed(1), ENCODED_RUNTIME_INFO.to_vec(), ias_report_sample(), sig.clone(), sig_cert_dec.clone()), Error::<Test>::OutdatedIASReport);
 	});
 }
 
@@ -180,18 +180,18 @@ fn test_whitelist_works() {
 		System::set_block_number(1);
 		Timestamp::set_timestamp(1613315656);
 
-		assert_ok!(NexisModule::set_stash(Origin::signed(1), 1));
-		assert_ok!(NexisModule::set_stash(Origin::signed(2), 2));
+		assert_ok!(NexisPallet::set_stash(Origin::signed(1), 1));
+		assert_ok!(NexisPallet::set_stash(Origin::signed(2), 2));
 
 		// TODO: Handle RA report replay attack
-		assert_ok!(NexisModule::add_mrenclave(Origin::root(), MR_ENCLAVE.to_vec(), MR_SIGNER.to_vec(), ISV_PROD_ID.to_vec(), ISV_SVN.to_vec()));
-		assert_ok!(NexisModule::register_worker(Origin::signed(1), ENCODED_RUNTIME_INFO.to_vec(), ias_report_sample(), sig.clone(), sig_cert_dec.clone()));
-		let machine_id = &NexisModule::worker_state(1).machine_id;
+		assert_ok!(NexisPallet::add_mrenclave(Origin::root(), MR_ENCLAVE.to_vec(), MR_SIGNER.to_vec(), ISV_PROD_ID.to_vec(), ISV_SVN.to_vec()));
+		assert_ok!(NexisPallet::register_worker(Origin::signed(1), ENCODED_RUNTIME_INFO.to_vec(), ias_report_sample(), sig.clone(), sig_cert_dec.clone()));
+		let machine_id = &NexisPallet::worker_state(1).machine_id;
 		assert_eq!(true, machine_id.len() > 0);
-		assert_ok!(NexisModule::register_worker(Origin::signed(2), ENCODED_RUNTIME_INFO.to_vec(), ias_report_sample(), sig.clone(), sig_cert_dec.clone()));
-		let machine_id2 = &NexisModule::worker_state(2).machine_id;
+		assert_ok!(NexisPallet::register_worker(Origin::signed(2), ENCODED_RUNTIME_INFO.to_vec(), ias_report_sample(), sig.clone(), sig_cert_dec.clone()));
+		let machine_id2 = &NexisPallet::worker_state(2).machine_id;
 		assert_eq!(true, machine_id2.len() > 0);
-		let machine_id1 = &NexisModule::worker_state(1).machine_id;
+		let machine_id1 = &NexisPallet::worker_state(1).machine_id;
 		assert_eq!(true, machine_id1.len() == 0);
 		// Check emitted events
 		assert_eq!(
@@ -213,10 +213,10 @@ fn test_remove_mrenclave_works() {
 	new_test_ext().execute_with(|| {
 		// Set block number to 1 to test the events
 		System::set_block_number(1);
-		assert_ok!(NexisModule::add_mrenclave(Origin::root(), MR_ENCLAVE.to_vec(), MR_SIGNER.to_vec(), ISV_PROD_ID.to_vec(), ISV_SVN.to_vec()));
-		assert_ok!(NexisModule::remove_mrenclave_by_raw_data(Origin::root(), MR_ENCLAVE.to_vec(), MR_SIGNER.to_vec(), ISV_PROD_ID.to_vec(), ISV_SVN.to_vec()));
-		assert_ok!(NexisModule::add_mrenclave(Origin::root(), MR_ENCLAVE.to_vec(), MR_SIGNER.to_vec(), ISV_PROD_ID.to_vec(), ISV_SVN.to_vec()));
-		assert_ok!(NexisModule::remove_mrenclave_by_index(Origin::root(), 0));
+		assert_ok!(NexisPallet::add_mrenclave(Origin::root(), MR_ENCLAVE.to_vec(), MR_SIGNER.to_vec(), ISV_PROD_ID.to_vec(), ISV_SVN.to_vec()));
+		assert_ok!(NexisPallet::remove_mrenclave_by_raw_data(Origin::root(), MR_ENCLAVE.to_vec(), MR_SIGNER.to_vec(), ISV_PROD_ID.to_vec(), ISV_SVN.to_vec()));
+		assert_ok!(NexisPallet::add_mrenclave(Origin::root(), MR_ENCLAVE.to_vec(), MR_SIGNER.to_vec(), ISV_PROD_ID.to_vec(), ISV_SVN.to_vec()));
+		assert_ok!(NexisPallet::remove_mrenclave_by_index(Origin::root(), 0));
 
 		// Check emitted events
 		assert_eq!(
@@ -251,7 +251,7 @@ fn test_verify_signature() {
 		let signature = ecdsa_sign(&sk, &data);
 		let transfer_data = super::TransferData { data, signature };
 
-		let actual = NexisModule::verify_signature(&serialized_pk, &transfer_data);
+		let actual = NexisPallet::verify_signature(&serialized_pk, &transfer_data);
 		assert_eq!(true, actual.is_ok());
 	});
 }
@@ -259,15 +259,15 @@ fn test_verify_signature() {
 #[test]
 fn test_force_register_worker() {
 	new_test_ext().execute_with(|| {
-		assert_ok!(NexisModule::set_stash(Origin::signed(1), 1));
-		assert_ok!(NexisModule::force_register_worker(
+		assert_ok!(NexisPallet::set_stash(Origin::signed(1), 1));
+		assert_ok!(NexisPallet::force_register_worker(
 			RawOrigin::Root.into(),
 			1,
 			vec![0],
 			vec![1]
 		));
 		assert_noop!(
-			NexisModule::force_register_worker(Origin::signed(1), 1, vec![0], vec![1]),
+			NexisPallet::force_register_worker(Origin::signed(1), 1, vec![0], vec![1]),
 			BadOrigin
 		);
 	});
@@ -279,46 +279,46 @@ fn test_mine() {
 		System::set_block_number(1);
 		// Invalid actions
 		assert_noop!(
-			NexisModule::start_mining_intention(Origin::signed(1)),
+			NexisPallet::start_mining_intention(Origin::signed(1)),
 			Error::<Test>::ControllerNotFound
 		);
 		assert_noop!(
-			NexisModule::stop_mining_intention(Origin::signed(1)),
+			NexisPallet::stop_mining_intention(Origin::signed(1)),
 			Error::<Test>::ControllerNotFound
 		);
 		setup_test_worker(1);
 		// Free <-> MiningPending
-		assert_ok!(NexisModule::start_mining_intention(Origin::signed(1)));
+		assert_ok!(NexisPallet::start_mining_intention(Origin::signed(1)));
 		assert_eq!(
-			NexisModule::worker_state(1).state,
+			NexisPallet::worker_state(1).state,
 			WorkerStateEnum::MiningPending
 		);
-		assert_ok!(NexisModule::stop_mining_intention(Origin::signed(1)));
-		assert_eq!(NexisModule::worker_state(1).state, WorkerStateEnum::Free);
+		assert_ok!(NexisPallet::stop_mining_intention(Origin::signed(1)));
+		assert_eq!(NexisPallet::worker_state(1).state, WorkerStateEnum::Free);
 		// MiningPending -> Mining
-		assert_ok!(NexisModule::start_mining_intention(Origin::signed(1)));
-		assert_ok!(NexisModule::force_next_round(RawOrigin::Root.into()));
-		NexisModule::on_finalize(1);
+		assert_ok!(NexisPallet::start_mining_intention(Origin::signed(1)));
+		assert_ok!(NexisPallet::force_next_round(RawOrigin::Root.into()));
+		NexisPallet::on_finalize(1);
 		System::finalize();
 		assert_matches!(
-			NexisModule::worker_state(1).state,
+			NexisPallet::worker_state(1).state,
 			WorkerStateEnum::Mining(_)
 		);
-		assert_eq!(NexisModule::online_workers(), 1); // Miner stats increased
+		assert_eq!(NexisPallet::online_workers(), 1); // Miner stats increased
 											  // Mining -> MiningStopping
 		System::set_block_number(2);
-		assert_ok!(NexisModule::stop_mining_intention(Origin::signed(1)));
+		assert_ok!(NexisPallet::stop_mining_intention(Origin::signed(1)));
 		assert_eq!(
-			NexisModule::worker_state(1).state,
+			NexisPallet::worker_state(1).state,
 			WorkerStateEnum::MiningStopping
 		);
-		assert_eq!(NexisModule::online_workers(), 1);
+		assert_eq!(NexisPallet::online_workers(), 1);
 		// MiningStoping -> Free
-		assert_ok!(NexisModule::force_next_round(RawOrigin::Root.into()));
-		NexisModule::on_finalize(2);
+		assert_ok!(NexisPallet::force_next_round(RawOrigin::Root.into()));
+		NexisPallet::on_finalize(2);
 		System::finalize();
-		assert_eq!(NexisModule::worker_state(1).state, WorkerStateEnum::Free);
-		assert_eq!(NexisModule::online_workers(), 0); // Miner stats reduced
+		assert_eq!(NexisPallet::worker_state(1).state, WorkerStateEnum::Free);
+		assert_eq!(NexisPallet::online_workers(), 0); // Miner stats reduced
 	});
 }
 
@@ -330,7 +330,7 @@ fn test_transfer() {
 		let pubkey =
 			hex!["0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"].to_vec();
 		let sk = ecdsa_load_sk(&raw_sk);
-		assert_ok!(NexisModule::force_set_contract_key(
+		assert_ok!(NexisPallet::force_set_contract_key(
 			RawOrigin::Root.into(),
 			2,
 			pubkey
@@ -339,7 +339,7 @@ fn test_transfer() {
 		let imbalance = Balances::deposit_creating(&1, 100);
 		drop(imbalance);
 		// tranfer_to_tee(some coin)
-		assert_ok!(NexisModule::transfer_to_tee(Origin::signed(1), 50));
+		assert_ok!(NexisPallet::transfer_to_tee(Origin::signed(1), 50));
 		assert_eq!(50, Balances::free_balance(1));
 		// transfer_to_chain
 		let transfer = Transfer::<u64, Balance> {
@@ -352,7 +352,7 @@ fn test_transfer() {
 			data: transfer,
 			signature,
 		};
-		assert_ok!(NexisModule::transfer_to_chain(
+		assert_ok!(NexisPallet::transfer_to_chain(
 			Origin::signed(1),
 			data.encode()
 		));
@@ -365,7 +365,7 @@ fn test_transfer() {
 fn test_randomness() {
 	new_test_ext().execute_with(|| {
 		System::set_block_number(1);
-		NexisModule::on_finalize(1);
+		NexisPallet::on_finalize(1);
 		System::finalize();
 
 		assert_ne!(
@@ -381,17 +381,17 @@ fn test_randomness() {
 fn test_clipped_target_number() {
 	// The configuration is at most 2 tx per hour for each worker
 	// Lower bound
-	assert_eq!(NexisModule::clipped_target_number(20, 1), 333); // 0.00333 tx/block
-	assert_eq!(NexisModule::clipped_target_number(20, 20), 6666); // 0.06666 tx/block
+	assert_eq!(NexisPallet::clipped_target_number(20, 1), 333); // 0.00333 tx/block
+	assert_eq!(NexisPallet::clipped_target_number(20, 20), 6666); // 0.06666 tx/block
 															  // Normal
-	assert_eq!(NexisModule::clipped_target_number(20, 1000), 3_33333); // 3.33 tx/block
-	assert_eq!(NexisModule::clipped_target_number(20, 100000), 20_00000); // 20 tx/block
+	assert_eq!(NexisPallet::clipped_target_number(20, 1000), 3_33333); // 3.33 tx/block
+	assert_eq!(NexisPallet::clipped_target_number(20, 100000), 20_00000); // 20 tx/block
 }
 
 #[test]
 fn test_round_mining_reward_at() {
 	// 129600000 PHA / (180 days / 1 hour) = 30000 PHA
-	assert_eq!(NexisModule::round_mining_reward_at(0), 30000 * DOLLARS);
+	assert_eq!(NexisPallet::round_mining_reward_at(0), 30000 * DOLLARS);
 }
 
 #[test]
@@ -399,11 +399,11 @@ fn test_round_stats() {
 	new_test_ext().execute_with(|| {
 		// Block 1
 		System::set_block_number(1);
-		assert_ok!(NexisModule::force_next_round(RawOrigin::Root.into()));
-		NexisModule::on_finalize(1);
+		assert_ok!(NexisPallet::force_next_round(RawOrigin::Root.into()));
+		NexisPallet::on_finalize(1);
 		// Check round 1
 		assert_eq!(
-			NexisModule::round_stats_history(1),
+			NexisPallet::round_stats_history(1),
 			RoundStats {
 				round: 1,
 				online_workers: 0,
@@ -420,14 +420,14 @@ fn test_round_stats() {
 		// Block 2
 		System::set_block_number(2);
 		assert_eq!(
-			NexisModule::round_stats_at(2),
-			NexisModule::round_stats_history(1)
+			NexisPallet::round_stats_at(2),
+			NexisPallet::round_stats_history(1)
 		);
-		assert_ok!(NexisModule::force_next_round(RawOrigin::Root.into()));
-		NexisModule::on_finalize(2);
+		assert_ok!(NexisPallet::force_next_round(RawOrigin::Root.into()));
+		NexisPallet::on_finalize(2);
 		// Check round 2
 		assert_eq!(
-			NexisModule::round_stats_history(2),
+			NexisPallet::round_stats_history(2),
 			RoundStats {
 				round: 2,
 				online_workers: 0,
@@ -440,12 +440,12 @@ fn test_round_stats() {
 		// Block 3
 		System::set_block_number(3);
 		assert_eq!(
-			NexisModule::round_stats_at(2),
-			NexisModule::round_stats_history(1)
+			NexisPallet::round_stats_at(2),
+			NexisPallet::round_stats_history(1)
 		);
 		assert_eq!(
-			NexisModule::round_stats_at(3),
-			NexisModule::round_stats_history(2)
+			NexisPallet::round_stats_at(3),
+			NexisPallet::round_stats_history(2)
 		);
 	});
 }
@@ -459,11 +459,11 @@ fn test_pretax_online_reward() {
 	//   - Only one worker
 	// Result: ~ 30000 PHA / 2 tx * 37.5% = 5625 ~= 5630
 	assert_eq!(
-		NexisModule::pretax_online_reward(
+		NexisPallet::pretax_online_reward(
 			30000 * DOLLARS,
 			10000,
 			10000,
-			NexisModule::clipped_target_number(20, 1), // target 20 tx but only one online worker
+			NexisPallet::clipped_target_number(20, 1), // target 20 tx but only one online worker
 			1
 		),
 		5630_630630630631
@@ -476,11 +476,11 @@ fn test_pretax_online_reward() {
 	//   - 1000 workers
 	// Result: ~ 30000 PHA * 10% * / 2 tx * 37.5% = 562.5
 	assert_eq!(
-		NexisModule::pretax_online_reward(
+		NexisPallet::pretax_online_reward(
 			30000 * DOLLARS,
 			1000,
 			10000,
-			NexisModule::clipped_target_number(20, 1000), // target 20 tx, ~3.33 tx/block
+			NexisPallet::clipped_target_number(20, 1000), // target 20 tx, ~3.33 tx/block
 			1000
 		),
 		562_500562500562
@@ -493,11 +493,11 @@ fn test_pretax_online_reward() {
 	//   - 100000 workers
 	// Result: ~ 30000 PHA * 0.002% * / 0.12 tx * 37.5% = 1.875 PHA
 	assert_eq!(
-		NexisModule::pretax_online_reward(
+		NexisPallet::pretax_online_reward(
 			30000 * DOLLARS,
 			2,
 			100000,
-			NexisModule::clipped_target_number(20, 100000), // target 20 tx, 20 tx/block
+			NexisPallet::clipped_target_number(20, 100000), // target 20 tx, 20 tx/block
 			100000
 		),
 		1_875000000000
@@ -510,9 +510,9 @@ fn test_pretax_compute_reward() {
 	//   - 30000 PHA in this round
 	//   - 5 miners elected
 	assert_eq!(
-		NexisModule::pretax_compute_reward(
+		NexisPallet::pretax_compute_reward(
 			30000 * DOLLARS,
-			NexisModule::clipped_target_number(5, 5),
+			NexisPallet::clipped_target_number(5, 5),
 			5
 		),
 		1875_750300120047
@@ -522,9 +522,9 @@ fn test_pretax_compute_reward() {
 	//   - 30000 PHA in this round
 	//   - 10000 miners elected
 	assert_eq!(
-		NexisModule::pretax_compute_reward(
+		NexisPallet::pretax_compute_reward(
 			30000 * DOLLARS,
-			NexisModule::clipped_target_number(5, 10000),
+			NexisPallet::clipped_target_number(5, 10000),
 			10000
 		),
 		6_250000000000
@@ -535,7 +535,7 @@ fn test_pretax_compute_reward() {
 fn test_payout() {
 	new_test_ext().execute_with(|| {
 		System::set_block_number(1);
-		NexisModule::payout(100 * DOLLARS, &1, PayoutReason::OnlineReward);
+		NexisPallet::payout(100 * DOLLARS, &1, PayoutReason::OnlineReward);
 		assert_eq!(
 			events().as_slice(),
 			[Event::nexis(RawEvent::PayoutReward(
@@ -581,16 +581,16 @@ fn test_payout_and_missed() {
 			},
 		);
 		// Check missed reward (window + 1)
-		let window = NexisModule::reward_window();
+		let window = NexisPallet::reward_window();
 		System::set_block_number(1 + window + 1);
-		NexisModule::handle_claim_reward(&1, &2, true, false, 100, 1);
+		NexisPallet::handle_claim_reward(&1, &2, true, false, 100, 1);
 		assert_eq!(
 			events().as_slice(),
 			[Event::nexis(RawEvent::PayoutMissed(1, 2))]
 		);
 		// Check some reward (right within the window)
 		System::set_block_number(1 + window);
-		NexisModule::handle_claim_reward(&1, &2, true, false, 100, 1);
+		NexisPallet::handle_claim_reward(&1, &2, true, false, 100, 1);
 		assert_eq!(
 			events().as_slice(),
 			[Event::nexis(RawEvent::PayoutReward(
@@ -606,14 +606,14 @@ fn test_payout_and_missed() {
 #[test]
 fn test_force_add_fire() {
 	new_test_ext().execute_with(|| {
-		assert_ok!(NexisModule::force_add_fire(
+		assert_ok!(NexisPallet::force_add_fire(
 			Origin::root(),
 			vec![1, 2],
 			vec![100, 200],
 		));
-		assert_eq!(NexisModule::fire2(0), 0);
-		assert_eq!(NexisModule::fire2(1), 100);
-		assert_eq!(NexisModule::fire2(2), 200);
+		assert_eq!(NexisPallet::fire2(0), 0);
+		assert_eq!(NexisPallet::fire2(1), 100);
+		assert_eq!(NexisPallet::fire2(2), 200);
 	});
 }
 
@@ -625,20 +625,20 @@ fn test_mining_lifecycle_force_reregister() {
 
 		// Block 1: register a worker at stash1 and start mining
 		System::set_block_number(1);
-		assert_ok!(NexisModule::set_stash(Origin::signed(1), 1));
-		assert_ok!(NexisModule::force_register_worker(
+		assert_ok!(NexisPallet::set_stash(Origin::signed(1), 1));
+		assert_ok!(NexisPallet::force_register_worker(
 			RawOrigin::Root.into(),
 			1,
 			machine_id.clone(),
 			pubkey.clone()
 		));
-		assert_ok!(NexisModule::start_mining_intention(Origin::signed(1)));
+		assert_ok!(NexisPallet::start_mining_intention(Origin::signed(1)));
 		assert_eq!(
-			NexisModule::worker_state(1).state,
+			NexisPallet::worker_state(1).state,
 			WorkerStateEnum::MiningPending
 		);
-		assert_ok!(NexisModule::force_next_round(RawOrigin::Root.into()));
-		NexisModule::on_finalize(1);
+		assert_ok!(NexisPallet::force_next_round(RawOrigin::Root.into()));
+		NexisPallet::on_finalize(1);
 		System::finalize();
 		assert_matches!(events().as_slice(), [
 			Event::nexis(RawEvent::WorkerRegistered(1, x, y)),
@@ -649,24 +649,24 @@ fn test_mining_lifecycle_force_reregister() {
 			Event::nexis(RawEvent::NewMiningRound(1))
 		] if x == &pubkey && y == &machine_id);
 		assert_matches!(
-			NexisModule::worker_state(1).state,
+			NexisPallet::worker_state(1).state,
 			WorkerStateEnum::<BlockNumber>::Mining(_)
 		);
 		// We have 1 worker with 100 power
-		assert_eq!(NexisModule::online_workers(), 1);
-		assert_eq!(NexisModule::total_power(), 100);
+		assert_eq!(NexisPallet::online_workers(), 1);
+		assert_eq!(NexisPallet::total_power(), 100);
 
 		// Block 2: force reregister to stash2
 		System::set_block_number(2);
-		assert_ok!(NexisModule::set_stash(Origin::signed(2), 2));
-		assert_ok!(NexisModule::force_register_worker(
+		assert_ok!(NexisPallet::set_stash(Origin::signed(2), 2));
+		assert_ok!(NexisPallet::force_register_worker(
 			RawOrigin::Root.into(),
 			2,
 			machine_id.clone(),
 			pubkey.clone()
 		));
-		assert_ok!(NexisModule::force_next_round(RawOrigin::Root.into()));
-		NexisModule::on_finalize(2);
+		assert_ok!(NexisPallet::force_next_round(RawOrigin::Root.into()));
+		NexisPallet::on_finalize(2);
 		System::finalize();
 		assert_matches!(events().as_slice(), [
 			Event::nexis(RawEvent::MinerStopped(1, 1)),
@@ -676,12 +676,12 @@ fn test_mining_lifecycle_force_reregister() {
 			Event::nexis(RawEvent::NewMiningRound(2))
 		] if x == &machine_id && y == &pubkey && z == &machine_id);
 		// WorkerState for stash1 is gone
-		assert_eq!(NexisModule::worker_state(1).state, WorkerStateEnum::Empty);
+		assert_eq!(NexisPallet::worker_state(1).state, WorkerStateEnum::Empty);
 		// Stash2 now have one worker registered
-		assert_eq!(NexisModule::worker_state(2).state, WorkerStateEnum::Free);
+		assert_eq!(NexisPallet::worker_state(2).state, WorkerStateEnum::Free);
 		// We should have zero worker with 0 power
-		assert_eq!(NexisModule::online_workers(), 0);
-		assert_eq!(NexisModule::total_power(), 0);
+		assert_eq!(NexisPallet::online_workers(), 0);
+		assert_eq!(NexisPallet::total_power(), 0);
 	});
 }
 
@@ -693,20 +693,20 @@ fn test_mining_lifecycle_renew() {
 
 		// Block 1: register a worker at stash1 and start mining
 		System::set_block_number(1);
-		assert_ok!(NexisModule::set_stash(Origin::signed(1), 1));
-		assert_ok!(NexisModule::force_register_worker(
+		assert_ok!(NexisPallet::set_stash(Origin::signed(1), 1));
+		assert_ok!(NexisPallet::force_register_worker(
 			RawOrigin::Root.into(),
 			1,
 			machine_id.clone(),
 			pubkey.clone()
 		));
-		assert_ok!(NexisModule::start_mining_intention(Origin::signed(1)));
+		assert_ok!(NexisPallet::start_mining_intention(Origin::signed(1)));
 		assert_eq!(
-			NexisModule::worker_state(1).state,
+			NexisPallet::worker_state(1).state,
 			WorkerStateEnum::MiningPending
 		);
-		assert_ok!(NexisModule::force_next_round(RawOrigin::Root.into()));
-		NexisModule::on_finalize(1);
+		assert_ok!(NexisPallet::force_next_round(RawOrigin::Root.into()));
+		NexisPallet::on_finalize(1);
 		System::finalize();
 		assert_matches!(events().as_slice(), [
 			Event::nexis(RawEvent::WorkerRegistered(1, x, y)),
@@ -717,23 +717,23 @@ fn test_mining_lifecycle_renew() {
 			Event::nexis(RawEvent::NewMiningRound(1))
 		] if x == &pubkey && y == &machine_id);
 		assert_matches!(
-			NexisModule::worker_state(1).state,
+			NexisPallet::worker_state(1).state,
 			WorkerStateEnum::<BlockNumber>::Mining(_)
 		);
 		// We have 1 worker with 100 power
-		assert_eq!(NexisModule::online_workers(), 1);
-		assert_eq!(NexisModule::total_power(), 100);
+		assert_eq!(NexisPallet::online_workers(), 1);
+		assert_eq!(NexisPallet::total_power(), 100);
 
 		// Block 2: force reregister to stash2
 		System::set_block_number(2);
-		assert_ok!(NexisModule::force_register_worker(
+		assert_ok!(NexisPallet::force_register_worker(
 			RawOrigin::Root.into(),
 			1,
 			machine_id.clone(),
 			pubkey.clone()
 		));
-		assert_ok!(NexisModule::force_next_round(RawOrigin::Root.into()));
-		NexisModule::on_finalize(2);
+		assert_ok!(NexisPallet::force_next_round(RawOrigin::Root.into()));
+		NexisPallet::on_finalize(2);
 		System::finalize();
 		assert_matches!(events().as_slice(), [
 			Event::nexis(RawEvent::WorkerRenewed(1, x)),
@@ -741,12 +741,12 @@ fn test_mining_lifecycle_renew() {
 			Event::nexis(RawEvent::NewMiningRound(2))
 		] if x == &machine_id);
 		assert_matches!(
-			NexisModule::worker_state(1).state,
+			NexisPallet::worker_state(1).state,
 			WorkerStateEnum::<BlockNumber>::Mining(_)
 		);
 		// Same as the last block
-		assert_eq!(NexisModule::online_workers(), 1);
-		assert_eq!(NexisModule::total_power(), 100);
+		assert_eq!(NexisPallet::online_workers(), 1);
+		assert_eq!(NexisPallet::total_power(), 100);
 	});
 }
 
@@ -763,44 +763,44 @@ fn test_bug_119() {
 		// Block 1: register worker1 at account1 and start mining
 		System::set_block_number(1);
 		println!("---- block 1");
-		assert_ok!(NexisModule::set_stash(Origin::signed(1), 1));
-		assert_ok!(NexisModule::set_stash(Origin::signed(2), 2));
-		assert_ok!(NexisModule::force_register_worker(
+		assert_ok!(NexisPallet::set_stash(Origin::signed(1), 1));
+		assert_ok!(NexisPallet::set_stash(Origin::signed(2), 2));
+		assert_ok!(NexisPallet::force_register_worker(
 			RawOrigin::Root.into(),
 			1,
 			machine_id1.clone(),
 			pubkey1.clone()
 		));
-		assert_ok!(NexisModule::start_mining_intention(Origin::signed(1)));
-		assert_ok!(NexisModule::force_next_round(RawOrigin::Root.into()));
+		assert_ok!(NexisPallet::start_mining_intention(Origin::signed(1)));
+		assert_ok!(NexisPallet::force_next_round(RawOrigin::Root.into()));
 		// Check machine_owner is set correctly
-		assert_eq!(NexisModule::machine_owner(machine_id1.clone()), 1);
-		NexisModule::on_finalize(1);
+		assert_eq!(NexisPallet::machine_owner(machine_id1.clone()), 1);
+		NexisPallet::on_finalize(1);
 		System::finalize();
 
 		// Block 2: register worker2 at account 1
 		System::set_block_number(2);
 		println!("---- block 2");
 		assert_matches!(
-			NexisModule::worker_state(1).state,
+			NexisPallet::worker_state(1).state,
 			WorkerStateEnum::Mining(_)
 		);
-		assert_ok!(NexisModule::force_register_worker(
+		assert_ok!(NexisPallet::force_register_worker(
 			RawOrigin::Root.into(),
 			1,
 			machine_id2.clone(),
 			pubkey2.clone()
 		));
-		assert_eq!(NexisModule::machine_owner(machine_id2.clone()), 1);
+		assert_eq!(NexisPallet::machine_owner(machine_id2.clone()), 1);
 		assert_eq!(
 			crate::MachineOwner::<Test>::contains_key(&machine_id1),
 			false,
 			"Machine1 unlinked because account1 is force linked to machine2"
 		);
-		NexisModule::on_finalize(2);
+		NexisPallet::on_finalize(2);
 		System::finalize();
 
-		let delta = NexisModule::pending_exiting();
+		let delta = NexisPallet::pending_exiting();
 		assert_eq!(delta.num_worker, -1);
 		assert_eq!(delta.num_power, -100);
 	});
@@ -814,16 +814,16 @@ fn test_slash_offline() {
 		System::set_block_number(1);
 		// Block 1: register a worker at stash1 and start mining
 		setup_test_worker(1);
-		assert_ok!(NexisModule::start_mining_intention(Origin::signed(1)));
-		assert_ok!(NexisModule::force_next_round(RawOrigin::Root.into()));
-		NexisModule::on_finalize(1);
+		assert_ok!(NexisPallet::start_mining_intention(Origin::signed(1)));
+		assert_ok!(NexisPallet::force_next_round(RawOrigin::Root.into()));
+		NexisPallet::on_finalize(1);
 		System::finalize();
 		// Add a seed for block 2
 		set_block_reward_base(2, U256::MAX);
 		// 2. Time travel a few blocks later
 		System::set_block_number(15);
 		// 3. Report offline
-		assert_ok!(NexisModule::report_offline(Origin::signed(2), 1, 2));
+		assert_ok!(NexisPallet::report_offline(Origin::signed(2), 1, 2));
 		// 4. Check events
 		assert_matches!(events().as_slice(), [
 			Event::nexis(RawEvent::WorkerRegistered(1, _, _)),
@@ -837,7 +837,7 @@ fn test_slash_offline() {
 		] if *x == 100 * DOLLARS && *y == 50 * DOLLARS);
 		// Check cannot be slashed twice
 		assert_noop!(
-			NexisModule::report_offline(Origin::signed(2), 1, 2),
+			NexisPallet::report_offline(Origin::signed(2), 1, 2),
 			Error::<Test>::ReportedWorkerNotMining
 		);
 	});
@@ -850,46 +850,46 @@ fn test_slash_verification() {
 		System::set_block_number(1);
 		setup_test_worker(1);	// Not mining
 		setup_test_worker(2);	// Mining
-		assert_ok!(NexisModule::start_mining_intention(Origin::signed(2)));
-		NexisModule::on_finalize(1);
+		assert_ok!(NexisPallet::start_mining_intention(Origin::signed(2)));
+		NexisPallet::on_finalize(1);
 		System::finalize();
 		// Slash a non-exiting worker
 		assert_noop!(
-			NexisModule::report_offline(Origin::signed(10), 100, 1),
+			NexisPallet::report_offline(Origin::signed(10), 100, 1),
 			Error::<Test>::StashNotFound
 		);
 		// Slash an offline worker
 		assert_noop!(
-			NexisModule::report_offline(Origin::signed(10), 1, 2),
+			NexisPallet::report_offline(Origin::signed(10), 1, 2),
 			Error::<Test>::ReportedWorkerNotMining
 		);
 		// Beyond the slash window (currently 40 blocks)
 		System::set_block_number(100);
 		assert_noop!(
-			NexisModule::report_offline(Origin::signed(10), 2, 60),
+			NexisPallet::report_offline(Origin::signed(10), 2, 60),
 			Error::<Test>::TooAncientReport
 		);
 		// Beyond the current round (new round at block 101)
-		assert_ok!(NexisModule::force_next_round(RawOrigin::Root.into()));
-		NexisModule::on_finalize(100);
+		assert_ok!(NexisPallet::force_next_round(RawOrigin::Root.into()));
+		NexisPallet::on_finalize(100);
 		System::finalize();
 		System::set_block_number(101);
 		assert_noop!(
-			NexisModule::report_offline(Origin::signed(10), 2, 100),
+			NexisPallet::report_offline(Origin::signed(10), 2, 100),
 			Error::<Test>::TooAncientReport
 		);
 		// Mining normally
 		set_block_reward_base(101, U256::MAX);
-		NexisModule::add_heartbeat(&2, 101);
+		NexisPallet::add_heartbeat(&2, 101);
 		System::set_block_number(110);
 		assert_noop!(
-			NexisModule::report_offline(Origin::signed(10), 2, 101),
+			NexisPallet::report_offline(Origin::signed(10), 2, 101),
 			Error::<Test>::ReportedWorkerStillAlive
 		);
 		// Invalid proof
 		set_block_reward_base(102, U256::zero());  // Nobody can hit the target
 		assert_noop!(
-			NexisModule::report_offline(Origin::signed(10), 2, 102),
+			NexisPallet::report_offline(Origin::signed(10), 2, 102),
 			Error::<Test>::InvalidProof
 		);
 	});
@@ -899,8 +899,8 @@ fn setup_test_worker(stash: u64) {
 	let machine_id = vec![stash as u8];
 	let mut pubkey = [0; 33].to_vec();
 	pubkey[32] = stash as u8;
-	assert_ok!(NexisModule::set_stash(Origin::signed(stash), stash));
-	assert_ok!(NexisModule::force_register_worker(
+	assert_ok!(NexisPallet::set_stash(Origin::signed(stash), stash));
+	assert_ok!(NexisPallet::force_register_worker(
 		RawOrigin::Root.into(),
 		stash,
 		machine_id.clone(),
