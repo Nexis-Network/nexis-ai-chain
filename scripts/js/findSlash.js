@@ -6,7 +6,7 @@ const { blake2AsU8a } = require('@polkadot/util-crypto');
 const { u8aToHex } = require('@polkadot/util');
 const BN = require('bn.js');
 
-const typedefs = require('../../e2e/typedefs.json');
+const typedefs = require('@nexis/typedefs/dist/nexis-typedef').default;
 
 async function getWorkerSnapshotAt(api, hash) {
     // Get all worker state
