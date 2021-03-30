@@ -8,7 +8,7 @@ const { decodeAddress } = require('@polkadot/keyring');
 const { u8aToHex } = require('@polkadot/util');
 
 
-const typedefs = require('@nexis/typedefs/dist/nexis-typedef').default;
+const typedefs = require('@nexis/typedefs').latest;
 
 
 async function main () {

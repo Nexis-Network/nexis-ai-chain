@@ -1,7 +1,7 @@
 require('dotenv').config();
 const { ApiPromise, WsProvider } = require('@polkadot/api');
 
-const typedefs = require('@nexis/typedefs/dist/nexis-typedef').default;
+const typedefs = require('@nexis/typedefs').latest;
 const kInterval = 3000;
 
 async function main() {
