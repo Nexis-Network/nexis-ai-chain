@@ -28,7 +28,7 @@ const main = async () => {
     const receiver = keyring.addFromUri('//'+ nexisAccount);
     let nonce = (await api.query.system.account(sender.address)).nonce.toNumber();
 
-    const transferToNexis = async () => {
+    const transferToNexis = () => {
         return new Promise(async resolve => {
             const unsub = await api.tx.xTokens.transferToParachain(
                 api.createType('XCurrencyId', {
@@ -64,7 +64,7 @@ const main = async () => {
     await transferToNexis();
     console.log('--- Transfer from Acala to Nexis ---');
     console.log(`---   From: ${acalaAccount}`);
-    console.log(`---   From: ${nexisAccount}`);
+    console.log(`---     To: ${nexisAccount}`);
     console.log(`--- Amount: ${acalaAccount}`);
 }
 
