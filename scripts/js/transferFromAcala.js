@@ -64,7 +64,7 @@ const main = async () => {
     await transferToNexis();
     console.log('--- Transfer from Acala to Nexis ---');
     console.log(`---   From: ${acalaAccount}`);
-    console.log(`---   From: ${nexisAccount}`);
+    console.log(`---     To: ${nexisAccount}`);
     console.log(`--- Amount: ${acalaAccount}`);
 }
 
