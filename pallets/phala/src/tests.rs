@@ -738,7 +738,7 @@ fn test_mining_lifecycle_renew() {
 		NexisPallet::on_finalize(2);
 		System::finalize();
 		assert_matches!(events().as_slice(), [
-			Event::nexis(RawEvent::WorkerRenewed(1, x)),
+			Event::nexis(RawEvent::WorkerReset(1, x)),
 			Event::nexis(RawEvent::RewardSeed(_)),
 			Event::nexis(RawEvent::NewMiningRound(2))
 		] if x == &machine_id);
@@ -835,6 +835,7 @@ fn test_slash_offline() {
 			Event::nexis(RawEvent::WorkerStateUpdated(1)),
 			Event::nexis(RawEvent::NewMiningRound(1)),
 			Event::nexis(RawEvent::MinerStopped(1, 1)),
+			Event::nexis(RawEvent::WorkerReset(1, _)),
 			Event::nexis(RawEvent::Slash(1, 1, x, 2, y))
 		] if *x == 100 * DOLLARS && *y == 50 * DOLLARS);
 		// Check cannot be slashed twice
