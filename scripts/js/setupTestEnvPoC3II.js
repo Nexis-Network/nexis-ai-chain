@@ -43,9 +43,9 @@ async function main () {
     await waitTxAccepted(bob.address, nonceBob - 1);
 
     console.log('// Register Bob & Stash');
-    await api.tx.nexisModule.setStash(bob.address).signAndSend(bob, {nonce: nonceBob++});
+    await api.tx.nexis.setStash(bob.address).signAndSend(bob, {nonce: nonceBob++});
     await api.tx.sudo.sudo(
-        api.tx.nexisModule.forceRegisterWorker(bobStash.address, 'fake_mid', 'fake_pubkey')
+        api.tx.nexis.forceRegisterWorker(bobStash.address, 'fake_mid', 'fake_pubkey')
     ).signAndSend(root, {nonce: nonceAlice++});
 
     console.log('// Deposit stake');
@@ -57,15 +57,15 @@ async function main () {
     await api.tx.miningStaking.stake(bobStash.address, new BN(2).mul(bnUnit)).signAndSend(bobStash, {nonce: nonceBobStash++});
 
     console.log('// Start two miners');
-    await api.tx.nexisModule.startMiningIntention().signAndSend(alice, {nonce: nonceAlice++});
-    await api.tx.nexisModule.startMiningIntention().signAndSend(bob, {nonce: nonceBob++});
+    await api.tx.nexis.startMiningIntention().signAndSend(alice, {nonce: nonceAlice++});
+    await api.tx.nexis.startMiningIntention().signAndSend(bob, {nonce: nonceBob++});
 
     console.log('// Trigger next round');
     await api.tx.sudo.sudo(
         api.tx.miningStaking.forceTriggerRoundEnd()
     ).signAndSend(root, {nonce: nonceAlice++});
     await api.tx.sudo.sudo(
-        api.tx.nexisModule.forceNextRound()
+        api.tx.nexis.forceNextRound()
     ).signAndSend(root, {nonce: nonceAlice++});
     await waitTxAccepted(alice.address, nonceAlice - 1);
 }

@@ -21,14 +21,14 @@ async function main () {
     const hashBefore = await api.rpc.chain.getBlockHash(regHeight - 1);
     const hashAfter = await api.rpc.chain.getBlockHash(regHeight);
 
-    const stash = await api.query.nexisModule.stash.at(hashAfter, controller);
-    const delta = await api.query.nexisModule.pendingExitingDelta.at(hashAfter);
+    const stash = await api.query.nexis.stash.at(hashAfter, controller);
+    const delta = await api.query.nexis.pendingExitingDelta.at(hashAfter);
 
-    const onlineWorkerBefore = await api.query.nexisModule.onlineWorkers.at(hashBefore);
-    const onlineWorkerAfter = await api.query.nexisModule.onlineWorkers.at(hashAfter);
+    const onlineWorkerBefore = await api.query.nexis.onlineWorkers.at(hashBefore);
+    const onlineWorkerAfter = await api.query.nexis.onlineWorkers.at(hashAfter);
 
-    const workerInfoAfter = await api.query.nexisModule.workerState.at(hashAfter, stash);
-    const workerInfoBefore = await api.query.nexisModule.workerState.at(hashBefore, stash);
+    const workerInfoAfter = await api.query.nexis.workerState.at(hashAfter, stash);
+    const workerInfoBefore = await api.query.nexis.workerState.at(hashBefore, stash);
 
     console.log(util.inspect({
         controller,
@@ -49,14 +49,14 @@ async function main () {
     const machienIdAfter = workerInfoAfter.machineId.toJSON();
     if (machienIdBefore != machienIdAfter) {
         // Check machineId <==> stash @before
-        const oldStash0 = await api.query.nexisModule.machineOwner.at(hashBefore, machienIdBefore);
+        const oldStash0 = await api.query.nexis.machineOwner.at(hashBefore, machienIdBefore);
         console.assert(
             oldStash0.toJSON() === stash.toJSON(),
             'Before reg machineIdBefore is owned by stash');
 
         // Who owns the old machineId @after?
-        const newOwnerOfOldMachine = await api.query.nexisModule.machineOwner.at(hashAfter, machienIdBefore);
-        const newWorkerInfoOldMachine = await api.query.nexisModule.workerState.at(hashAfter, newOwnerOfOldMachine);
+        const newOwnerOfOldMachine = await api.query.nexis.machineOwner.at(hashAfter, machienIdBefore);
+        const newWorkerInfoOldMachine = await api.query.nexis.workerState.at(hashAfter, newOwnerOfOldMachine);
 
         console.log('MachineId check', util.inspect({
             newOwnerOfOldMachine: newOwnerOfOldMachine.toJSON(),

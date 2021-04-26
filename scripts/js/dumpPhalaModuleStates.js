@@ -9,7 +9,7 @@ const typedefs = require('@nexis/typedefs').latest;
 
 async function getStatsAt(api, hash, logEntries=true, logStats=true) {
     const workerState = {};
-    const entries = await api.query.nexisModule.workerState.entriesAt(hash);
+    const entries = await api.query.nexis.workerState.entriesAt(hash);
     for (let [k, v] of entries) {
         if (logEntries) {
             console.log(`${k.args.map(k => k.toHuman())} =>`, v.toJSON());
@@ -18,9 +18,9 @@ async function getStatsAt(api, hash, logEntries=true, logStats=true) {
     }
 
     const [onlineWorkers, totalPower, delta] = await Promise.all([
-        api.query.nexisModule.onlineWorkers.at(hash),
-        api.query.nexisModule.totalPower.at(hash),
-        api.query.nexisModule.pendingExitingDelta.at(hash),
+        api.query.nexis.onlineWorkers.at(hash),
+        api.query.nexis.totalPower.at(hash),
+        api.query.nexis.pendingExitingDelta.at(hash),
     ]);
     const onchainData = {
         onlineWorkers: onlineWorkers.toNumber() + delta.numWorker.toNumber(),
