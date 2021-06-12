@@ -56,7 +56,7 @@ parity-scale-codec   = { package = "parity-scale-codec", version = "2.0.0", defa
 
 # Nexis specific
 runtime = { path = "../../runtime", default-features = false, package = "nexis-node-runtime", features = ["native-nostd"] }
-pallet-nexis = { package = "pallet-nexis", path = "../../../pallets/nexis", default-features = false }
+nexis-pallets = { path = "../../../pallets/nexis", default-features = false }
 nexis-types = { path = "../../../common/types", default-features = false, features = ["enable_serde", "pruntime", "sgx"] }
 
 csv-core = { version = "0.1.10", default-features = false }
