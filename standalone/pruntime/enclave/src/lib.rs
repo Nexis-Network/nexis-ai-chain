@@ -51,7 +51,7 @@ use std::time::Duration;
 
 use pink::InkModule;
 
-extern crate pallet_nexis as nexis;
+use nexis_pallets::pallet_nexis as nexis;
 use nexis_types::{
     pruntime::{
         BlockHeaderWithEvents as GenericBlockHeaderWithEvents, HeaderToSync as GenericHeaderToSync,
