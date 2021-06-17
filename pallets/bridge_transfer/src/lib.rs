@@ -59,6 +59,10 @@ decl_event! {
 	}
 }
 
+impl nexis_types::messaging::BindTopic for Event {
+	const TOPIC: &'static [u8] = b"nexis/btc_lottery_event";
+}
+
 decl_error! {
 	pub enum Error for Module<T: Config>{
 		InvalidTransfer,
