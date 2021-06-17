@@ -60,7 +60,7 @@ decl_event! {
 }
 
 impl nexis_types::messaging::BindTopic for Event {
-	const TOPIC: &'static [u8] = b"nexis/btc_lottery_event";
+	const TOPIC: &'static [u8] = b"nexis/lottery/event";
 }
 
 decl_error! {
