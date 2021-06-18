@@ -59,9 +59,7 @@ decl_event! {
 	}
 }
 
-impl nexis_types::messaging::BindTopic for Event {
-	const TOPIC: &'static [u8] = b"nexis/lottery/event";
-}
+nexis_types::messaging::bind_topic!(Event, b"nexis/lottery/event");
 
 decl_error! {
 	pub enum Error for Module<T: Config>{
