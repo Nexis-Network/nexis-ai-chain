@@ -12,7 +12,7 @@ use sp_core::U256;
 use sp_std::convert::TryFrom;
 use sp_std::prelude::*;
 
-use nexis_pallets::{pallet_nexis, pallet_mq};
+use nexis_pallets::{pallet_nexis, pallet_mq, pallet_registry};
 
 #[cfg(test)]
 mod mock;
