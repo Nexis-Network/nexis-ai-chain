@@ -109,6 +109,7 @@ impl Session for NexisNodeRuntime {
 }
 
 impl nexis::Nexis for NexisNodeRuntime {}
+impl nexis_mq::NexisMq for NexisNodeRuntime {}
 
 impl mining_staking::MiningStaking for NexisNodeRuntime {}
 
@@ -318,6 +319,40 @@ pub mod nexis {
         pub _runtime: PhantomData<T>,
         /// The raw message, SCALE encoded
         pub msg: Vec<u8>,
+    }
+}
+
+pub mod nexis_mq {
+    use codec::Encode;
+    use core::marker::PhantomData;
+    use subxt::{balances::Balances, module, system::System, Call, Store};
+
+    use nexis_types::messaging::{MessageOrigin, SignedMessage};
+
+    #[module]
+    pub trait NexisMq: System + Balances {}
+
+    #[derive(Clone, Debug, PartialEq, Call, Encode)]
+    pub struct SyncOffchainMessageCall<T: NexisMq> {
+        pub _runtime: PhantomData<T>,
+        pub message: SignedMessage,
+    }
+
+    #[derive(Clone, Debug, Eq, PartialEq, Store, Encode)]
+    pub struct OffchainIngressStore<T: NexisMq> {
+        #[store(returns = u64)]
+        /// Runtime marker.
+        pub _runtime: PhantomData<T>,
+        pub sender: MessageOrigin,
+    }
+
+    impl<T: NexisMq> OffchainIngressStore<T> {
+        pub fn new(sender: MessageOrigin) -> Self {
+            Self {
+                _runtime: Default::default(),
+                sender,
+            }
+        }
     }
 }
 
