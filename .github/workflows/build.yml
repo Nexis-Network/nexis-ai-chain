@@ -31,3 +31,5 @@ jobs:
       with:
         name: binaries
         path: target/release/nexis-node
+    - name: Tests
+      run: cargo test --verbose
