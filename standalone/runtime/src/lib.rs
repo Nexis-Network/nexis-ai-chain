@@ -96,9 +96,9 @@ use sp_runtime::generic::Era;
 
 pub use pallet_kitties;
 pub use nexis_pallets::{
-    pallet_nexis,
-    pallet_mq,
-    pallet_registry,
+	pallet_nexis,
+	pallet_mq,
+	pallet_registry,
 	pallet_mining,
 	pallet_stakepool,
 };
@@ -554,7 +554,7 @@ parameter_types! {
 		.get(DispatchClass::Normal)
 		.max_extrinsic.expect("Normal extrinsics have a weight limit configured; qed")
 		.saturating_sub(BlockExecutionWeight::get());
-    // Solution can occupy 90% of normal block size
+	// Solution can occupy 90% of normal block size
 	pub MinerMaxLength: u32 = Perbill::from_rational(9u32, 10) *
 		*RuntimeBlockLength::get()
 		.max
@@ -1054,8 +1054,8 @@ impl pallet_mining_staking::Config for Runtime {
 }
 
 parameter_types! {
-    pub const BridgeChainId: u8 = 1;
-    pub const ProposalLifetime: BlockNumber = 50;
+	pub const BridgeChainId: u8 = 1;
+	pub const ProposalLifetime: BlockNumber = 50;
 }
 
 impl pallet_bridge::Config for Runtime {
@@ -1067,9 +1067,9 @@ impl pallet_bridge::Config for Runtime {
 }
 
 impl pallet_bridge_transfer::Config for Runtime {
-    type Event = Event;
-    type BridgeOrigin = pallet_bridge::EnsureBridge<Runtime>;
-    type Currency = Balances;
+	type Event = Event;
+	type BridgeOrigin = pallet_bridge::EnsureBridge<Runtime>;
+	type Currency = Balances;
 }
 
 impl pallet_registry::Config for Runtime {
@@ -1077,7 +1077,7 @@ impl pallet_registry::Config for Runtime {
 }
 impl pallet_mq::Config for Runtime {
 	type Event = Event;
-    type QueueNotifyConfig = msg_routing::MessageRouteConfig<Self>;
+	type QueueNotifyConfig = msg_routing::MessageRouteConfig<Self>;
 }
 impl pallet_mining::Config for Runtime {
 	type Event = Event;
@@ -1133,11 +1133,11 @@ construct_runtime!(
 		MiningStaking: pallet_mining_staking::{Pallet, Call, Storage, Event<T>},
 		ChainBridge: pallet_bridge::{Pallet, Call, Storage, Event<T>},
 		BridgeTransfer: pallet_bridge_transfer::{Pallet, Call, Config, Storage},
-        // Nexis new pallets
-        NexisMq: pallet_mq::{Pallet, Call, Event, Storage},
-        NexisRegistry: pallet_registry::{Pallet, Call, Event, Storage},
-        NexisMining: pallet_mining::{Pallet, Call, Event},
-        NexisStakePool: pallet_stakepool::{Pallet, Call, Event, Storage},
+		// Nexis new pallets
+		NexisMq: pallet_mq::{Pallet, Call, Event, Storage},
+		NexisRegistry: pallet_registry::{Pallet, Call, Event, Storage},
+		NexisMining: pallet_mining::{Pallet, Call, Event},
+		NexisStakePool: pallet_stakepool::{Pallet, Call, Event, Storage},
 	}
 );
 
