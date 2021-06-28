@@ -14,7 +14,7 @@ use assert_matches::assert_matches;
 
 use super::{mock::*, Error};
 use super::{
-	types::{BlockRewardInfo, RoundStats, WorkerStateEnum},
+	types::{messaging::BlockRewardInfo, RoundStats, WorkerStateEnum},
 	RawEvent,
 };
 use nexis_types::{PayoutReason, messaging::{Message, MessageOrigin, BalanceTransfer, Topic}};
@@ -224,16 +224,14 @@ fn test_whitelist_works() {
 		let machine_id1 = &Nexis::worker_state(1).machine_id;
 		assert_eq!(true, machine_id1.len() == 0);
 		// Check emitted events
-		assert_eq!(
-			true,
-			match events().as_slice() {[
-					Event::Nexis(RawEvent::WhitelistAdded(_)),
-					Event::Nexis(RawEvent::WorkerRegistered(1, _, _)),
-					Event::Nexis(RawEvent::WorkerUnregistered(1, _)),
-					Event::Nexis(RawEvent::WorkerRegistered(2, _, _))
-				] => true,
-				_ => false
-			}
+		assert_matches!(
+			events().as_slice(),
+			[
+				Event::Nexis(RawEvent::WhitelistAdded(_)),
+				Event::NexisMq(_), // Registered
+				Event::NexisMq(_), // Unregistered
+				Event::NexisMq(_), // Registered
+			]
 		);
 	});
 }
@@ -341,7 +339,7 @@ fn test_transfer() {
 		let sender = MessageOrigin::native_contract(2);
 		let destination = Topic::new(*b"");
 		let message = Message::new(sender, destination, transfer.encode());
-		assert_ok!(Nexis::on_message_received(&message));
+		assert_ok!(Nexis::on_transfer_message_received(&message));
 		// check balance
 		assert_eq!(10, Balances::free_balance(2));
 	});
@@ -354,9 +352,9 @@ fn test_randomness() {
 		Nexis::on_finalize(1);
 		System::finalize();
 
-		assert_ne!(
+		assert_matches!(
 			events().as_slice(),
-			[Event::Nexis(RawEvent::RewardSeed(Default::default()))]
+			[Event::NexisMq(_)]
 		);
 	});
 }
@@ -402,7 +400,7 @@ fn test_round_stats() {
 		assert_matches!(
 			events().as_slice(),
 			[
-				Event::Nexis(RawEvent::RewardSeed(_)),
+				Event::NexisMq(_), // RewardSeed
 				Event::Nexis(RawEvent::NewMiningRound(1))
 			]
 		);
@@ -614,13 +612,13 @@ fn test_mining_lifecycle_force_reregister() {
 		Nexis::on_finalize(1);
 		System::finalize();
 		assert_matches!(events().as_slice(), [
-			Event::Nexis(RawEvent::WorkerRegistered(1, x, y)),
+			Event::NexisMq(_), // WorkerRegistered
 			Event::Nexis(RawEvent::WorkerStateUpdated(1)),
-			Event::Nexis(RawEvent::RewardSeed(_)),
+			Event::NexisMq(_), // RewardSeed
 			Event::Nexis(RawEvent::MinerStarted(1, 1)),
 			Event::Nexis(RawEvent::WorkerStateUpdated(1)),
 			Event::Nexis(RawEvent::NewMiningRound(1))
-		] if x == &pubkey && y == &machine_id);
+		]);
 		assert_matches!(
 			Nexis::worker_state(1).state,
 			WorkerStateEnum::<BlockNumber>::Mining(_)
@@ -643,11 +641,11 @@ fn test_mining_lifecycle_force_reregister() {
 		System::finalize();
 		assert_matches!(events().as_slice(), [
 			Event::Nexis(RawEvent::MinerStopped(1, 1)),
-			Event::Nexis(RawEvent::WorkerUnregistered(1, x)),
-			Event::Nexis(RawEvent::WorkerRegistered(2, y, z)),
-			Event::Nexis(RawEvent::RewardSeed(_)),
+			Event::NexisMq(_), // WorkerUnregistered
+			Event::NexisMq(_), // WorkerRegistered
+			Event::NexisMq(_), // RewardSeed
 			Event::Nexis(RawEvent::NewMiningRound(2))
-		] if x == &machine_id && y == &pubkey && z == &machine_id);
+		]);
 		// WorkerState for stash1 is gone
 		assert_eq!(Nexis::worker_state(1).state, WorkerStateEnum::Empty);
 		// Stash2 now have one worker registered
@@ -679,13 +677,13 @@ fn test_mining_lifecycle_renew() {
 		Nexis::on_finalize(1);
 		System::finalize();
 		assert_matches!(events().as_slice(), [
-			Event::Nexis(RawEvent::WorkerRegistered(1, x, y)),
+			Event::NexisMq(_), // WorkerRegistered
 			Event::Nexis(RawEvent::WorkerStateUpdated(1)),
-			Event::Nexis(RawEvent::RewardSeed(_)),
+			Event::NexisMq(_), // RewardSeed
 			Event::Nexis(RawEvent::MinerStarted(1, 1)),
 			Event::Nexis(RawEvent::WorkerStateUpdated(1)),
 			Event::Nexis(RawEvent::NewMiningRound(1))
-		] if x == &pubkey && y == &machine_id);
+		]);
 		assert_matches!(
 			Nexis::worker_state(1).state,
 			WorkerStateEnum::<BlockNumber>::Mining(_)
@@ -706,10 +704,10 @@ fn test_mining_lifecycle_renew() {
 		Nexis::on_finalize(2);
 		System::finalize();
 		assert_matches!(events().as_slice(), [
-			Event::Nexis(RawEvent::WorkerReset(1, x)),
-			Event::Nexis(RawEvent::RewardSeed(_)),
+			Event::NexisMq(_), // Unregistered
+			Event::NexisMq(_), // RewardSeed
 			Event::Nexis(RawEvent::NewMiningRound(2))
-		] if x == &machine_id);
+		]);
 		assert_matches!(
 			Nexis::worker_state(1).state,
 			WorkerStateEnum::<BlockNumber>::Mining(_)
@@ -793,14 +791,14 @@ fn test_slash_offline() {
 		assert_ok!(Nexis::report_offline(Origin::signed(2), 1, 2));
 		// 4. Check events
 		assert_matches!(events().as_slice(), [
-			Event::Nexis(RawEvent::WorkerRegistered(1, _, _)),
+			Event::NexisMq(_), // Registered
 			Event::Nexis(RawEvent::WorkerStateUpdated(1)),
-			Event::Nexis(RawEvent::RewardSeed(_)),
+			Event::NexisMq(_), // RewardSeed
 			Event::Nexis(RawEvent::MinerStarted(1, 1)),
 			Event::Nexis(RawEvent::WorkerStateUpdated(1)),
 			Event::Nexis(RawEvent::NewMiningRound(1)),
 			Event::Nexis(RawEvent::MinerStopped(1, 1)),
-			Event::Nexis(RawEvent::WorkerReset(1, _)),
+			Event::NexisMq(_), // Unregistered
 			Event::Nexis(RawEvent::Slash(1, 1, x, 2, y))
 		] if *x == 100 * DOLLARS && *y == 50 * DOLLARS);
 		// Check cannot be slashed twice

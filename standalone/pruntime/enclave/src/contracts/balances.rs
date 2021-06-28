@@ -8,7 +8,6 @@ use nexis_mq::MessageOrigin;
 use serde::{Deserialize, Serialize};
 
 use nexis_pallets::pallet_mq::MessageOriginInfo as _;
-use nexis_pallets::pallet_nexis as nexis;
 
 use crate::contracts;
 use crate::contracts::{AccountIdWrapper, NativeContext};
