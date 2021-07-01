@@ -56,13 +56,8 @@ use pink::InkModule;
 use enclave_api::actions::*;
 use nexis_mq::{MessageDispatcher, MessageOrigin, MessageSendQueue};
 use nexis_pallets::pallet_mq;
-use nexis_types::{
-    pruntime::{
-        BlockHeaderWithEvents as GenericBlockHeaderWithEvents, HeaderToSync as GenericHeaderToSync,
-        StorageKV,
-    },
-    PRuntimeInfo, WorkerInfo,
-};
+use nexis_types::{PRuntimeInfo, WorkerInfo};
+use enclave_api::blocks::{BlockHeaderWithEvents, HeaderToSync, StorageKV};
 
 mod cert;
 mod contracts;
@@ -83,13 +78,6 @@ use std::collections::VecDeque;
 use system::TransactionStatus;
 use trie_storage::TrieStorage;
 use types::Error;
-
-type HeaderToSync =
-    GenericHeaderToSync<chain::BlockNumber, <chain::Runtime as frame_system::Config>::Hashing>;
-type BlockHeaderWithEvents = GenericBlockHeaderWithEvents<
-    chain::BlockNumber,
-    <chain::Runtime as frame_system::Config>::Hashing,
->;
 
 type RuntimeHasher = <chain::Runtime as frame_system::Config>::Hashing;
 type Storage = TrieStorage<RuntimeHasher>;
