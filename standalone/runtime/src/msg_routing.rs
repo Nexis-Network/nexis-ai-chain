@@ -1,6 +1,6 @@
 use super::pallet_mq;
 use nexis_pallets::nexis_legacy::OnMessageReceived;
-use nexis_types::messaging::{self, BindTopic, Lottery, Message, WorkerReportEvent};
+use nexis_types::messaging::{self, BindTopic, Lottery, Message, MiningReportEvent};
 use super::pallet_registry::RegistryEvent;
 
 type BalanceTransfer = messaging::BalanceTransfer<super::AccountId, super::Balance>;
@@ -15,7 +15,7 @@ impl pallet_mq::QueueNotifyConfig for MessageRouteConfig {
             Lottery::TOPIC => super::BridgeTransfer::on_message_received(message),
             BalanceTransfer::TOPIC => super::Nexis::on_transfer_message_received(message),
             KittyTransfer::TOPIC => super::KittyStorage::on_message_received(message),
-            WorkerReportEvent::TOPIC => super::Nexis::on_worker_message_received(message),
+            MiningReportEvent::TOPIC => super::NexisMining::on_message_received(message),
             RegistryEvent::TOPIC => super::NexisRegistry::on_message_received(message),
             _ => Ok(()),
         };
