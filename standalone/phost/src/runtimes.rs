@@ -153,7 +153,7 @@ pub mod nexis {
     };
     use core::marker::PhantomData;
 
-    use nexis_types::{messaging::BlockRewardInfo, PayoutReason};
+    use nexis_types::{messaging::HeartbeatChallenge, PayoutReason};
 
     #[derive(Encode, Decode, Debug, Default, Clone, PartialEq, Eq)]
     pub struct EthereumTxHash([u8; 32]);
@@ -163,7 +163,6 @@ pub mod nexis {
 
     #[module]
     pub trait Nexis: System + Balances {
-        #![event_type(BlockRewardInfo)]
         #![event_type(PayoutReason)]
     }
 
