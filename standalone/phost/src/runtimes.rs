@@ -153,7 +153,7 @@ pub mod nexis {
     };
     use core::marker::PhantomData;
 
-    use nexis_types::{messaging::HeartbeatChallenge, PayoutReason};
+    use nexis_types::PayoutReason;
 
     #[derive(Encode, Decode, Debug, Default, Clone, PartialEq, Eq)]
     pub struct EthereumTxHash([u8; 32]);

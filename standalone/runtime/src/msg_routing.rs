@@ -1,27 +1,42 @@
 use super::pallet_mq;
-use nexis_pallets::nexis_legacy::OnMessageReceived;
-use nexis_types::messaging::{self, BindTopic, Lottery, Message, MiningReportEvent};
-use super::pallet_registry::RegistryEvent;
-
-type BalanceTransfer = messaging::BalanceTransfer<super::AccountId, super::Balance>;
-type KittyTransfer = messaging::KittyTransfer<super::AccountId>;
+use codec::Decode;
+use frame_support::dispatch::{DispatchError, DispatchResult};
+use nexis_types::messaging::{BindTopic, DecodedMessage, Message};
 
 pub struct MessageRouteConfig;
 
+fn try_dispatch<Msg, Func>(func: Func, message: &Message) -> DispatchResult
+where
+    Msg: Decode + BindTopic,
+    Func: Fn(DecodedMessage<Msg>) -> DispatchResult,
+{
+    if message.destination.path() == Msg::TOPIC {
+        let msg: DecodedMessage<Msg> = message
+            .decode()
+            .ok_or(DispatchError::Other("MessageCodecError"))?;
+        return (func)(msg);
+    }
+    Ok(())
+}
+
 impl pallet_mq::QueueNotifyConfig for MessageRouteConfig {
     /// Handles an incoming message
-    fn on_message_received(message: &Message) {
-        let result = match &message.destination.path()[..] {
-            Lottery::TOPIC => super::BridgeTransfer::on_message_received(message),
-            BalanceTransfer::TOPIC => super::Nexis::on_transfer_message_received(message),
-            KittyTransfer::TOPIC => super::KittyStorage::on_message_received(message),
-            MiningReportEvent::TOPIC => super::NexisMining::on_message_received(message),
-            RegistryEvent::TOPIC => super::NexisRegistry::on_message_received(message),
-            _ => Ok(()),
-        };
-
-        if result.is_err() {
-            // TODO.kevin. What can we do here?
+    fn on_message_received(message: &Message) -> DispatchResult {
+        use super::*;
+        macro_rules! route_handlers {
+            ($($handler: path,)+) => {
+                $(try_dispatch($handler, message)?;)+
+            }
         }
+
+        route_handlers! {
+            NexisRegistry::on_message_received,
+            NexisMining::on_message_received,
+            NexisMining::on_gk_message_received,
+            Nexis::on_transfer_message_received,
+            BridgeTransfer::on_message_received,
+            KittyStorage::on_message_received,
+        };
+        Ok(())
     }
 }
