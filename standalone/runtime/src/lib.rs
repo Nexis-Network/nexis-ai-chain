@@ -1160,7 +1160,7 @@ construct_runtime!(
 		NexisMq: pallet_mq::{Pallet, Call, Event, Storage},
 		NexisRegistry: pallet_registry::{Pallet, Call, Event, Storage, Config<T>},
 		NexisMining: pallet_mining::{Pallet, Call, Event<T>, Storage},
-		NexisStakePool: pallet_stakepool::{Pallet, Call, Event, Storage},
+		NexisStakePool: pallet_stakepool::{Pallet, Call, Event<T>, Storage},
 	}
 );
 
