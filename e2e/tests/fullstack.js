@@ -97,7 +97,7 @@ describe('A full stack', function () {
 		assert.isFalse(processPRuntime.stopped);
 	});
 
-	describe('NexisNode', () => {
+	describe.skip('NexisNode', () => {
 		it('should have Alice registered', async function () {
 		});
 	})
