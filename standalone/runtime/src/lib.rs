@@ -1155,8 +1155,8 @@ construct_runtime!(
 		BridgeTransfer: pallet_bridge_transfer::{Pallet, Call, Event<T>, Config, Storage},
 		// Nexis new pallets
 		NexisMq: pallet_mq::{Pallet, Call, Event, Storage},
-		NexisRegistry: pallet_registry::{Pallet, Call, Event, Storage},
-		NexisMining: pallet_mining::{Pallet, Call, Event<T>},
+		NexisRegistry: pallet_registry::{Pallet, Call, Event, Storage, Config<T>},
+		NexisMining: pallet_mining::{Pallet, Call, Event<T>, Storage},
 		NexisStakePool: pallet_stakepool::{Pallet, Call, Event, Storage},
 	}
 );
