@@ -5568,6 +5568,7 @@ name = "nexis-types"
 version = "0.3.0"
 dependencies = [
  "parity-scale-codec",
+ "nexis-crypto",
  "nexis-mq",
  "serde 1.0.126",
  "sp-core",
