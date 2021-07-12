@@ -82,6 +82,8 @@ impl Runtime for NexisNodeRuntime {
         register_default_type_sizes(event_type_registry);
         event_type_registry
             .register_type_size::<nexis_types::messaging::Message>("NexisMq::Message");
+        event_type_registry
+            .register_type_size::<u8>("bridge::ChainId");
     }
 }
 
@@ -152,8 +154,7 @@ pub mod nexis {
         balances::Balances
     };
     use core::marker::PhantomData;
-
-    use nexis_types::PayoutReason;
+    use nexis_types::{messaging::BlockRewardInfo, PayoutReason, WorkerPublicKey};
 
     #[derive(Encode, Decode, Debug, Default, Clone, PartialEq, Eq)]
     pub struct EthereumTxHash([u8; 32]);
@@ -161,9 +162,11 @@ pub mod nexis {
     #[derive(Encode, Decode, Debug, Default, Clone, PartialEq, Eq)]
     pub struct EthereumAddress([u8; 20]);
 
+
     #[module]
     pub trait Nexis: System + Balances {
         #![event_type(PayoutReason)]
+        #![event_type(WorkerPublicKey)]
     }
 
     #[derive(Clone, Debug, Eq, PartialEq, Store, Encode)]
