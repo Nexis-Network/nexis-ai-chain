@@ -1087,6 +1087,7 @@ impl pallet_bridge_transfer::Config for Runtime {
 
 parameter_types! {
 	pub const ExpectedBlockTimeSec: u32 = SECS_PER_BLOCK as u32;
+	pub const MinMiningStaking: Balance = 1 * PHAS;
 }
 
 impl pallet_registry::Config for Runtime {
@@ -1102,6 +1103,8 @@ impl pallet_mining::Config for Runtime {
 	type ExpectedBlockTimeSec = ExpectedBlockTimeSec;
 	type Currency = Balances;
 	type Randomness = RandomnessCollectiveFlip;
+	type PoolOrigin = pallet_stakepool::EnsurePool<Runtime>;
+	type MinStaking = MinMiningStaking;
 }
 impl pallet_stakepool::Config for Runtime {
 	type Event = Event;
@@ -1155,9 +1158,9 @@ construct_runtime!(
 		BridgeTransfer: pallet_bridge_transfer::{Pallet, Call, Event<T>, Config, Storage},
 		// Nexis new pallets
 		NexisMq: pallet_mq::{Pallet, Call, Event, Storage},
-		NexisRegistry: pallet_registry::{Pallet, Call, Event, Storage},
-		NexisMining: pallet_mining::{Pallet, Call, Event},
-		NexisStakePool: pallet_stakepool::{Pallet, Call, Event, Storage},
+		NexisRegistry: pallet_registry::{Pallet, Call, Event, Storage, Config<T>},
+		NexisMining: pallet_mining::{Pallet, Call, Event<T>, Storage},
+		NexisStakePool: pallet_stakepool::{Pallet, Call, Event<T>, Storage},
 	}
 );
 
