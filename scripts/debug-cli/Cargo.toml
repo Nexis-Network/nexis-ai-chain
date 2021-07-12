@@ -14,4 +14,4 @@ sp-runtime = { path = "../../substrate/primitives/runtime" }
 
 nexis-types = { path = "../../common/types" }
 enclave-api = { path = "../../standalone/pruntime/enclave-api" }
-crypto = { path = "../../crates/crypto" }
+nexis-crypto = { path = "../../crates/crypto" }
