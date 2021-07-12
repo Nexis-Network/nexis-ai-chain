@@ -154,7 +154,7 @@ pub mod nexis {
         balances::Balances
     };
     use core::marker::PhantomData;
-    use nexis_types::{messaging::BlockRewardInfo, PayoutReason, WorkerPublicKey};
+    use nexis_types::{PayoutReason, WorkerPublicKey};
 
     #[derive(Encode, Decode, Debug, Default, Clone, PartialEq, Eq)]
     pub struct EthereumTxHash([u8; 32]);
