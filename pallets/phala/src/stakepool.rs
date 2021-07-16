@@ -181,15 +181,15 @@ pub mod pallet {
 			let worker_info =
 				registry::Worker::<T>::get(&pubkey).ok_or(Error::<T>::WorkerNotRegistered)?;
 
-			// check the worker has finished the benchmark
-			ensure!(
-				worker_info.intial_score != None,
-				Error::<T>::BenchmarkMissing
-			);
 			// check wheather the owner was bounded as operator
 			ensure!(
 				worker_info.operator == Some(owner.clone()),
 				Error::<T>::UnauthorizedOperator
+			);
+			// check the worker has finished the benchmark
+			ensure!(
+				worker_info.intial_score != None,
+				Error::<T>::BenchmarkMissing
 			);
 
 			// origin must be owner of pool
@@ -199,7 +199,7 @@ pub mod pallet {
 			// TODO: should we set a cap to avoid performance problem
 			let workers = &mut pool_info.workers;
 			// TODO: limite the number of workers to avoid performance issue.
-			ensure!(workers.contains(&pubkey), Error::<T>::WorkerHasAdded);
+			ensure!(!workers.contains(&pubkey), Error::<T>::WorkerHasAdded);
 
 			// generate miner account
 			let miner: T::AccountId = pool_sub_account(pid, &pubkey);
@@ -721,19 +721,15 @@ pub mod pallet {
 
 	#[cfg(test)]
 	mod test {
+		use assert_matches::assert_matches;
+		use frame_support::{assert_noop, assert_ok};
 		use hex_literal::hex;
 		use sp_runtime::AccountId32;
-		use assert_matches::assert_matches;
-		use frame_support::assert_ok;
 
 		use super::*;
 		use crate::mock::{
-			new_test_ext,
-			set_block_1,
-			events,
-			Test,
-			Origin,
-			Event as TestEvent,
+			ecdh_pubkey, events, new_test_ext, set_block_1, worker_pubkey, Event as TestEvent,
+			Origin, NexisRegistry, NexisStakePool, Test, DOLLARS,
 		};
 
 		#[test]
@@ -751,23 +747,141 @@ pub mod pallet {
 			// Check this fixed: <https://github.com/Nexis-Network/nexis-blockchain/issues/285>
 			new_test_ext().execute_with(|| {
 				set_block_1();
-				assert_ok!(Pallet::<Test>::create(Origin::signed(1)));
-				Pallet::<Test>::on_finalize(1);
-				assert_matches!(events().as_slice(), [
-					TestEvent::NexisStakePool(Event::PoolCreated(1, 0)),
-				]);
-				assert_eq!(MiningPools::<Test>::get(0), Some(PoolInfo {
-					pid: 0,
-					owner: 1,
-					payout_commission: 0,
-					owner_reward: 0,
-					pool_acc: 0,
-					total_stake: 0,
-					free_stake: 0,
-					workers: Vec::new(),
-					withdraw_queue: VecDeque::new(),
-				}));
+				assert_ok!(NexisStakePool::create(Origin::signed(1)));
+				NexisStakePool::on_finalize(1);
+				assert_matches!(
+					events().as_slice(),
+					[TestEvent::NexisStakePool(Event::PoolCreated(1, 0)),]
+				);
+				assert_eq!(
+					MiningPools::<Test>::get(0),
+					Some(PoolInfo {
+						pid: 0,
+						owner: 1,
+						payout_commission: 0,
+						owner_reward: 0,
+						pool_acc: 0,
+						total_stake: 0,
+						free_stake: 0,
+						workers: Vec::new(),
+						withdraw_queue: VecDeque::new(),
+					})
+				);
 				assert_eq!(PoolCount::<Test>::get(), 1);
+			});
+		}
+
+		#[test]
+		fn test_add_worker() {
+			new_test_ext().execute_with(|| {
+				set_block_1();
+				let worker1 = worker_pubkey(1);
+				let worker2 = worker_pubkey(2);
+
+				assert_ok!(NexisRegistry::force_register_worker(
+					Origin::root(),
+					worker1.clone(),
+					ecdh_pubkey(1),
+					Some(1)
+				));
+
+				// Create a pool (pid = 0)
+				assert_ok!(NexisStakePool::create(Origin::signed(1)));
+				// Bad inputs
+				assert_noop!(
+					NexisStakePool::add_worker(Origin::signed(1), 1, worker2.clone()),
+					Error::<Test>::WorkerNotRegistered
+				);
+				assert_noop!(
+					NexisStakePool::add_worker(Origin::signed(2), 0, worker1.clone()),
+					Error::<Test>::UnauthorizedOperator
+				);
+				assert_noop!(
+					NexisStakePool::add_worker(Origin::signed(1), 0, worker1.clone()),
+					Error::<Test>::BenchmarkMissing
+				);
+				// Add benchmark and retry
+				NexisRegistry::internal_set_benchmark(&worker1, Some(1));
+				assert_ok!(NexisStakePool::add_worker(
+					Origin::signed(1),
+					0,
+					worker1.clone()
+				));
+				// Other bad cases
+				assert_noop!(
+					NexisStakePool::add_worker(Origin::signed(1), 100, worker1.clone()),
+					Error::<Test>::PoolNotExist
+				);
+				// Bind one worker to antoher pool (pid = 1)
+				assert_ok!(NexisStakePool::create(Origin::signed(1)));
+				assert_noop!(
+					NexisStakePool::add_worker(Origin::signed(1), 1, worker1.clone()),
+					Error::<Test>::MinerBindingCallFailed
+				);
+			});
+		}
+
+		#[test]
+		fn test_full_procedure() {
+			new_test_ext().execute_with(|| {
+				set_block_1();
+				let worker1 = worker_pubkey(1);
+				let worker2 = worker_pubkey(2);
+				// Register workers
+				assert_ok!(NexisRegistry::force_register_worker(
+					Origin::root(),
+					worker1.clone(),
+					ecdh_pubkey(1),
+					Some(1)
+				));
+				assert_ok!(NexisRegistry::force_register_worker(
+					Origin::root(),
+					worker2.clone(),
+					ecdh_pubkey(2),
+					Some(1)
+				));
+				NexisRegistry::internal_set_benchmark(&worker1, Some(1));
+				NexisRegistry::internal_set_benchmark(&worker2, Some(1));
+				// Create a pool (pid = 0)
+				assert_ok!(NexisStakePool::create(Origin::signed(1)));
+				assert_ok!(NexisStakePool::add_worker(
+					Origin::signed(1),
+					0,
+					worker1.clone()
+				));
+				assert_ok!(NexisStakePool::add_worker(
+					Origin::signed(1),
+					0,
+					worker2.clone()
+				));
+				assert_ok!(NexisStakePool::deposit(Origin::signed(1), 0, 100 * DOLLARS));
+				assert_ok!(NexisStakePool::deposit(Origin::signed(2), 0, 200 * DOLLARS));
+				assert_ok!(NexisStakePool::start_mining(
+					Origin::signed(1),
+					0,
+					worker1.clone(),
+					100 * DOLLARS
+				));
+				assert_ok!(NexisStakePool::start_mining(
+					Origin::signed(1),
+					0,
+					worker2.clone(),
+					100 * DOLLARS
+				));
+				// Withdraw free funds
+				assert_ok!(NexisStakePool::withdraw(
+					Origin::signed(2),
+					0,
+					100 * DOLLARS
+				));
+				// TODO: check balance
+				// TODO: check queued withdraw
+				//   - withdraw 100 PHA
+				//   - stop a worker
+				//   - wait CD, withdraw succeeded
+				//   - withdraw another 100 PHA
+				//   - wait 3d, force stop
+				//   - wait 7d, withdraw succeeded
 			});
 		}
 	}
