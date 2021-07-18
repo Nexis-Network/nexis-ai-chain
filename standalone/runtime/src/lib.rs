@@ -1068,7 +1068,6 @@ impl pallet_registry::Config for Runtime {
 	type UnixTime = Timestamp;
 }
 impl pallet_mq::Config for Runtime {
-	type Event = Event;
 	type QueueNotifyConfig = msg_routing::MessageRouteConfig;
 }
 impl pallet_mining::Config for Runtime {
@@ -1131,7 +1130,7 @@ construct_runtime!(
 		ChainBridge: pallet_bridge::{Pallet, Call, Storage, Event<T>},
 		BridgeTransfer: pallet_bridge_transfer::{Pallet, Call, Event<T>, Config, Storage},
 		// Nexis new pallets
-		NexisMq: pallet_mq::{Pallet, Call, Event, Storage},
+		NexisMq: pallet_mq::{Pallet, Call, Storage},
 		NexisRegistry: pallet_registry::{Pallet, Call, Event, Storage, Config<T>},
 		NexisMining: pallet_mining::{Pallet, Call, Event<T>, Storage, Config},
 		NexisStakePool: pallet_stakepool::{Pallet, Call, Event<T>, Storage},
