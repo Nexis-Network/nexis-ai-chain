@@ -753,7 +753,7 @@ pub mod pallet {
 
 		use super::*;
 		use crate::mock::{
-			ecdh_pubkey, events, new_test_ext, set_block_1, worker_pubkey, Event as TestEvent,
+			ecdh_pubkey, take_events, new_test_ext, set_block_1, worker_pubkey, Event as TestEvent,
 			Origin, NexisRegistry, NexisStakePool, Test, DOLLARS,
 		};
 
@@ -775,7 +775,7 @@ pub mod pallet {
 				assert_ok!(NexisStakePool::create(Origin::signed(1)));
 				NexisStakePool::on_finalize(1);
 				assert_matches!(
-					events().as_slice(),
+					take_events().as_slice(),
 					[TestEvent::NexisStakePool(Event::PoolCreated(1, 0)),]
 				);
 				assert_eq!(
