@@ -160,7 +160,7 @@ pub fn events() -> Vec<Event> {
 }
 
 pub fn messages() -> Vec<Message> {
-	let messages = NexisMq::messages().unwrap_or_default();
+	let messages = NexisMq::messages();
 	println!("messages(): {:?}", messages);
 	messages
 }
