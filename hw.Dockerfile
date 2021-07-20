@@ -29,7 +29,7 @@ RUN mkdir prebuilt
 
 RUN cd nexis-blockchain && \
     PATH="$PATH:$HOME/.cargo/bin" cargo build --release && \
-    cp ./target/release/phost /root/prebuilt && \
+    cp ./target/release/pherry /root/prebuilt && \
     cp ./target/release/nexis-node /root/prebuilt && \
     PATH="$PATH:$HOME/.cargo/bin" cargo clean && \
     rm -rf /root/.cargo/registry && \
