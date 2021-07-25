@@ -751,6 +751,7 @@ dependencies = [
  "frame-system",
  "parity-scale-codec 2.2.0",
  "nexis-node-runtime",
+ "nexis-types",
  "prost",
  "prpc",
  "sp-application-crypto",
