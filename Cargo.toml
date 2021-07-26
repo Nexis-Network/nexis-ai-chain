@@ -19,6 +19,8 @@ members = [
 	"crates/trie-storage",
 	"crates/nexis-mq",
 	"crates/crypto",
+	"crates/prpc",
+	"crates/prpc-build",
 	"pallets/nexis",
 	"pallets/bridge",
 	"scripts/toml-upgrade-version",
