@@ -70,7 +70,7 @@ use nexis_crypto::{
 };
 use nexis_mq::{BindTopic, MessageDispatcher, MessageOrigin, MessageSendQueue};
 use nexis_pallets::pallet_mq;
-use nexis_types::PRuntimeInfo;
+use nexis_types::WorkerRegistrationInfo;
 
 mod benchmark;
 mod cert;
