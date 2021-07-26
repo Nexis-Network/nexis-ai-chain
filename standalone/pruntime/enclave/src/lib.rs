@@ -70,7 +70,7 @@ use nexis_crypto::{
 };
 use nexis_mq::{BindTopic, MessageDispatcher, MessageOrigin, MessageSendQueue};
 use nexis_pallets::pallet_mq;
-use nexis_types::WorkerRegistrationInfo;
+use nexis_types::{WorkerPublicKey, WorkerRegistrationInfo};
 
 mod benchmark;
 mod cert;
@@ -1315,9 +1315,8 @@ fn test(_param: TestReq) -> Result<Value, Value> {
     Ok(json!({}))
 }
 
-mod identity {
+mod gatekeeper {
     use super::*;
-    type WorkerPublicKey = sp_core::sr25519::Public;
 
     pub fn is_gatekeeper(pubkey: &WorkerPublicKey, chain_storage: &Storage) -> bool {
         let key = storage_prefix("NexisRegistry", "Gatekeeper");
