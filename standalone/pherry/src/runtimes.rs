@@ -145,7 +145,7 @@ pub mod grandpa {
 
 pub mod nexis_registry {
     use codec::Encode;
-    use nexis_types::PRuntimeInfo;
+    use nexis_types::WorkerRegistrationInfo;
     use core::marker::PhantomData;
     use nexis_pallets::registry::Attestation;
     use subxt::{module, system::System, Call};
@@ -160,7 +160,7 @@ pub mod nexis_registry {
         /// Runtime marker
         pub _runtime: PhantomData<T>,
         /// The runtime info
-        pub pruntime_info: PRuntimeInfo<T::AccountId>,
+        pub pruntime_info: WorkerRegistrationInfo<T::AccountId>,
         /// The enclave attestation
         pub attestation: Attestation,
     }
