@@ -1075,7 +1075,6 @@ impl pallet_mining::Config for Runtime {
 	type ExpectedBlockTimeSec = ExpectedBlockTimeSec;
 	type Currency = Balances;
 	type Randomness = RandomnessCollectiveFlip;
-	type MinStaking = MinMiningStaking;
 	type OnReward = NexisStakePool;
 	type OnUnbound = NexisStakePool;
 	type OnReclaim = NexisStakePool;
