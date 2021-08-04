@@ -1088,6 +1088,7 @@ impl pallet_mining::Config for Runtime {
 	type OnReward = NexisStakePool;
 	type OnUnbound = NexisStakePool;
 	type OnReclaim = NexisStakePool;
+	type OnStopped = NexisStakePool;
 }
 impl pallet_stakepool::Config for Runtime {
 	type Event = Event;
