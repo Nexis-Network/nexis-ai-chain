@@ -1,6 +1,9 @@
 use crate::{mining, mq, registry, stakepool};
 
-use frame_support::{parameter_types, traits::GenesisBuild};
+use frame_support::{
+	parameter_types,
+	traits::{GenesisBuild, OnFinalize, OnInitialize},
+};
 use frame_support_test::TestRandomness;
 use frame_system as system;
 use nexis_types::messaging::Message;
@@ -110,6 +113,7 @@ impl mining::Config for Test {
 	type OnReward = NexisStakePool;
 	type OnUnbound = NexisStakePool;
 	type OnReclaim = NexisStakePool;
+	type OnStopped = NexisStakePool;
 }
 
 impl stakepool::Config for Test {
@@ -226,4 +230,19 @@ pub fn elapse_seconds(sec: u64) {
 pub fn elapse_cool_down() {
 	let now = Timestamp::get();
 	Timestamp::set_timestamp(now + NexisMining::cool_down_period() * 1000);
+}
+
+pub fn teleport_to_block(n: u64) {
+	let now = System::block_number();
+	NexisStakePool::on_finalize(now);
+	NexisMining::on_finalize(now);
+	NexisRegistry::on_finalize(now);
+	NexisMq::on_finalize(now);
+	System::on_finalize(now);
+	System::set_block_number(n);
+	System::on_initialize(System::block_number());
+	NexisMq::on_initialize(System::block_number());
+	NexisRegistry::on_initialize(System::block_number());
+	NexisMining::on_initialize(System::block_number());
+	NexisStakePool::on_initialize(System::block_number());
 }
