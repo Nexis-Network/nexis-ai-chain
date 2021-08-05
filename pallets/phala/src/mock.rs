@@ -33,7 +33,7 @@ frame_support::construct_runtime!(
 		Timestamp: pallet_timestamp::{Pallet, Call, Storage, Inherent},
 		Balances: pallet_balances::{Pallet, Call, Storage, Config<T>, Event<T>},
 		// Pallets to test
-		NexisMq: mq::{Pallet},
+		NexisMq: mq::{Pallet, Call},
 		NexisRegistry: registry::{Pallet, Event, Storage, Config<T>},
 		NexisMining: mining::{Pallet, Event<T>, Storage, Config},
 		NexisStakePool: stakepool::{Pallet, Event<T>},
@@ -101,6 +101,17 @@ pub const CENTS: Balance = DOLLARS / 100;
 
 impl mq::Config for Test {
 	type QueueNotifyConfig = ();
+	type CallMatcher = MqCallMatcher;
+}
+
+pub struct MqCallMatcher;
+impl mq::CallMatcher<Test> for MqCallMatcher {
+	fn match_call(call: &Call) -> Option<&mq::Call<Test>> {
+		match call {
+			Call::NexisMq(mq_call) => Some(mq_call),
+			_ => None,
+		}
+	}
 }
 
 impl registry::Config for Test {
