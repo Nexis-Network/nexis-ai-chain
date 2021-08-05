@@ -1413,6 +1413,7 @@ dependencies = [
  "hex",
  "parity-scale-codec",
  "nexis-crypto",
+ "nexis-pallets",
  "nexis-types",
  "sp-runtime",
  "structopt",
