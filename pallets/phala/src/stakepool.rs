@@ -1540,7 +1540,11 @@ pub mod pallet {
 				);
 				// Stake more than account1 has
 				assert_noop!(
-					NexisStakePool::contribute(Origin::signed(1), 0, Balances::free_balance(1) + 1,),
+					NexisStakePool::contribute(
+						Origin::signed(1),
+						0,
+						Balances::usable_balance(1) + 1
+					),
 					Error::<Test>::InsufficientBalance,
 				);
 			});
