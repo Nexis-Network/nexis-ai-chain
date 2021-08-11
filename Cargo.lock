@@ -1606,6 +1606,8 @@ dependencies = [
  "derive_more",
  "frame-system",
  "parity-scale-codec",
+ "nexis-crypto",
+ "nexis-mq",
  "nexis-node-runtime",
  "nexis-types",
  "prost 0.8.0",
