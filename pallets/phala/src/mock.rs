@@ -127,6 +127,7 @@ impl mining::Config for Test {
 	type OnUnbound = NexisStakePool;
 	type OnReclaim = NexisStakePool;
 	type OnStopped = NexisStakePool;
+	type OnTreasurySettled = ();
 }
 
 impl stakepool::Config for Test {
@@ -134,6 +135,7 @@ impl stakepool::Config for Test {
 	type Currency = Balances;
 	type MinContribution = MinContribution;
 	type GracePeriod = MiningGracePeriod;
+	type OnSlashed = ();
 }
 
 pub struct MockValidator;
