@@ -3252,8 +3252,10 @@ dependencies = [
 name = "nexis-types"
 version = "0.3.0"
 dependencies = [
+ "hex",
  "parity-scale-codec",
  "nexis-mq",
+ "prpc",
  "serde",
  "sp-core",
 ]
