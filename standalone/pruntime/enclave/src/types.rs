@@ -2,8 +2,8 @@ use crate::std::fmt::Debug;
 use crate::std::vec::Vec;
 use anyhow::Result;
 use core::fmt;
-use nexis_types::contract::ContractQueryError;
 use parity_scale_codec::{Decode, Encode};
+use nexis_types::contract::ContractQueryError;
 
 extern crate runtime as chain;
 
