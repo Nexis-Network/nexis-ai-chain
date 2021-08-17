@@ -751,6 +751,8 @@ dependencies = [
  "derive_more",
  "frame-system",
  "parity-scale-codec 2.2.0",
+ "nexis-crypto",
+ "nexis-mq",
  "nexis-node-runtime",
  "nexis-types",
  "prost",
@@ -2323,8 +2325,10 @@ dependencies = [
 name = "nexis-types"
 version = "0.3.0"
 dependencies = [
+ "hex 0.4.3",
  "parity-scale-codec 2.2.0",
  "nexis-mq",
+ "prpc",
  "serde 1.0.127",
  "sp-core",
  "sp-runtime",
