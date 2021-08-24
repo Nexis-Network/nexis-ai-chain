@@ -18,3 +18,5 @@ nexis-types = { path = "../../common/types" }
 nexis-pallets = { path = "../../pallets/nexis" }
 enclave-api = { path = "../../standalone/pruntime/enclave-api" }
 nexis-crypto = { path = "../../crates/crypto" }
+
+tokio = { version = "1.10.0", features = ["full"] }
