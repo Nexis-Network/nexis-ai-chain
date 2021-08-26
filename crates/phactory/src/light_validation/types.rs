@@ -1,1 +1,1 @@
-pub use nexis_enclave_api::blocks::{AuthoritySet, AuthoritySetChange};
+pub use phactory_api::blocks::{AuthoritySet, AuthoritySetChange};

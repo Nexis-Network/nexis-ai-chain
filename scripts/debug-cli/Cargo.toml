@@ -16,7 +16,7 @@ sc-finality-grandpa = { path = "../../substrate/client/finality-grandpa" }
 
 nexis-types = { path = "../../crates/nexis-types" }
 nexis-pallets = { path = "../../pallets/nexis" }
-nexis-enclave-api = { path = "../../standalone/pruntime/enclave-api" }
+phactory-api = { path = "../../crates/phactory/api" }
 nexis-crypto = { path = "../../crates/nexis-crypto" }
 
 tokio = { version = "1.10.0", features = ["full"] }
