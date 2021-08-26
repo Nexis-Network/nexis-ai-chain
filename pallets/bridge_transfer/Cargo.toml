@@ -23,7 +23,7 @@ sp-arithmetic = { default-features = false, path = "../../substrate/primitives/a
 frame-support = { default-features = false, path = "../../substrate/frame/support" }
 frame-system = { default-features = false, path = "../../substrate/frame/system" }
 
-nexis-types = { path = "../../common/types", default-features = false }
+nexis-types = { path = "../../crates/nexis-types", default-features = false }
 nexis-pallets = { path = "../nexis", default-features = false }
 pallet-bridge = { path = "../bridge" , default-features = false }
 hex = { version = "0.4", default-features = false }

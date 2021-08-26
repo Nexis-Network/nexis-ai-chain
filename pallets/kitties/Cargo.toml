@@ -24,7 +24,7 @@ pallet-randomness-collective-flip = { default-features = false, path = "../../su
 
 pallet-balances = { default-features = false, path = "../../substrate/frame/balances" }
 nexis-pallets = { path = "../nexis", default-features = false }
-nexis-types = { path = "../../common/types", default-features = false }
+nexis-types = { path = "../../crates/nexis-types", default-features = false }
 
 [features]
 default = ["std"]

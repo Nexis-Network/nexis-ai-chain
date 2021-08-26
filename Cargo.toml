@@ -10,17 +10,18 @@ exclude = [
 ]
 
 members = [
-	"common/types",
 	"standalone/executor",
 	"standalone/rpc",
-    "standalone/node",
+	"standalone/node",
 	"standalone/runtime",
 	"standalone/pherry",
-	"crates/trie-storage",
+	"crates/nexis-trie-storage",
 	"crates/nexis-mq",
-	"crates/crypto",
+	"crates/nexis-crypto",
 	"crates/prpc",
 	"crates/prpc-build",
+	"crates/nexis-node-rpc-ext",
+	"crates/nexis-types",
 	"pallets/nexis",
 	"pallets/nexis/mq-runtime-api",
 	"pallets/bridge",

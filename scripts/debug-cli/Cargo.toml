@@ -14,9 +14,9 @@ sp-runtime = { path = "../../substrate/primitives/runtime" }
 frame-support = { path = "../../substrate/frame/support" }
 sc-finality-grandpa = { path = "../../substrate/client/finality-grandpa" }
 
-nexis-types = { path = "../../common/types" }
+nexis-types = { path = "../../crates/nexis-types" }
 nexis-pallets = { path = "../../pallets/nexis" }
-enclave-api = { path = "../../standalone/pruntime/enclave-api" }
-nexis-crypto = { path = "../../crates/crypto" }
+nexis-enclave-api = { path = "../../standalone/pruntime/enclave-api" }
+nexis-crypto = { path = "../../crates/nexis-crypto" }
 
 tokio = { version = "1.10.0", features = ["full"] }
