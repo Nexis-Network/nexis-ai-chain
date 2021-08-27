@@ -45,11 +45,11 @@ use http_req::request::{Method, Request};
 
 // use pink::InkModule;
 
-use enclave_api::prpc::InitRuntimeResponse;
-use enclave_api::storage_sync::{
+use nexis_enclave_api::prpc::InitRuntimeResponse;
+use nexis_enclave_api::storage_sync::{
     ParachainSynchronizer, SolochainSynchronizer, StorageSynchronizer,
 };
-use enclave_api::{
+use nexis_enclave_api::{
     actions::*,
     blocks::{self, SyncCombinedHeadersReq, SyncParachainHeaderReq},
 };
