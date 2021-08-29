@@ -7,9 +7,9 @@ use core::fmt;
 use log::info;
 
 use chain::pallet_registry::RegistryEvent;
-pub use nexis_enclave_api::prpc::{GatekeeperRole, GatekeeperStatus};
 use parity_scale_codec::{Decode, Encode};
 use nexis_crypto::{aead, ecdh, sr25519::KDF};
+pub use nexis_enclave_api::prpc::{GatekeeperRole, GatekeeperStatus};
 use nexis_mq::{
     BadOrigin, MessageDispatcher, MessageOrigin, MessageSendQueue, Sr25519MessageChannel,
     TypedReceiveError, TypedReceiver,
