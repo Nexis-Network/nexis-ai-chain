@@ -1,7 +1,7 @@
 require('dotenv').config();
 const { ApiPromise, WsProvider } = require('@polkadot/api');
 
-const typedefs = require('@nexis/typedefs').latest;
+const typedefs = require('@nexis/typedefs').nexisDev;
 
 async function main() {
     const wsProvider = new WsProvider(process.env.ENDPOINT);

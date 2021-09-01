@@ -7,7 +7,7 @@ require('dotenv').config();
 const { ApiPromise, Keyring, WsProvider } = require('@polkadot/api');
 const BN = require('bn.js');
 
-const typedefs = require('@nexis/typedefs').latest;
+const typedefs = require('@nexis/typedefs').nexisDev;
 const bn1e12 = new BN(10).pow(new BN(12));
 const data = require('./tmp/controllers.json');
 const kDryRun = parseInt(process.env.DRYRUN || '0') === 1;  // TODO

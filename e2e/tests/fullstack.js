@@ -8,7 +8,7 @@ const { cryptoWaitReady, mnemonicGenerate } = require('@polkadot/util-crypto');
 
 const { types, typeAlias } = require('./typeoverride');
 // TODO: fixit
-// const types = require('@nexis/typedefs').latest;
+// const types = require('@nexis/typedefs').nexisDev;
 
 const { Process, TempDir } = require('../pm');
 const { PRuntimeApi } = require('../pruntime');

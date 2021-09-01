@@ -4,7 +4,7 @@ require('dotenv').config();
 
 const { ApiPromise, WsProvider } = require('@polkadot/api');
 
-const typedefs = require('@nexis/typedefs').latest;
+const typedefs = require('@nexis/typedefs').nexisDev;
 
 async function hashOfHeight(api, height) {
     return await api.rpc.chain.getBlockHash(height);
