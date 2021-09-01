@@ -20,6 +20,7 @@ members = [
 	"crates/nexis-crypto",
 	"crates/prpc",
 	"crates/prpc-build",
+	"crates/nexis-node-rpc-ext",
 	"crates/phactory",
 	"crates/phactory/api",
 	"crates/phactory/pal",
