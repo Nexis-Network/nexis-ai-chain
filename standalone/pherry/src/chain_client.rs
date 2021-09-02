@@ -6,7 +6,7 @@ use crate::{
 use anyhow::{anyhow, Result};
 use codec::Decode;
 use codec::Encode;
-use nexis_enclave_api::blocks::{ParaId, StorageProof};
+use phactory_api::blocks::{ParaId, StorageProof};
 use nexis_types::messaging::MessageOrigin;
 use nexis_node_rpc_ext::MakeInto as _;
 use serde_json::to_value;

@@ -40,4 +40,4 @@ nexis-types = { path = "../../crates/nexis-types" }
 nexis-pallets = { path = "../../pallets/nexis" }
 nexis-trie-storage = { path = "../../crates/nexis-trie-storage" }
 nexis-node-rpc-ext = { path = "../../crates/nexis-node-rpc-ext" }
-nexis-enclave-api = { path = "../../standalone/pruntime/enclave-api" }
+phactory-api = { path = "../../crates/phactory/api" }
