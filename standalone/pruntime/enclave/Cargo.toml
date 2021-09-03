@@ -59,6 +59,7 @@ aho-corasick = { git = "https://github.com/Nexis-Network/aho-corasick-sgx.git", 
 futures-executor = { git = "https://github.com/Nexis-Network/futures-rs-sgx.git", branch = "nexis" }
 event-listener = { git = "https://github.com/Nexis-Network/event-listener-sgx.git", branch = "nexis" }
 parking_lot_core = { git = "https://github.com/Nexis-Network/parking_lot-sgx.git", branch = "nexis" }
+cpufeatures = { git = "https://github.com/Nexis-Network/cpufeatures-sgx.git", branch = "nexis" }
 
 [patch.'https://github.com/apache/teaclave-sgx-sdk.git']
 # sgx_alloc = { path = "../../../teaclave-sgx-sdk/sgx_alloc" }
