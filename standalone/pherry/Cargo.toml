@@ -41,3 +41,5 @@ nexis-pallets = { path = "../../pallets/nexis" }
 nexis-trie-storage = { path = "../../crates/nexis-trie-storage" }
 nexis-node-rpc-ext = { path = "../../crates/nexis-node-rpc-ext" }
 phactory-api = { path = "../../crates/phactory/api" }
+
+maxminddb = "0.17"
