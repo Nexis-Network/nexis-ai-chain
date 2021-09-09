@@ -170,9 +170,9 @@ pub mod nexis_registry {
 pub mod nexis_mq {
     use codec::Encode;
     use core::marker::PhantomData;
-    use subxt::{balances::Balances, module, system::System, Call, Store};
+    use subxt::{balances::Balances, module, system::System, Call};
 
-    use nexis_types::messaging::{MessageOrigin, SignedMessage};
+    use nexis_types::messaging::SignedMessage;
 
     #[module]
     pub trait NexisMq: System + Balances {}
@@ -181,23 +181,6 @@ pub mod nexis_mq {
     pub struct SyncOffchainMessageCall<T: NexisMq> {
         pub _runtime: PhantomData<T>,
         pub message: SignedMessage,
-    }
-
-    #[derive(Clone, Debug, Eq, PartialEq, Store, Encode)]
-    pub struct OffchainIngressStore<T: NexisMq> {
-        #[store(returns = u64)]
-        /// Runtime marker.
-        pub _runtime: PhantomData<T>,
-        pub sender: MessageOrigin,
-    }
-
-    impl<T: NexisMq> OffchainIngressStore<T> {
-        pub fn new(sender: MessageOrigin) -> Self {
-            Self {
-                _runtime: Default::default(),
-                sender,
-            }
-        }
     }
 }
 
