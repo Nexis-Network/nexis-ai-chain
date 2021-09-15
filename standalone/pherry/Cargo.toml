@@ -40,6 +40,6 @@ nexis-types = { path = "../../crates/nexis-types" }
 nexis-pallets = { path = "../../pallets/nexis" }
 nexis-trie-storage = { path = "../../crates/nexis-trie-storage" }
 nexis-node-rpc-ext = { path = "../../crates/nexis-node-rpc-ext" }
-phactory-api = { path = "../../crates/phactory/api" }
+phactory-api = { path = "../../crates/phactory/api", features = ["pruntime-client"] }
 
 maxminddb = "0.17"
