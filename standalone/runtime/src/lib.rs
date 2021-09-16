@@ -100,6 +100,7 @@ use sp_runtime::generic::Era;
 pub use pallet_kitties;
 pub use nexis_pallets::{
 	pallet_mq,
+	pallet_ott,
 	pallet_registry,
 	pallet_mining,
 	pallet_stakepool,
@@ -1121,6 +1122,10 @@ impl pallet_stakepool::Config for Runtime {
 	type OnSlashed = Treasury;
 	type MiningSwitchOrigin = EnsureRootOrHalfCouncil;
 }
+impl pallet_ott::Config for Runtime {
+	type Event = Event;
+	type Currency = Balances;
+}
 
 construct_runtime!(
 	pub enum Runtime where
@@ -1170,6 +1175,7 @@ construct_runtime!(
 		NexisRegistry: pallet_registry::{Pallet, Call, Event, Storage, Config<T>},
 		NexisMining: pallet_mining::{Pallet, Call, Event<T>, Storage, Config},
 		NexisStakePool: pallet_stakepool::{Pallet, Call, Event<T>, Storage},
+		NexisOneshotTransfer: pallet_ott::{Pallet, Call, Event<T>, Storage},
 	}
 );
 
