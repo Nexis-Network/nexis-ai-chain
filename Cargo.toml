@@ -15,6 +15,7 @@ members = [
 	"standalone/node",
 	"standalone/runtime",
 	"standalone/pherry",
+	"standalone/replay",
 	"crates/nexis-trie-storage",
 	"crates/nexis-mq",
 	"crates/nexis-crypto",
