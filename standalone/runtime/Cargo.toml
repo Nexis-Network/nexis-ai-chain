@@ -232,5 +232,5 @@ try-runtime = [
 	"pallet-society/try-runtime",
 	"pallet-recovery/try-runtime",
 	"pallet-vesting/try-runtime",
-    "nexis-pallets/try-runtime",
+	"nexis-pallets/try-runtime",
 ]
