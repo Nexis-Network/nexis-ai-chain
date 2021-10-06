@@ -136,7 +136,6 @@ impl mining::Config for Test {
 	type Randomness = TestRandomness<Self>;
 	type OnReward = NexisStakePool;
 	type OnUnbound = NexisStakePool;
-	type OnReclaim = NexisStakePool;
 	type OnStopped = NexisStakePool;
 	type OnTreasurySettled = ();
 	type UpdateTokenomicOrigin = frame_system::EnsureRoot<Self::AccountId>;
