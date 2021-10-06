@@ -1107,7 +1107,6 @@ impl pallet_mining::Config for Runtime {
 	type Randomness = RandomnessCollectiveFlip;
 	type OnReward = NexisStakePool;
 	type OnUnbound = NexisStakePool;
-	type OnReclaim = NexisStakePool;
 	type OnStopped = NexisStakePool;
 	type OnTreasurySettled = Treasury;
 	type UpdateTokenomicOrigin = EnsureRootOrHalfCouncil;
