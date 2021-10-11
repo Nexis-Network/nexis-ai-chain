@@ -27,6 +27,7 @@ members = [
 	"crates/phactory/pal",
 	"crates/nexis-types",
 	"crates/nexis-async-executor",
+	"crates/nexis-allocator",
 	"pallets/nexis",
 	"pallets/nexis/mq-runtime-api",
 	"pallets/bridge",
