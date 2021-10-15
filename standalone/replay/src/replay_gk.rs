@@ -6,11 +6,11 @@ use std::time::Duration;
 
 use anyhow::Error;
 use anyhow::Result;
-use parity_scale_codec::{Decode, Encode};
 use phactory::{gk, BlockInfo, SideTaskManager, StorageExt};
 use nexis_mq::MessageDispatcher;
+use nexis_mq::Path;
 use nexis_trie_storage::TrieStorage;
-use nexis_types::{messaging::MiningInfoUpdateEvent, WorkerPublicKey};
+use nexis_types::WorkerPublicKey;
 use pherry::chain_client::StorageKey;
 use pherry::types::{BlockNumber, BlockWithChanges, Hashing, NumberOrHex, XtClient};
 use tokio::sync::{mpsc, Mutex};
@@ -143,14 +143,8 @@ impl ReplayFactory {
 
 struct ReplayMsgChannel;
 
-impl gk::MessageChannel for ReplayMsgChannel {
-    fn push_message<M: Encode + nexis_types::messaging::BindTopic>(&self, message: M) {
-        if let Ok(msg) = MiningInfoUpdateEvent::<BlockNumber>::decode(&mut &message.encode()[..]) {
-            log::debug!("Report mining event: {:#?}", msg);
-        }
-    }
-
-    fn set_dummy(&self, _dummy: bool) {}
+impl nexis_mq::traits::MessageChannel for ReplayMsgChannel {
+    fn push_data(&self, _data: Vec<u8>, _to: impl Into<Path>) {}
 }
 
 pub async fn fetch_genesis_storage(
