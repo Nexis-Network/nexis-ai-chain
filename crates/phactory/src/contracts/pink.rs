@@ -186,6 +186,8 @@ pub mod messaging {
     use nexis_types::WorkerPublicKey;
     use pink::types::AccountId;
 
+    pub use nexis_types::messaging::{WorkerPinkReport, ContractInfo};
+
     bind_topic!(WorkerPinkRequest, b"nexis/pink/worker/request");
     #[derive(Encode, Decode, Debug)]
     pub enum WorkerPinkRequest {
@@ -199,23 +201,6 @@ pub mod messaging {
             salt: Vec<u8>,
             key: Sr25519SecretKey,
         },
-    }
-
-    bind_topic!(WorkerPinkReport, b"nexis/pink/worker/report");
-    #[derive(Encode, Decode, Debug)]
-    pub enum WorkerPinkReport {
-        DeployStatus {
-            nonce: Vec<u8>,
-            owner: AccountId,
-            result: Result<ContractInfo, String>,
-        },
-    }
-
-    #[derive(Encode, Decode, Debug)]
-    pub struct ContractInfo {
-        pub id: ContractId,
-        pub group_id: ContractGroupId,
-        pub pubkey: EcdhPublicKey,
     }
 
     bind_topic!(GKPinkRequest, b"nexis/pink/gk/request");
