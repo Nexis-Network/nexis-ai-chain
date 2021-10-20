@@ -30,6 +30,7 @@ members = [
 	"crates/nexis-async-executor",
 	"crates/nexis-allocator",
 	"crates/pink",
+	"crates/pink/pink-extension",
 	"pallets/nexis",
 	"pallets/nexis/mq-runtime-api",
 	"pallets/bridge",
