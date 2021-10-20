@@ -40,15 +40,10 @@ impl Pink {
         input_data: Vec<u8>,
         salt: Vec<u8>,
     ) -> Result<Self> {
-        let instance =
-            pink::Contract::new(storage, origin.clone(), wasm_bin, input_data, salt)
-                .map_err(|err| {
-                    anyhow!(
-                        "Instantiate contract failed: {:?} origin={:?}",
-                        err,
-                        origin,
-                    )
-                })?;
+        let instance = pink::Contract::new(storage, origin.clone(), wasm_bin, input_data, salt)
+            .map_err(
+                |err| anyhow!("Instantiate contract failed: {:?} origin={:?}", err, origin,),
+            )?;
         Ok(Self { group, instance })
     }
 }
@@ -181,12 +176,12 @@ pub mod group {
 
 pub mod messaging {
     use parity_scale_codec::{Decode, Encode};
-    use nexis_crypto::{ecdh::EcdhPublicKey, sr25519::Sr25519SecretKey};
-    use nexis_mq::{bind_topic, ContractGroupId, ContractId};
+    use nexis_crypto::sr25519::Sr25519SecretKey;
+    use nexis_mq::{bind_topic, ContractGroupId};
     use nexis_types::WorkerPublicKey;
     use pink::types::AccountId;
 
-    pub use nexis_types::messaging::{WorkerPinkReport, ContractInfo};
+    pub use nexis_types::messaging::{ContractInfo, WorkerPinkReport};
 
     bind_topic!(WorkerPinkRequest, b"nexis/pink/worker/request");
     #[derive(Encode, Decode, Debug)]
