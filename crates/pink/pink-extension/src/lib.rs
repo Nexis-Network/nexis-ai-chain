@@ -10,6 +10,8 @@ use scale::{Decode, Encode};
 #[cfg(feature = "std")]
 use ::{ink_env::test::EmittedEvent, std::convert::TryInto};
 
+pub use pink_extension_macro::contract;
+
 const NEXIS_MESSAGE_TOPIC: &[u8] = b"nexis.mq.message";
 const NEXIS_OSP_MESSAGE_TOPIC: &[u8] = b"nexis.mq.osp_message";
 
