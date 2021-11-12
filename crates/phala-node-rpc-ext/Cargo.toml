@@ -33,3 +33,4 @@ sc-rpc = { path = "../../substrate/client/rpc" }
 nexis-mq = { path = "../../crates/nexis-mq", default-features = false }
 nexis-pallets = { path = "../../pallets/nexis", default-features = false }
 pallet-mq-runtime-api = { path = "../../pallets/nexis/mq-runtime-api", default-features = false }
+ext-types = { path = "./types", package = "nexis-node-rpc-ext-types", default-features = false }

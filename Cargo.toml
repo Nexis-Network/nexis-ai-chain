@@ -34,6 +34,7 @@ members = [
 	"crates/nexis-allocator",
 	"crates/pink",
 	"crates/pink/pink-extension",
+	"crates/phaxt",
 	"pallets/nexis",
 	"pallets/nexis/mq-runtime-api",
 	"pallets/bridge",
