@@ -1,6 +1,6 @@
 [submodule "substrate"]
 	path = substrate
-	url = https://github.com/Nexis-Network/substrate.git
+	url = https://github.com/paritytech/substrate.git
 [submodule "teaclave-sgx-sdk"]
 	path = teaclave-sgx-sdk
 	url = https://github.com/Nexis-Network/incubator-teaclave-sgx-sdk.git
