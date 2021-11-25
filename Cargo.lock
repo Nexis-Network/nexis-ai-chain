@@ -6648,6 +6648,7 @@ dependencies = [
  "nexis-node-runtime",
  "nexis-trie-storage",
  "nexis-types",
+ "primitive-types",
  "prost 0.8.0",
  "prpc",
  "prpc-build",
