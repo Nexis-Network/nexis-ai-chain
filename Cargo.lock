@@ -7152,6 +7152,7 @@ dependencies = [
  "parity-scale-codec",
  "parity-wasm 0.41.0",
  "paste",
+ "nexis-serde-more",
  "nexis-trie-storage",
  "pink-extension",
  "pretty_assertions 0.7.2",
