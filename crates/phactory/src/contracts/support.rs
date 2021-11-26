@@ -1,6 +1,7 @@
 use nexis_crypto::ecdh::EcdhPublicKey;
 use nexis_mq::traits::MessageChannel;
 use runtime::BlockNumber;
+use serde::{Deserialize, Serialize};
 
 use super::pink::group::GroupKeeper;
 use super::*;
