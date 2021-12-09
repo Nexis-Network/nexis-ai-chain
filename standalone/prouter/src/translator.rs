@@ -3,26 +3,42 @@ use anyhow::{anyhow, Result};
 use log::{debug, error, info, warn};
 use phaxt::ParachainApi;
 
-pub async fn get_pnetwork_ident_by_pk(api: &mut &ParachainApi, pubkey: [u8; 32]) -> Option<String> {
-    let nexis_network_ident_storage_iter = &mut api
+use phaxt::khala::runtime_types::nexis_pallets::registry::pallet::{
+    VersionedWorkerEndpoint,
+    WorkerEndpointV1::{NexisEndpointInfo, WorkerEndpoint},
+};
+
+pub async fn get_endpoint_by_pubkey(api: &mut &ParachainApi, pubkey: [u8; 32]) -> Option<Vec<u8>> {
+    let nexis_endpoint_storage_iter = &mut api
         .storage()
         .nexis_registry()
-        .nexis_network_ident_iter(None)
+        .nexis_endpoints_iter(None)
         .await
         .ok()?;
 
-    while let Some((_, ident_info)) = nexis_network_ident_storage_iter.next().await.ok()? {
-        if ident_info.pubkey.0 == pubkey {
-            return Some(ident_info.pnetwork_ident);
+    while let Some((_, versioned_endpoint_info)) = nexis_endpoint_storage_iter.next().await.ok()? {
+        match versioned_endpoint_info {
+            VersionedWorkerEndpoint::V1(endpoint_info) => match endpoint_info {
+                WorkerEndpoint::I2P(i2p_endpoint) => {
+                    if i2p_endpoint.pubkey.0 == pubkey {
+                        return Some(i2p_endpoint.endpoint);
+                    }
+                }
+                WorkerEndpoint::Http(http_endpoint) => {
+                    if http_endpoint.pubkey.0 == pubkey {
+                        return Some(http_endpoint.endpoint);
+                    }
+                }
+            },
         }
     }
 
     None
 }
 
-pub fn block_get_pnetwork_ident_by_pk(api: &mut &ParachainApi, pubkey: [u8; 32]) -> Option<String> {
+pub fn block_get_endpoint_by_pubkey(api: &mut &ParachainApi, pubkey: [u8; 32]) -> Option<Vec<u8>> {
     return match tokio::runtime::Runtime::new() {
-        Ok(r) => r.block_on(get_pnetwork_ident_by_pk(api, pubkey)),
+        Ok(r) => r.block_on(get_endpoint_by_pubkey(api, pubkey)),
         Err(_) => None,
     };
 }
