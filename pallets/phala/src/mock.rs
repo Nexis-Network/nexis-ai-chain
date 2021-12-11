@@ -34,7 +34,7 @@ frame_support::construct_runtime!(
 		Balances: pallet_balances::{Pallet, Call, Storage, Config<T>, Event<T>},
 		// Pallets to test
 		NexisMq: mq::{Pallet, Call},
-		NexisRegistry: registry::{Pallet, Event, Storage, Config<T>},
+		NexisRegistry: registry::{Pallet, Event<T>, Storage, Config<T>},
 		NexisMining: mining::{Pallet, Event<T>, Storage, Config},
 		NexisStakePool: stakepool::{Pallet, Event<T>},
 		NexisOneshotTransfer: ott::{Pallet, Event<T>},
@@ -121,6 +121,7 @@ impl mq::CallMatcher<Test> for MqCallMatcher {
 
 impl registry::Config for Test {
 	type Event = Event;
+	type Currency = Balances;
 	type AttestationValidator = MockValidator;
 	type UnixTime = Timestamp;
 	type VerifyPRuntime = VerifyPRuntime;
