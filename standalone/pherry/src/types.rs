@@ -14,7 +14,7 @@ pub use subxt::{rpc::NumberOrHex, Signer};
 pub use khala::runtime_types::nexis_mq::types::*;
 
 pub type PrClient = pruntime_client::PRuntimeClient;
-pub type SrSigner = subxt::PairSigner<phaxt::KhalaConfig, sr25519::Pair>;
+pub type SrSigner = subxt::PairSigner<phaxt::KhalaConfig, phaxt::NexisExtra, sr25519::Pair>;
 
 pub type SignedBlock<Hdr, Ext> = SpSignedBlock<Block<Hdr, Ext>>;
 
