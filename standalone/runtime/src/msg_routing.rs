@@ -33,8 +33,9 @@ impl pallet_mq::QueueNotifyConfig for MessageRouteConfig {
             NexisRegistry::on_message_received,
             NexisMining::on_gk_message_received,
             NexisMining::on_mining_message_received,
-            NexisRegistry::on_pink_message_received,
+            NexisRegistry::on_worker_contract_message_received,
             // BridgeTransfer::on_message_received,
+            NexisRegistry::on_contract_message_received,
         };
         Ok(())
     }

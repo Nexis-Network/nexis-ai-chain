@@ -21,6 +21,7 @@ base64      = "0.13.0"
 rand        = "0.7.3"
 hex         = "0.4"
 anyhow      = "1.0"
+blake2-rfc  = "0.2.18"
 lazy_static = { version = "1.4.0", default-features = false, features = ["spin_no_std"] }
 parity-scale-codec = { version = "2", default-features = false }
 
@@ -30,14 +31,21 @@ phactory-api = { path = "../../../crates/phactory/api" }
 nexis-async-executor = { path = "../../../crates/nexis-async-executor", features = ['no-thread'] }
 nexis-allocator = { path = "../../../crates/nexis-allocator" }
 
-http_req    = { git = "https://github.com/Nexis-Network/http_req-sgx.git", branch = "nexis", default-features = false, features = ["rust-tls"]}
-ppv-lite86 = { version = "0.2", features = ["nexis-sgx"] }
+http_req    = { version = "0.8.1", default-features = false, features = ["rust-tls"]}
 
-async-io = { version = "1.6" }
+serde = { version = "1.0", default-features = false, features = ["derive"] }
 
-aho-corasick = { version = "0.7.18", features = ["sgx_trts"] }
-parking_lot_core = { version = "0.8.5", features = ["nexis-sgx"] }
+# to patch them to work in sgx
+ppv-lite86 = { version = "0.2", default-features = false, features = ["nexis-sgx"] }
+aho-corasick = { version = "0.7.18", default-features = false, features = ["nexis-sgx"] }
+parking_lot_core = { version = "0.8.5", default-features = false, features = ["nexis-sgx"] }
 cpufeatures = { version = "0.2", default-features = false, features = ["nexis-sgx"] }
+async-io = { version = "1.6", default-features = false, features = ["nexis-sgx"] }
+parking = { version = "2.0", default-features = false, features = ["nexis-sgx"] }
+httparse = { version = "1.5.1", default-features = false, features = ["nexis-sgx"] }
+futures-executor = { version = "0.3.17", default-features = false, features = ["nexis-sgx"] }
+event-listener = { version = "2.5.1", default-features = false, features = ["nexis-sgx"] }
+
 once_cell = { version = "1.8.0", default-features = false, features = ["parking_lot"] }
 
 [target.'cfg(not(target_env = "sgx"))'.dependencies]
@@ -52,13 +60,13 @@ sgx_unwind      = { rev = "v1.1.3", git = "https://github.com/apache/teaclave-sg
 sgx_tstd        = { rev = "v1.1.3", git = "https://github.com/apache/teaclave-sgx-sdk.git", default-features = false, features = ["stdio"] }
 
 [patch.crates-io]
-ppv-lite86 = { path = "../../../cryptocorrosion-sgx/utils-simd/ppv-lite86/" }
+ppv-lite86 = { git = "https://github.com/Nexis-Network/cryptocorrosion-sgx.git", branch = "nexis" }
 ring = { git = "https://github.com/Nexis-Network/ring-sgx.git", branch = "nexis" }
 async-io = { git = "https://github.com/Nexis-Network/async-io-sgx.git", branch = "nexis" }
 parking = { git = "https://github.com/Nexis-Network/parking-sgx.git", branch = "nexis" }
 httparse = { git = "https://github.com/Nexis-Network/httparse-sgx.git", branch = "nexis" }
 aho-corasick = { git = "https://github.com/Nexis-Network/aho-corasick-sgx.git", branch = "nexis" }
-futures-executor = { git = "https://github.com/Nexis-Network/futures-rs-sgx.git", branch = "nexis" }
+futures-executor = { git = "https://github.com/Nexis-Network/futures-rs-sgx.git", branch = "nexis-0.3.17" }
 event-listener = { git = "https://github.com/Nexis-Network/event-listener-sgx.git", branch = "nexis" }
 parking_lot_core = { git = "https://github.com/Nexis-Network/parking_lot-sgx.git", branch = "nexis" }
 cpufeatures = { git = "https://github.com/Nexis-Network/cpufeatures-sgx.git", branch = "nexis" }

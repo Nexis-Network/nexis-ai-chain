@@ -360,7 +360,7 @@ pub fn testnet_genesis(
 		},
 		technical_membership: Default::default(),
 		sudo: SudoConfig {
-			key: root_key,
+			key: Some(root_key),
 		},
 		babe: BabeConfig {
 			authorities: vec![],
@@ -387,6 +387,8 @@ pub fn testnet_genesis(
 		vesting: Default::default(),
 		nexis_registry,
 		nexis_mining: Default::default(),
+		scheduler: Default::default(),
+		transaction_payment: Default::default(),
 	}
 }
 
