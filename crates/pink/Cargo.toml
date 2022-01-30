@@ -41,6 +41,7 @@ serde_json = "1.0.67"
 nexis-serde-more = { path = "../nexis-serde-more" }
 
 nexis-trie-storage = { path = "../nexis-trie-storage" }
+nexis-types = { path = "../nexis-types" }
 pink-extension = { path = "pink-extension" }
 
 [dev-dependencies]
