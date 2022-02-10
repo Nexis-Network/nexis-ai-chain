@@ -36,7 +36,7 @@ nexis-trie-storage = { path = "../nexis-trie-storage", default-features = false 
 nexis-mq = { path = "../nexis-mq" }
 nexis-serde-more = { path = "../nexis-serde-more" }
 
-nexis-crypto = { path = "../nexis-crypto", features = ["getrandom"] }
+nexis-crypto = { path = "../nexis-crypto", features = ["getrandom", "stream"] }
 prpc = { path = "../prpc" }
 pink = { path = "../pink" }
 
