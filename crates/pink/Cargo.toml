@@ -42,6 +42,7 @@ nexis-serde-more = { path = "../nexis-serde-more" }
 
 nexis-trie-storage = { path = "../nexis-trie-storage" }
 nexis-types = { path = "../nexis-types" }
+nexis-crypto = { path = "../nexis-crypto" }
 pink-extension = { path = "pink-extension" }
 http_req = { version = "0.8.1", default-features = false, features = ["rust-tls"] }
 environmental = "1.1.3"
