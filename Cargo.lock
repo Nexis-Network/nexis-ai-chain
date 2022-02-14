@@ -7355,6 +7355,7 @@ dependencies = [
  "parity-scale-codec",
  "parity-wasm 0.41.0",
  "paste",
+ "nexis-crypto",
  "nexis-serde-more",
  "nexis-trie-storage",
  "nexis-types",
