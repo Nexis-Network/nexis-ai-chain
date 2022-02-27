@@ -8,6 +8,7 @@ nexis-mq = { path = "../../crates/nexis-mq" }
 nexis-types = { path = "../../crates/nexis-types" }
 nexis-trie-storage = { path = "../../crates/nexis-trie-storage" }
 phactory = { path = "../../crates/phactory" }
+phactory-api = { path = "../../crates/phactory/api" }
 pherry = { path = "../pherry" }
 sp-core = { path = "../../substrate/primitives/core", default-features = false }
 
