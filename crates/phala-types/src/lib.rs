@@ -528,7 +528,10 @@ pub mod messaging {
     pub enum GatekeeperEvent {
         NewRandomNumber(RandomNumberEvent),
         TokenomicParametersChanged(TokenomicParameters),
+        /// Deprecated after https://github.com/Nexis-Network/nexis-blockchain/pull/499
         RepairV,
+        /// Trigger the fix to https://github.com/Nexis-Network/nexis-blockchain/issues/676
+        Fix676,
     }
 
     impl GatekeeperEvent {
