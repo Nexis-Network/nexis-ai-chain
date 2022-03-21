@@ -27,7 +27,8 @@ pub mod pallet {
 			GatekeeperLaunch, MessageOrigin, SignedMessage, SystemEvent, WorkerEvent,
 		},
 		ClusterPublicKey, ContractPublicKey, EcdhPublicKey, MasterPublicKey, WorkerPublicKey,
-		WorkerRegistrationInfo, VersionedWorkerEndpoint, WorkerEndpointV1::{WorkerEndpoint, NexisEndpointInfo}
+		WorkerRegistrationInfo, VersionedWorkerEndpoint, WorkerEndpointV1::{WorkerEndpoint, NexisEndpointInfo},
+		EndpointType
 	};
 
 	bind_topic!(RegistryEvent, b"^nexis/registry/event");
@@ -367,6 +368,7 @@ pub mod pallet {
 					}
 				}
 			});
+		}
 
 		#[pallet::weight(0)]
 		pub fn upload_code(origin: OriginFor<T>, code: Vec<u8>) -> DispatchResult {
