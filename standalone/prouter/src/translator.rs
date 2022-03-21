@@ -1,9 +1,10 @@
 use anyhow::{anyhow, Result};
 #[allow(unused_imports)]
 use log::{debug, error, info, warn};
+use nexis_types::VersionedWorkerEndpoint;
 use phaxt::ParachainApi;
 
-use phaxt::khala::runtime_types::nexis_pallets::registry::pallet::{
+use phaxt::khala::runtime_types::nexis_types::{
     VersionedWorkerEndpoint,
     WorkerEndpointV1::{NexisEndpointInfo, WorkerEndpoint},
 };
