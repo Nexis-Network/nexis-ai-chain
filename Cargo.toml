@@ -51,6 +51,7 @@ members = [
 	"crates/nexis-types",
 	"crates/nexis-async-executor",
 	"crates/nexis-allocator",
+	"crates/wasmer-tunables",
 	"crates/pink",
 	"crates/pink/pink-extension",
 	"crates/phaxt",
