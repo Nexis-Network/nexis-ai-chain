@@ -98,7 +98,7 @@ impl RA for GraminePlatform {
                 Ok(Encode::encode(&nexis_types::AttestationReport::OptOut))
             },
             _ => {
-                Err(anyhow!("Unknown attestation provider"))
+                Err(anyhow!("Unknown attestation provider `{}`", provider))
             }
         }
     }
