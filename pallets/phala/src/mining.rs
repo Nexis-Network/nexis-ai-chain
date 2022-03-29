@@ -1046,10 +1046,10 @@ pub mod pallet {
 			T::DbWeight::get().writes(2)
 		}
 
-		pub(crate) fn fix_676<T: Config>() -> Weight {
+		pub(crate) fn signal_nexis_launch<T: Config>() -> Weight {
 			use crate::mq::pallet::MessageOriginInfo;
 			use nexis_types::messaging::GatekeeperEvent;
-			Pallet::<T>::queue_message(GatekeeperEvent::Fix676);
+			Pallet::<T>::queue_message(GatekeeperEvent::NexisLaunched);
 			T::DbWeight::get().writes(1)
 		}
 
