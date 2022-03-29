@@ -59,6 +59,7 @@ members = [
 	"crates/pink/pink-sidevm",
 	"crates/pink/pink-sidevm-env",
 	"crates/nexis-serde-more",
+	"crates/rustfmt-snippet",
 	"pallets/nexis",
 	"pallets/nexis/mq-runtime-api",
 	"pallets/utility",
