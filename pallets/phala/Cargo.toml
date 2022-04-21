@@ -1,6 +1,6 @@
 [package]
 authors = ["Nexis Network"]
-edition = "2018"
+edition = "2021"
 name = "nexis-pallets"
 version = "4.0.0"
 license = "Apache 2.0"
