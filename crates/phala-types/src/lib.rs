@@ -534,6 +534,8 @@ pub mod messaging {
         /// - https://github.com/Nexis-Network/nexis-blockchain/issues/693
         /// - https://github.com/Nexis-Network/nexis-blockchain/issues/676
         NexisLaunched,
+        /// Fix the payout duration problem in unresponsive state
+        UnrespFix,
     }
 
     impl GatekeeperEvent {
