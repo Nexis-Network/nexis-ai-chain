@@ -1915,9 +1915,13 @@ pub mod pallet {
 				assert_matches!(
 					ev.as_slice(),
 					[
-						TestEvent::NexisMining(mining::Event::MinerSettled{miner:_, v_bits:v, payout_bits:0}),
-						TestEvent::NexisMining(mining::Event::MinerStopped{miner:_}),
-						TestEvent::NexisMining(mining::Event::MinerReclaimed{..}),
+						TestEvent::NexisMining(mining::Event::MinerSettled {
+							miner: _,
+							v_bits: v,
+							payout_bits:0
+						}),
+						TestEvent::NexisMining(mining::Event::MinerStopped { miner: _ }),
+						TestEvent::NexisMining(mining::Event::MinerReclaimed { .. }),
 						TestEvent::NexisStakePool(Event::PoolSlashed(0, slashed)),
 					]
 					if FixedPoint::from_bits(*v) == ve / 2
