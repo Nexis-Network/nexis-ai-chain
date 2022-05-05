@@ -7386,6 +7386,7 @@ dependencies = [
  "nexis-mq",
  "nexis-node-rpc-ext-types",
  "nexis-pallets",
+ "rayon",
  "sc-client-api",
  "sc-rpc",
  "sc-transaction-pool-api",

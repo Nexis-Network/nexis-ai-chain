@@ -35,3 +35,5 @@ nexis-pallets = { path = "../../pallets/nexis" }
 pallet-mq-runtime-api = { path = "../../pallets/nexis/mq-runtime-api" }
 ext-types = { path = "./types", package = "nexis-node-rpc-ext-types" }
 
+rayon = "1"
+
