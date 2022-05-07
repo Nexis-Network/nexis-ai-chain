@@ -29,7 +29,7 @@ exclude = [
 	"native-nostd-hasher",
 	"standalone/pruntime",
 	"standalone/prouter",
-	"crates/pink/examples/",
+	"crates/pink/sidevm/examples",
 ]
 
 members = [
@@ -52,11 +52,19 @@ members = [
 	"crates/nexis-types",
 	"crates/nexis-async-executor",
 	"crates/nexis-allocator",
+	"crates/wasmer-tunables",
+	"crates/nexis-rocket-middleware",
 	"crates/pink",
 	"crates/pink/pink-extension",
 	"crates/phaxt",
 	"crates/pink/pink-extension/macro",
+	"crates/pink/sidevm/host-runtime",
+	"crates/pink/sidevm/env",
+	"crates/pink/sidevm/macro",
+	"crates/pink/sidevm/logger",
+	"crates/pink/sidevm/sidevm",
 	"crates/nexis-serde-more",
+	"crates/rustfmt-snippet",
 	"pallets/nexis",
 	"pallets/nexis/mq-runtime-api",
 	"pallets/utility",

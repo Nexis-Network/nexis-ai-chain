@@ -3,12 +3,6 @@
 //! Nexis Pallets
 //!
 //! This is the central crate of Nexis tightly-coupled pallets.
-//!
-//! - `nexis_legacy`: The legacy `pallet-nexis`; will be retired gradually
-//! - `mq`: The message queue to connect components in the network
-//! - `registry`: Manages the public key of offchain components (i.e. workers and contracts)
-//! - `mining`: Manages mining lifecycle, reward and slashes
-//! - `stakepool`: Pool for collaboratively mining staking
 
 #[cfg(target_arch = "wasm32")]
 extern crate webpki_wasm as webpki;
@@ -20,7 +14,7 @@ extern crate alloc;
 use utils::{accumulator, attestation, balance_convert, constants, fixed_point};
 
 pub mod migrations;
-mod utils;
+pub mod utils;
 
 pub mod fat;
 pub mod mining;
