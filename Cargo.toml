@@ -39,6 +39,7 @@ members = [
 	"standalone/runtime",
 	"standalone/pherry",
 	"standalone/replay",
+	"standalone/headers-cache",
 	"crates/nexis-trie-storage",
 	"crates/nexis-mq",
 	"crates/nexis-crypto",
