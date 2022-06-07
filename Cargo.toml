@@ -40,6 +40,7 @@ members = [
 	"standalone/runtime",
 	"standalone/pherry",
 	"standalone/replay",
+	"standalone/headers-cache",
 	"crates/nexis-trie-storage",
 	"crates/nexis-mq",
 	"crates/nexis-crypto",
@@ -68,7 +69,6 @@ members = [
 	"crates/rustfmt-snippet",
 	"pallets/nexis",
 	"pallets/nexis/mq-runtime-api",
-	"pallets/utility",
 	"scripts/toml-upgrade-version",
 	"scripts/debug-cli"
 ]
