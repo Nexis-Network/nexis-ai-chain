@@ -45,7 +45,8 @@ nexis-trie-storage = { path = "../nexis-trie-storage" }
 nexis-types = { path = "../nexis-types" }
 nexis-crypto = { path = "../nexis-crypto" }
 pink-extension = { path = "pink-extension" }
-http_req = { version = "0.8.1", default-features = false, features = ["rust-tls"] }
+reqwest = { version = "0.11", default-features = false, features = ["rustls-tls", "socks", "blocking"] }
+reqwest-proxy = { path = "../reqwest-proxy" }
 environmental = "1.1.3"
 once_cell = "1.10.0"
 
