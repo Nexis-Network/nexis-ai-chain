@@ -49,7 +49,7 @@ parity-scale-codec   = { package = "parity-scale-codec", version = "3.0", defaul
 scopeguard   = { version = "1.1", default-features = false }
 
 # Nexis specific
-runtime = { path = "../../standalone/runtime", package = "nexis-node-runtime" }
+runtime = { path = "../../standalone/runtime", package = "nexis-node-runtime", default-features = false, features = ["std"] }
 nexis-pallets = { path = "../../pallets/nexis", default-features = false }
 nexis-types = { path = "../nexis-types", default-features = false, features = ["enable_serde", "pruntime", "sgx"] }
 phactory-api = { path = "./api", default-features = false, features = ["serde"] }
