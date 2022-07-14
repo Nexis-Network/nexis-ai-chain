@@ -39,6 +39,7 @@ members = [
 	"standalone/pherry",
 	"standalone/replay",
 	"standalone/headers-cache",
+	"standalone/sfq-test",
 	"crates/nexis-trie-storage",
 	"crates/nexis-mq",
 	"crates/nexis-crypto",
