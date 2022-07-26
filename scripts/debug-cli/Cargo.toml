@@ -19,7 +19,6 @@ sc-finality-grandpa = { git = "https://github.com/paritytech/substrate", branch 
 nexis-types = { path = "../../crates/nexis-types" }
 nexis-pallets = { path = "../../pallets/nexis" }
 phactory-api = { path = "../../crates/phactory/api", features = ["pruntime-client"] }
-phactory = { path = "../../crates/phactory" }
 nexis-crypto = { path = "../../crates/nexis-crypto" }
 
 tokio = { version = "1.10.0", features = ["full"] }
