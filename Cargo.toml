@@ -72,7 +72,6 @@ members = [
 	"crates/nexis-fair-queue",
 	"pallets/nexis",
 	"pallets/nexis/mq-runtime-api",
-	"scripts/toml-upgrade-version",
 	"scripts/debug-cli"
 ]
 
