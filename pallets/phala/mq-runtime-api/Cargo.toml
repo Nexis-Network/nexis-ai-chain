@@ -4,8 +4,8 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-sp-api = { default-features = false, git = "https://github.com/paritytech/substrate", branch = "polkadot-v0.9.26"}
-nexis-mq = { default-features = false, path = "../../../crates/nexis-mq" }
+sp-api = { git = "https://github.com/paritytech/substrate", branch = "polkadot-v0.9.27", default-features = false }
+nexis-mq = { path = "../../../crates/nexis-mq", default-features = false }
 
 [features]
 default = ["std"]
