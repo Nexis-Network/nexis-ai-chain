@@ -69,7 +69,8 @@ members = [
 	"crates/nexis-serde-more",
 	"crates/rustfmt-snippet",
 	"crates/reqwest-env-proxy",
-	"crates/nexis-fair-queue",
+	"crates/sgx-api-lite",
+	"crates/nexis-scheduler",
 	"pallets/nexis",
 	"pallets/nexis/mq-runtime-api",
 	"scripts/debug-cli"
