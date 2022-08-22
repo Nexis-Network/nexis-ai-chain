@@ -295,6 +295,7 @@ pub enum ProxyType {
 	NonTransfer,
 	Governance,
 	Staking,
+	StakePoolManager,
 }
 impl Default for ProxyType {
 	fn default() -> Self {
@@ -319,6 +320,19 @@ impl InstanceFilter<Call> for ProxyType {
 				Call::Elections(..) | Call::Treasury(..)
 			),
 			ProxyType::Staking => matches!(c, Call::Staking(..)),
+			ProxyType::StakePoolManager => matches!(
+                c,
+                Call::Utility { .. }
+                    | Call::NexisStakePool(pallet_stakepool::Call::add_worker { .. })
+                    | Call::NexisStakePool(pallet_stakepool::Call::remove_worker { .. })
+                    | Call::NexisStakePool(pallet_stakepool::Call::start_mining { .. })
+                    | Call::NexisStakePool(pallet_stakepool::Call::stop_mining { .. })
+                    | Call::NexisStakePool(pallet_stakepool::Call::restart_mining { .. })
+                    | Call::NexisStakePool(pallet_stakepool::Call::reclaim_pool_worker { .. })
+                    | Call::NexisStakePool(pallet_stakepool::Call::create { .. })
+                    | Call::NexisRegistry(pallet_registry::Call::register_worker { .. })
+                    | Call::NexisMq(pallet_mq::Call::sync_offchain_message { .. })
+            ),
 		}
 	}
 	fn is_superset(&self, o: &Self) -> bool {
