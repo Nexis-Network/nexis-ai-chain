@@ -109,6 +109,7 @@ pub use nexis_pallets::{
 	pallet_registry,
 	pallet_mining,
 	pallet_stakepool,
+	pallet_vault,
 	pallet_basepool,
 	pallet_pawnshop,
 	pallet_fat,
@@ -1282,6 +1283,10 @@ impl pallet_stakepool::Config for Runtime {
 	type MiningSwitchOrigin = EnsureRootOrHalfCouncil;
 	type BackfillOrigin = EnsureRootOrHalfCouncil;
 }
+impl pallet_vault::Config for Runtime {
+	type Event = Event;
+	type Currency = Balances;
+}
 parameter_types! {
 	pub const CollectionDeposit: Balance = 0; // 1 UNIT deposit to create collection
 	pub const ItemDeposit: Balance = 0; // 1/100 UNIT deposit to create item
@@ -1439,6 +1444,7 @@ construct_runtime!(
 		NexisRegistry: pallet_registry,
 		NexisMining: pallet_mining,
 		NexisStakePool: pallet_stakepool,
+		NexisVault: pallet_vault,
 		NexisPawnshop: pallet_pawnshop,
 		NexisBasePool: pallet_basepool,
 		NexisFatContracts: pallet_fat,
