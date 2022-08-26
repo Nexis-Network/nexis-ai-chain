@@ -4364,10 +4364,10 @@ dependencies = [
  "phactory-pal",
  "nexis-async-executor",
  "nexis-crypto",
- "nexis-fair-queue",
  "nexis-mq",
  "nexis-node-runtime",
  "nexis-pallets",
+ "nexis-scheduler",
  "nexis-serde-more",
  "nexis-trie-storage",
  "nexis-types",
@@ -4455,15 +4455,6 @@ dependencies = [
  "sp-application-crypto",
  "sp-core",
  "typenum",
-]
-
-[[package]]
-name = "nexis-fair-queue"
-version = "0.1.0"
-dependencies = [
- "rbtree",
- "thiserror",
- "tokio",
 ]
 
 [[package]]
@@ -4599,6 +4590,15 @@ version = "0.1.0"
 dependencies = [
  "log",
  "rocket",
+]
+
+[[package]]
+name = "nexis-scheduler"
+version = "0.1.0"
+dependencies = [
+ "rbtree",
+ "thiserror",
+ "tokio",
 ]
 
 [[package]]
@@ -4827,7 +4827,7 @@ dependencies = [
  "page_size",
  "parity-scale-codec",
  "parity-wasm 0.42.2",
- "nexis-fair-queue",
+ "nexis-scheduler",
  "pink-sidevm-env",
  "rand 0.8.5",
  "rustls-pemfile",
