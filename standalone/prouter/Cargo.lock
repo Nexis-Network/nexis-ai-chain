@@ -3460,13 +3460,16 @@ dependencies = [
 name = "phaxt"
 version = "0.1.0"
 dependencies = [
+ "anyhow",
  "parity-scale-codec",
  "nexis-node-rpc-ext-types",
+ "nexis-pallets",
  "nexis-types",
  "scale-info",
  "serde",
  "serde_json",
  "subxt",
+ "tokio",
 ]
 
 [[package]]
