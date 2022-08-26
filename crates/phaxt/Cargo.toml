@@ -13,3 +13,4 @@ anyhow = "1"
 subxt = { path = "../../subxt/subxt" }
 nexis-types = { path = "../nexis-types" }
 nexis-node-rpc-ext-types = { path = "../nexis-node-rpc-ext/types" }
+nexis-pallets = { path = "../../pallets/nexis" }

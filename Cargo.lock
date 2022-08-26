@@ -7833,6 +7833,7 @@ dependencies = [
  "anyhow",
  "parity-scale-codec",
  "nexis-node-rpc-ext-types",
+ "nexis-pallets",
  "nexis-types",
  "scale-info",
  "serde",
