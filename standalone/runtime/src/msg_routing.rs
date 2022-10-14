@@ -31,10 +31,10 @@ impl pallet_mq::QueueNotifyConfig for MessageRouteConfig {
 
         route_handlers! {
             NexisRegistry::on_message_received,
+            NexisRegistry::on_gk_message_received,
             NexisMining::on_gk_message_received,
             NexisMining::on_mining_message_received,
             NexisFatContracts::on_worker_cluster_message_received,
-            NexisFatContracts::on_worker_contract_message_received,
             NexisFatContracts::on_cluster_message_received,
             NexisFatContracts::on_contract_message_received,
             // BridgeTransfer::on_message_received,
