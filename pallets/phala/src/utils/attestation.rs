@@ -243,7 +243,7 @@ mod test {
 				report,
 				&signature,
 				&raw_signing_cert,
-				ATTESTATION_TIMESTAMP + 10000000,
+				ATTESTATION_TIMESTAMP,
 				false,
 				vec![]
 			),
