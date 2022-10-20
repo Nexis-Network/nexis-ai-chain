@@ -108,11 +108,12 @@ pub use nexis_pallets::{
 	pallet_mq,
 	pallet_registry,
 	pallet_computation,
-	pallet_stakepool,
+	pallet_stakepoolv2,
 	pallet_vault,
 	pallet_basepool,
 	pallet_pawnshop,
 	pallet_fat,
+	pallet_stakepool,
 	puppets,
 };
 
@@ -331,13 +332,13 @@ impl InstanceFilter<Call> for ProxyType {
 			ProxyType::StakePoolManager => matches!(
 				c,
 				Call::Utility { .. }
-					| Call::NexisStakePool(pallet_stakepool::Call::add_worker { .. })
-					| Call::NexisStakePool(pallet_stakepool::Call::remove_worker { .. })
-					| Call::NexisStakePool(pallet_stakepool::Call::start_computing { .. })
-					| Call::NexisStakePool(pallet_stakepool::Call::stop_computing { .. })
-					| Call::NexisStakePool(pallet_stakepool::Call::restart_computing { .. })
-					| Call::NexisStakePool(pallet_stakepool::Call::reclaim_pool_worker { .. })
-					| Call::NexisStakePool(pallet_stakepool::Call::create { .. })
+					| Call::NexisStakePoolv2(pallet_stakepoolv2::Call::add_worker { .. })
+					| Call::NexisStakePoolv2(pallet_stakepoolv2::Call::remove_worker { .. })
+					| Call::NexisStakePoolv2(pallet_stakepoolv2::Call::start_computing { .. })
+					| Call::NexisStakePoolv2(pallet_stakepoolv2::Call::stop_computing { .. })
+					| Call::NexisStakePoolv2(pallet_stakepoolv2::Call::restart_computing { .. })
+					| Call::NexisStakePoolv2(pallet_stakepoolv2::Call::reclaim_pool_worker { .. })
+					| Call::NexisStakePoolv2(pallet_stakepoolv2::Call::create { .. })
 					| Call::NexisRegistry(pallet_registry::Call::register_worker { .. })
 					| Call::NexisMq(pallet_mq::Call::sync_offchain_message { .. })
 			),
@@ -1287,13 +1288,13 @@ impl pallet_computation::Config for Runtime {
 	type ExpectedBlockTimeSec = ExpectedBlockTimeSec;
 	type MinInitP = MinInitP;
 	type Randomness = RandomnessCollectiveFlip;
-	type OnReward = NexisStakePool;
-	type OnUnbound = NexisStakePool;
-	type OnStopped = NexisStakePool;
+	type OnReward = NexisStakePoolv2;
+	type OnUnbound = NexisStakePoolv2;
+	type OnStopped = NexisStakePoolv2;
 	type OnTreasurySettled = Treasury;
 	type UpdateTokenomicOrigin = EnsureRootOrHalfCouncil;
 }
-impl pallet_stakepool::Config for Runtime {
+impl pallet_stakepoolv2::Config for Runtime {
 	type Event = Event;
 	type MinContribution = MinContribution;
 	type GracePeriod = WorkingGracePeriod;
@@ -1301,6 +1302,10 @@ impl pallet_stakepool::Config for Runtime {
 	type MaxPoolWorkers = MaxPoolWorkers;
 	type WorkingSwitchOrigin = EnsureRootOrHalfCouncil;
 	type BackfillOrigin = EnsureRootOrHalfCouncil;
+}
+impl pallet_stakepool::Config for Runtime {
+	type Event = Event;
+	type Currency = Balances;
 }
 impl pallet_vault::Config for Runtime {
 	type Event = Event;
@@ -1462,6 +1467,7 @@ construct_runtime!(
 		NexisMq: pallet_mq,
 		NexisRegistry: pallet_registry,
 		NexisComputation: pallet_computation,
+		NexisStakePoolv2: pallet_stakepoolv2,
 		NexisStakePool: pallet_stakepool,
 		NexisVault: pallet_vault,
 		NexisPawnshop: pallet_pawnshop,

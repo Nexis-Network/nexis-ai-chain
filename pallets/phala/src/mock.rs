@@ -1,6 +1,6 @@
 use crate::{
 	attestation::{Attestation, AttestationValidator, Error as AttestationError, IasFields},
-	basepool, computation, mq, pawnshop, registry, stakepoolv2, vault,
+	basepool, computation, mq, pawnshop, registry, stakepoolv2, vault, stakepool,
 };
 
 use frame_support::{
@@ -46,10 +46,11 @@ frame_support::construct_runtime!(
 		NexisMq: mq::{Pallet, Call},
 		NexisRegistry: registry::{Pallet, Event<T>, Storage, Config<T>},
 		NexisComputation: computation::{Pallet, Event<T>, Storage, Config},
-		NexisStakePool: stakepoolv2::{Pallet, Event<T>},
+		NexisStakePoolv2: stakepoolv2::{Pallet, Event<T>},
 		NexisVault: vault::{Pallet, Event<T>},
 		NexisPawnshop: pawnshop::{Pallet, Event<T>},
 		NexisBasePool: basepool::{Pallet, Event<T>},
+		NexisStakePool: stakepool::{Event<T>},
 	}
 );
 
@@ -224,9 +225,9 @@ impl computation::Config for Test {
 	type ExpectedBlockTimeSec = ExpectedBlockTimeSec;
 	type MinInitP = MinInitP;
 	type Randomness = TestRandomness<Self>;
-	type OnReward = NexisStakePool;
-	type OnUnbound = NexisStakePool;
-	type OnStopped = NexisStakePool;
+	type OnReward = NexisStakePoolv2;
+	type OnUnbound = NexisStakePoolv2;
+	type OnStopped = NexisStakePoolv2;
 	type OnTreasurySettled = ();
 	type UpdateTokenomicOrigin = frame_system::EnsureRoot<Self::AccountId>;
 }
@@ -347,6 +348,11 @@ impl vault::Config for Test {
 
 impl basepool::Config for Test {
 	type Event = Event;
+}
+
+impl stakepool::Config for Test {
+	type Event = Event;
+	type Currency = Balances;
 }
 
 pub struct MockValidator;
