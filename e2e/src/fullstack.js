@@ -1308,8 +1308,9 @@ function hex(b) {
 
 async function createContractApi(api, pruntimeURL, contractId, metadata) {
     const newApi = await api.clone().isReady;
+    const nexis = await Nexis.create({ api: newApi, baseURL: pruntimeURL, contractId });
     return new ContractPromise(
-        await Nexis.create({ api: newApi, baseURL: pruntimeURL, contractId }),
+        nexis.api,
         metadata,
         contractId,
     );
