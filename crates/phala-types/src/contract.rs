@@ -250,7 +250,7 @@ impl From<ContractQueryError> for prpc::server::Error {
 }
 
 pub fn command_topic(id: ContractId) -> Vec<u8> {
-    format!("nexis/contract/{}/command", hex::encode(&id))
+    format!("nexis/contract/{}/command", hex::encode(id))
         .as_bytes()
         .to_vec()
 }
