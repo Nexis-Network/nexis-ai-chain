@@ -14,7 +14,7 @@ derive_more = { version = "0.99.17", git = "https://github.com/JelteF/derive_mor
 prost = { version = "0.11.0", default-features = false }
 
 nexis-trie-storage = { path = "../../../crates/nexis-trie-storage", default-features = false, features = ["serde"] }
-nexis-types = { path = "../../../crates/nexis-types", default-features = false }
+nexis-types = { path = "../../../crates/nexis-types", default-features = false, features = ["enable_serde", "sgx"] }
 prpc = { path = "../../../crates/prpc" }
 nexis-crypto = { path = "../../../crates/nexis-crypto" }
 nexis-mq = { path = "../../../crates/nexis-mq" }
