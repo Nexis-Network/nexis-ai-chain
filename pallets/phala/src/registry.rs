@@ -1247,24 +1247,24 @@ pub mod pallet {
 				let sample: H256 = H256::repeat_byte(1);
 				assert_ok!(NexisRegistry::add_relaychain_genesis_block_hash(
 					Origin::root(),
-					sample.clone()
+					sample
 				));
 				assert_noop!(
 					NexisRegistry::add_relaychain_genesis_block_hash(
 						Origin::root(),
-						sample.clone()
+						sample
 					),
 					Error::<Test>::GenesisBlockHashAlreadyExists
 				);
 				assert_eq!(RelaychainGenesisBlockHashAllowList::<Test>::get().len(), 1);
 				assert_ok!(NexisRegistry::remove_relaychain_genesis_block_hash(
 					Origin::root(),
-					sample.clone()
+					sample
 				));
 				assert_noop!(
 					NexisRegistry::remove_relaychain_genesis_block_hash(
 						Origin::root(),
-						sample.clone()
+						sample
 					),
 					Error::<Test>::GenesisBlockHashNotFound
 				);
