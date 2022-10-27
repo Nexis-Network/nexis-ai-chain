@@ -491,7 +491,7 @@ pub fn testnet_genesis(
 		},
 		vesting: Default::default(),
 		nexis_registry,
-		nexis_mining: Default::default(),
+		nexis_computation: Default::default(),
 		transaction_payment: Default::default(),
 		nomination_pools: NominationPoolsConfig {
 			min_create_bond: 10 * DOLLARS,
