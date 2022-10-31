@@ -334,6 +334,7 @@ impl InstanceFilter<RuntimeCall> for ProxyType {
                     | RuntimeCall::NexisStakePool(pallet_stakepool::Call::reclaim_pool_worker { .. })
                     | RuntimeCall::NexisStakePool(pallet_stakepool::Call::create { .. })
                     | RuntimeCall::NexisRegistry(pallet_registry::Call::register_worker { .. })
+					| RuntimeCall::NexisRegistry(pallet_registry::Call::register_worker_v2 { .. })
                     | RuntimeCall::NexisMq(pallet_mq::Call::sync_offchain_message { .. })
             ),
 		}
