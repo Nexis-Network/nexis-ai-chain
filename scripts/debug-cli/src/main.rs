@@ -9,7 +9,7 @@ use std::fmt::Debug;
 // use nexis_types;
 
 #[derive(Debug, Parser)]
-#[clap(name = "Nexis Debug Utility CLI", next_display_order = None)]
+#[clap(name = "Nexis Debug Utility CLI")]
 enum Cli {
     DecodeWorkerRegistrationInfo {
         #[arg(short)]
