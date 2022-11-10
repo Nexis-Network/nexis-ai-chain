@@ -7,8 +7,9 @@ const { ApiPromise, WsProvider, Keyring } = require('@polkadot/api');
 const { cryptoWaitReady, mnemonicGenerate } = require('@polkadot/util-crypto');
 const { ContractPromise } = require('@polkadot/api-contract');
 const Nexis = require('@nexis/sdk');
+const { typeDefinitions } = require('@polkadot/types/bundle');
 
-const { types, typeAlias } = require('./utils/typeoverride');
+const { types, typeAlias, typeOverrides } = require('./utils/typeoverride');
 // TODO: fixit
 // const types = require('@nexis/typedefs').nexisDev;
 
@@ -1156,7 +1157,7 @@ class Cluster {
     async _createApi() {
         this.api = await ApiPromise.create({
             provider: new WsProvider(`ws://localhost:${this.wsPort}`),
-            types: { ...types, ...Nexis.types },
+            types: { ...types, ...typeDefinitions, ...Nexis.types, ...typeOverrides },
             typeAlias
         });
         this.workers.forEach(w => {
