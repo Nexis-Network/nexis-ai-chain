@@ -1,5 +1,5 @@
 use crate::{
-	basepool, computation, mq, pawnshop, registry, stakepool, stakepoolv2,
+	base_pool, computation, mq, pawn_shop, registry, stake_pool, stake_pool_v2,
 	utils::attestation_legacy::{
 		Attestation, AttestationValidator, Error as AttestationError, IasFields,
 	},
@@ -49,11 +49,11 @@ frame_support::construct_runtime!(
 		NexisMq: mq::{Pallet, Call},
 		NexisRegistry: registry::{Pallet, Event<T>, Storage, Config<T>},
 		NexisComputation: computation::{Pallet, Event<T>, Storage, Config},
-		NexisStakePoolv2: stakepoolv2::{Pallet, Event<T>},
+		NexisStakePoolv2: stake_pool_v2::{Pallet, Event<T>},
 		NexisVault: vault::{Pallet, Event<T>},
-		NexisPawnshop: pawnshop::{Pallet, Event<T>},
-		NexisBasePool: basepool::{Pallet, Event<T>},
-		NexisStakePool: stakepool::{Event<T>},
+		NexisPawnshop: pawn_shop::{Pallet, Event<T>},
+		NexisBasePool: base_pool::{Pallet, Event<T>},
+		NexisStakePool: stake_pool::{Event<T>},
 	}
 );
 
@@ -242,7 +242,7 @@ parameter_types! {
 	pub const PPhaAssetId: u32 = 1;
 }
 
-impl pawnshop::Config for Test {
+impl pawn_shop::Config for Test {
 	type RuntimeEvent = RuntimeEvent;
 	type PPhaAssetId = PPhaAssetId;
 	type PawnShopAccountId = ConstU64<1234>;
@@ -338,7 +338,7 @@ impl pallet_assets::Config for Test {
 	type WeightInfo = ();
 }
 
-impl stakepoolv2::Config for Test {
+impl stake_pool_v2::Config for Test {
 	type RuntimeEvent = RuntimeEvent;
 	type MinContribution = MinContribution;
 	type GracePeriod = WorkingGracePeriod;
@@ -352,11 +352,11 @@ impl vault::Config for Test {
 	type RuntimeEvent = RuntimeEvent;
 }
 
-impl basepool::Config for Test {
+impl base_pool::Config for Test {
 	type RuntimeEvent = RuntimeEvent;
 }
 
-impl stakepool::Config for Test {
+impl stake_pool::Config for Test {
 	type RuntimeEvent = RuntimeEvent;
 	type Currency = Balances;
 }
