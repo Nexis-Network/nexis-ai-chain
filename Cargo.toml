@@ -76,6 +76,7 @@ members = [
 	"crates/nexis-scheduler",
 	"pallets/nexis",
 	"pallets/nexis/mq-runtime-api",
+    "pallets/offchain-rollup",
 	"scripts/debug-cli"
 ]
 
