@@ -602,37 +602,37 @@ pub mod pallet {
 			);
 			let mining_prefix = storage_prefix(b"NexisMining", b"TokenomicParameters");
 			let computation_prefix = storage_prefix(b"NexisComputation", b"TokenomicParameters");
-			Self::move_prefix(mining_prefix.as_slice(), computation_prefix.as_slice(), 1);
+			Self::copy_prefix(mining_prefix.as_slice(), computation_prefix.as_slice(), 1);
 
 			let mining_prefix = storage_prefix(b"NexisMining", b"ScheduledTokenomicUpdate");
 			let computation_prefix =
 				storage_prefix(b"NexisComputation", b"ScheduledTokenomicUpdate");
-			Self::move_prefix(mining_prefix.as_slice(), computation_prefix.as_slice(), 1);
+			Self::copy_prefix(mining_prefix.as_slice(), computation_prefix.as_slice(), 1);
 
 			let mining_prefix = storage_prefix(b"NexisMining", b"OnlineMiners");
 			let computation_prefix = storage_prefix(b"NexisComputation", b"OnlineWorkers");
-			Self::move_prefix(mining_prefix.as_slice(), computation_prefix.as_slice(), 1);
+			Self::copy_prefix(mining_prefix.as_slice(), computation_prefix.as_slice(), 1);
 
 			let mining_prefix = storage_prefix(b"NexisMining", b"ExpectedHeartbeatCount");
 			let computation_prefix = storage_prefix(b"NexisComputation", b"ExpectedHeartbeatCount");
-			Self::move_prefix(mining_prefix.as_slice(), computation_prefix.as_slice(), 1);
+			Self::copy_prefix(mining_prefix.as_slice(), computation_prefix.as_slice(), 1);
 
 			let mining_prefix = storage_prefix(b"NexisMining", b"CoolDownPeriod");
 			let computation_prefix = storage_prefix(b"NexisComputation", b"CoolDownPeriod");
-			Self::move_prefix(mining_prefix.as_slice(), computation_prefix.as_slice(), 1);
+			Self::copy_prefix(mining_prefix.as_slice(), computation_prefix.as_slice(), 1);
 
 			let mining_prefix = storage_prefix(b"NexisMining", b"NextSessionId");
 			let computation_prefix = storage_prefix(b"NexisComputation", b"NextSessionId");
-			Self::move_prefix(mining_prefix.as_slice(), computation_prefix.as_slice(), 1);
+			Self::copy_prefix(mining_prefix.as_slice(), computation_prefix.as_slice(), 1);
 
 			let mining_prefix = storage_prefix(b"NexisMining", b"MiningStartBlock");
 			let computation_prefix = storage_prefix(b"NexisComputation", b"ComputingStartBlock");
-			Self::move_prefix(mining_prefix.as_slice(), computation_prefix.as_slice(), 1);
+			Self::copy_prefix(mining_prefix.as_slice(), computation_prefix.as_slice(), 1);
 
 			let mining_prefix = storage_prefix(b"NexisMining", b"MiningHalvingInterval");
 			let computation_prefix =
 				storage_prefix(b"NexisComputation", b"ComputingHalvingInterval");
-			Self::move_prefix(mining_prefix.as_slice(), computation_prefix.as_slice(), 1);
+			Self::copy_prefix(mining_prefix.as_slice(), computation_prefix.as_slice(), 1);
 			Ok(())
 		}
 		
@@ -695,6 +695,28 @@ pub mod pallet {
 				|key, value| Ok((key.to_vec(), value.to_vec())),
 			);
 			iter = iter.drain();
+			let mut i = 0;
+
+			for (key, value) in iter {
+				let full_key = [to_prefix, &key].concat();
+				unhashed::put_raw(&full_key, &value);
+				i += 1;
+				if i >= max_iterations {
+					return;
+				}
+			}
+		}
+
+		pub fn copy_prefix(from_prefix: &[u8], to_prefix: &[u8], max_iterations: u32) {
+			if from_prefix == to_prefix {
+				return;
+			}
+
+			let mut iter = PrefixIterator::<_>::new(
+				from_prefix.clone().into(),
+				from_prefix.into(),
+				|key, value| Ok((key.to_vec(), value.to_vec())),
+			);
 			let mut i = 0;
 
 			for (key, value) in iter {
