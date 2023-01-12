@@ -21,4 +21,4 @@ nexis-pallets = { path = "../../pallets/nexis" }
 phactory-api = { path = "../../crates/phactory/api", features = ["pruntime-client"] }
 nexis-crypto = { path = "../../crates/nexis-crypto" }
 
-tokio = { version = "1.10.0", features = ["full"] }
+tokio = { version = "1.20.3", features = ["full"] }
