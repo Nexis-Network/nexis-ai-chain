@@ -14,7 +14,7 @@ prost = { version = "0.11.2", default-features = false }
 
 nexis-trie-storage = { path = "../../../crates/nexis-trie-storage", default-features = false, features = ["serde"] }
 nexis-types = { path = "../../../crates/nexis-types", default-features = false, features = ["enable_serde", "sgx"] }
-prpc = { path = "../../../crates/prpc" }
+prpc = { path = "../../../crates/prpc", default-features = false }
 nexis-crypto = { path = "../../../crates/nexis-crypto" }
 nexis-mq = { path = "../../../crates/nexis-mq" }
 chain = { path = "../../../standalone/runtime", default-features = false, package = "nexis-node-runtime" }
@@ -52,6 +52,7 @@ std = [
     "sp-application-crypto/std",
     "frame-system/std",
     "chain/std",
+    "prpc/std",
 ]
 
 sgx = []
