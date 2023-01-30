@@ -20,7 +20,7 @@
     "build:sdk": "scripts/build_sdk.sh"
   },
   "dependencies": {
-    "@nexis/sdk": "file:../sdk",
+    "@nexis/sdk": "file:../frontend/packages/sdk",
     "@nexis/typedefs": "^0.2.32",
     "@polkadot/api": "^9.8.1",
     "@polkadot/api-contract": "^9.8.1",
