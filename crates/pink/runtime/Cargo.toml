@@ -62,6 +62,7 @@ nexis-sanitized-logger = { path = "../../nexis-sanitized-logger" }
 hash-db = "0.15"
 anyhow = "1"
 nexis-git-revision = { path = "../../nexis-git-revision" }
+subxt = { path = "../../../subxt/subxt" }
 
 [dev-dependencies]
 insta = "1.7.2"
