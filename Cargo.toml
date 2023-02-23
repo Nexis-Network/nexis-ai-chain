@@ -51,6 +51,7 @@ members = [
 	"crates/nexis-crypto",
 	"crates/nexis-node-rpc-ext",
 	"crates/nexis-types",
+	"crates/nexis-git-revision",
 	"crates/prpc",
 	"crates/prpc-build",
 	"crates/phactory",

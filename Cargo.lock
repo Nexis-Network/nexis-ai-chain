@@ -7668,6 +7668,7 @@ dependencies = [
  "log",
  "parity-scale-codec",
  "nexis-crypto",
+ "nexis-git-revision",
  "nexis-mq",
  "nexis-node-runtime",
  "nexis-trie-storage",
@@ -7724,6 +7725,10 @@ dependencies = [
  "sp-core",
  "typenum",
 ]
+
+[[package]]
+name = "nexis-git-revision"
+version = "0.1.0"
 
 [[package]]
 name = "nexis-mq"
@@ -8243,6 +8248,7 @@ dependencies = [
  "parity-scale-codec",
  "paste",
  "nexis-crypto",
+ "nexis-git-revision",
  "nexis-sanitized-logger",
  "nexis-serde-more",
  "nexis-trie-storage",

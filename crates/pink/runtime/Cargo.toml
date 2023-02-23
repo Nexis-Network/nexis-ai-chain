@@ -61,6 +61,7 @@ environmental = "1.1.3"
 nexis-sanitized-logger = { path = "../../nexis-sanitized-logger" }
 hash-db = "0.15"
 anyhow = "1"
+nexis-git-revision = { path = "../../nexis-git-revision" }
 
 [dev-dependencies]
 insta = "1.7.2"
