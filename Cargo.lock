@@ -7625,6 +7625,7 @@ dependencies = [
  "nexis-serde-more",
  "nexis-trie-storage",
  "nexis-types",
+ "pink-extension-runtime",
  "pink-runner",
  "prpc",
  "rand 0.8.5",

@@ -33,6 +33,7 @@ nexis-serde-more = { path = "../nexis-serde-more" }
 nexis-crypto = { path = "../nexis-crypto", features = ["getrandom", "stream"] }
 prpc = { path = "../prpc" }
 pink = { path = "../pink/runner", package = "pink-runner" }
+pink-extension-runtime = { path = "../pink/pink-extension-runtime" }
 
 sp-io                = { git = "https://github.com/paritytech/substrate", branch = "polkadot-v0.9.37", features = ["disable_panic_handler", "disable_oom", "disable_allocator"] }
 sp-runtime-interface = { git = "https://github.com/paritytech/substrate", branch = "polkadot-v0.9.37", features = ["disable_target_static_assertions"] }
