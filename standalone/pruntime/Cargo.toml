@@ -39,6 +39,7 @@ phactory-pal = { path = "../../crates/phactory/pal" }
 nexis-allocator = { path = "../../crates/nexis-allocator" }
 nexis-rocket-middleware = { path = "../../crates/nexis-rocket-middleware" }
 nexis-types = { path = "../../crates/nexis-types", features = ["enable_serde", "sgx"] }
+nexis-git-revision = { path = "../../crates/nexis-git-revision" }
 sgx-api-lite = { path = "../../crates/sgx-api-lite" }
 hex_fmt = "0.3.0"
 
