@@ -185,11 +185,11 @@ export async function create({
 
   let gasPrice = new BN(0);
   if (autoDeposit) {
-    const contractInfo = (await api.query.nexisFatContracts.contracts(
+    const contractInfo = (await api.query.nexisPhatContracts.contracts(
       contractId
     )) as Option<Codec>;
     const cluster = (contractInfo.unwrap() as unknown as ContractInfo).cluster;
-    const clusterInfo = (await api.query.nexisFatContracts.clusters(
+    const clusterInfo = (await api.query.nexisPhatContracts.clusters(
       cluster
     )) as Option<Codec>;
     gasPrice = new BN(
@@ -272,7 +272,7 @@ export async function create({
       .toHex();
 
     try {
-      return api.tx.nexisFatContracts.pushContractMessage(
+      return api.tx.nexisPhatContracts.pushContractMessage(
         contractId,
         encodedPayload,
         deposit
