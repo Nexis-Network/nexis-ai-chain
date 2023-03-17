@@ -39,6 +39,7 @@ nexis-rocket-middleware = { path = "../../crates/nexis-rocket-middleware" }
 nexis-types = { path = "../../crates/nexis-types", features = ["enable_serde", "sgx"] }
 sgx-api-lite = { path = "../../crates/sgx-api-lite" }
 tracing = "0.1"
+hex_fmt = "0.3.0"
 
 [patch.crates-io]
 rocket = { version = "0.5.0-rc.2", git = "https://github.com/SergioBenitez/Rocket" }
