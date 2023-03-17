@@ -376,13 +376,16 @@ pub mod messaging {
         NewRandomNumber(RandomNumberEvent),
         TokenomicParametersChanged(TokenomicParameters),
         /// Deprecated after <https://github.com/Nexis-Network/nexis-blockchain/pull/499>
-        RepairV,
+        /// Dropped in Nexis. The index is reserved here for Khala+pruntime-v0 compatibility.
+        _RepairV,
         /// Trigger a set of changes:
         /// - <https://github.com/Nexis-Network/nexis-blockchain/issues/693>
         /// - <https://github.com/Nexis-Network/nexis-blockchain/issues/676>
-        NexisLaunched,
-        /// Fix the payout duration problem in unresponsive state
-        UnrespFix,
+        /// Dropped in Nexis. The index is reserved here for Khala+pruntime-v0 compatibility.
+        _NexisLaunched,
+        /// Fix the payout duration problem in unresponsive state.
+        /// Dropped in Nexis. The index is reserved here for Khala+pruntime-v0 compatibility.
+        _UnrespFix,
     }
 
     impl GatekeeperEvent {
