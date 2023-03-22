@@ -40,3 +40,4 @@ nexis-mq = { path = "../../crates/nexis-mq" }
 phactory-api = { path = "../../crates/phactory/api", features = ["pruntime-client"] }
 
 phaxt = { path = "../../crates/phaxt" }
+async-stream = "0.3.4"
