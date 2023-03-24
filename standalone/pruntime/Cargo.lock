@@ -5001,6 +5001,7 @@ dependencies = [
  "phactory-api",
  "phactory-pal",
  "nexis-allocator",
+ "nexis-git-revision",
  "nexis-rocket-middleware",
  "nexis-sanitized-logger",
  "nexis-types",
