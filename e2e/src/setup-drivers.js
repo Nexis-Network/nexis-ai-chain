@@ -25,7 +25,7 @@ async function deployDriverContract(api, txqueue, system, pair, cert, contract, 
 
     // upload the contract 
     await txqueue.submit(
-        api.tx.nexisFatContracts.clusterUploadResource(clusterId, 'InkCode', contract.wasm),
+        api.tx.nexisPhatContracts.clusterUploadResource(clusterId, 'InkCode', contract.wasm),
         pair);
 
     // Not sure how much time it would take to sync the code into pruntime
@@ -74,7 +74,7 @@ async function deployDriverContract(api, txqueue, system, pair, cert, contract, 
             deposit: BalanceOf<T>,
         ) -> DispatchResult {
         */
-        api.tx.nexisFatContracts.instantiateContract(
+        api.tx.nexisPhatContracts.instantiateContract(
             { WasmCode: contract.metadata.source.hash },
             contract.constructor,
             salt,
@@ -88,13 +88,13 @@ async function deployDriverContract(api, txqueue, system, pair, cert, contract, 
         pair
     );
     const contractIds = deployEvents
-        .filter(ev => ev.event.section == 'nexisFatContracts' && ev.event.method == 'Instantiating')
+        .filter(ev => ev.event.section == 'nexisPhatContracts' && ev.event.method == 'Instantiating')
         .map(ev => ev.event.data[0].toString());
     const numContracts = 1;
     console.assert(contractIds.length == numContracts, 'Incorrect length:', `${contractIds.length} vs ${numContracts}`);
     contract.address = contractIds[0];
     await checkUntilEq(
-        async () => (await api.query.nexisFatContracts.clusterContracts(clusterId))
+        async () => (await api.query.nexisPhatContracts.clusterContracts(clusterId))
             .filter(c => contractIds.includes(c.toString()))
             .length,
         numContracts,
@@ -152,7 +152,7 @@ async function deployDriverContract(api, txqueue, system, pair, cert, contract, 
 async function uploadSystemCode(api, txqueue, pair, wasm) {
     console.log(`Uploading system code`);
     await txqueue.submit(
-        api.tx.sudo.sudo(api.tx.nexisFatContracts.setPinkSystemCode(hex(wasm))),
+        api.tx.sudo.sudo(api.tx.nexisPhatContracts.setPinkSystemCode(hex(wasm))),
         pair
     );
     console.log(`Uploaded system code`);
@@ -296,14 +296,14 @@ async function setupGatekeeper(api, txpool, pair, worker) {
 }
 
 async function deployCluster(api, txqueue, sudoer, owner, worker, treasury, defaultCluster = '0x0000000000000000000000000000000000000000000000000000000000000000') {
-    const clusterInfo = await api.query.nexisFatContracts.clusters(defaultCluster);
+    const clusterInfo = await api.query.nexisPhatContracts.clusters(defaultCluster);
     if (clusterInfo.isSome) {
         return { clusterId: defaultCluster, systemContract: clusterInfo.unwrap().systemContract.toHex() };
     }
     console.log('Cluster: creating');
     // crete contract cluster and wait for the setup
     const { events } = await txqueue.submit(
-        api.tx.sudo.sudo(api.tx.nexisFatContracts.addCluster(
+        api.tx.sudo.sudo(api.tx.nexisPhatContracts.addCluster(
             owner,
             'Public',
             [worker],
@@ -312,7 +312,7 @@ async function deployCluster(api, txqueue, sudoer, owner, worker, treasury, defa
         sudoer
     );
     const ev = events[1].event;
-    console.assert(ev.section == 'nexisFatContracts' && ev.method == 'ClusterCreated');
+    console.assert(ev.section == 'nexisPhatContracts' && ev.method == 'ClusterCreated');
     const clusterId = ev.data[0].toString();
     const systemContract = ev.data[1].toString();
     console.log('Cluster: created', clusterId)
@@ -394,7 +394,7 @@ async function main() {
 
     // Transfer some tokens to the cluster for alice
     await txqueue.submit(
-        api.tx.nexisFatContracts.transferToCluster(CENTS * 100, clusterId, alice.address),
+        api.tx.nexisPhatContracts.transferToCluster(CENTS * 100, clusterId, alice.address),
         alice,
     );
 
@@ -404,7 +404,7 @@ async function main() {
     // Stake some tokens to the system contract
     const stakedCents = 42;
     await txqueue.submit(
-        api.tx.nexisFatTokenomic.adjustStake(systemContract, CENTS * stakedCents),
+        api.tx.nexisPhatTokenomic.adjustStake(systemContract, CENTS * stakedCents),
         alice
     );
     // Contract weight should be affected
@@ -418,11 +418,11 @@ async function main() {
     );
 
     // Total stakes to the contract should be changed
-    const total = await api.query.nexisFatTokenomic.contractTotalStakes(systemContract);
+    const total = await api.query.nexisPhatTokenomic.contractTotalStakes(systemContract);
     console.assert(total.eq(CENTS * stakedCents));
 
     // Stakes of the user
-    const stakesOfAlice = await api.query.nexisFatTokenomic.contractUserStakes.entries(alice.address);
+    const stakesOfAlice = await api.query.nexisPhatTokenomic.contractUserStakes.entries(alice.address);
     console.log('Stakes of alice:');
     stakesOfAlice.forEach(([key, stake]) => {
         console.log('contract:', key.args[1].toHex());
@@ -451,7 +451,7 @@ async function main() {
 
     // Upload the logger's sidevm wasm code
     await txqueue.submit(
-        api.tx.nexisFatContracts.clusterUploadResource(clusterId, 'SidevmCode', hex(logServerSidevmWasm)),
+        api.tx.nexisPhatContracts.clusterUploadResource(clusterId, 'SidevmCode', hex(logServerSidevmWasm)),
         alice);
 
     // Deploy the logger contract
