@@ -240,7 +240,7 @@ export class PinkContractPromise {
       const gasFee = new BN(gas.refTime).mul(this.phatRegistry.gasPrice);
       deposit = new BN(value).add(gasFee).add(new BN(storageDepositLimit || 0));
 
-      return api.tx.nexisFatContracts.pushContractMessage(
+      return api.tx.nexisPhatContracts.pushContractMessage(
         dest,
         encodedPayload,
         deposit
