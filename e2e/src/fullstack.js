@@ -773,15 +773,15 @@ describe('A full stack', function () {
         it('can add worker to cluster', async function () {
             const info = await pruntime[4].getInfo();
             const { events } = await assert.txAccepted(
-                api.tx.nexisFatContracts.addWorkerToCluster(hex(info.system?.publicKey), hex(clusterId)),
+                api.tx.nexisPhatContracts.addWorkerToCluster(hex(info.system?.publicKey), hex(clusterId)),
                 alice,
             );
             assertEvents(events, [
                 ['balances', 'Withdraw'],
-                ['nexisFatContracts', 'WorkerAddedToCluster']
+                ['nexisPhatContracts', 'WorkerAddedToCluster']
             ]);
             assert.isTrue(await checkUntil(async () => {
-                const workerCluster = await api.query.nexisFatContracts.workerCluster(hex(info.system?.publicKey));
+                const workerCluster = await api.query.nexisPhatContracts.workerCluster(hex(info.system?.publicKey));
                 return workerCluster.eq(clusterId);
             }, 4 * 6000), 'cluster not deployed');
             pherry[4].kill();
