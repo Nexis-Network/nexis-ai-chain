@@ -34,3 +34,4 @@ chrono = "0.4.24"
 hex = { version = "*" }
 
 nexis-types = { path = "../../crates/nexis-types" }
+rand = "0.8.5"
