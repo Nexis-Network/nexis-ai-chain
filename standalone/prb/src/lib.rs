@@ -13,3 +13,17 @@ pub mod tx;
 pub mod utils;
 pub mod wm;
 pub mod worker;
+
+#[subxt::subxt(
+    runtime_metadata_url = "wss://khala.api.onfinality.io:443/public-ws",
+    substitute_type(
+        type = "nexis_mq::types::SignedMessage",
+        with = "::nexis_types::messaging::SignedMessage"
+    ),
+    substitute_type(type = "sp_core::sr25519::Public", with = "::sp_core::sr25519::Public"),
+    substitute_type(
+        type = "nexis_pallets::compute::computation::pallet::SessionInfo",
+        with = "::nexis_pallets::compute::computation::pallet::SessionInfo"
+    )
+)]
+pub mod khala {}
