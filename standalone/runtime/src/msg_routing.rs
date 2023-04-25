@@ -32,6 +32,7 @@ impl pallet_mq::QueueNotifyConfig for MessageRouteConfig {
         route_handlers! {
             NexisRegistry::on_message_received,
             NexisRegistry::on_gk_message_received,
+            NexisRegistry::on_gk_launch_message_received,
             NexisComputation::on_gk_message_received,
             NexisComputation::on_working_message_received,
             NexisPhatContracts::on_worker_cluster_message_received,
