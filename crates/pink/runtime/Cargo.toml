@@ -59,7 +59,6 @@ nexis-sanitized-logger = { path = "../../nexis-sanitized-logger" }
 hash-db = "0.16.0"
 anyhow = "1"
 nexis-git-revision = { path = "../../nexis-git-revision" }
-subxt = { path = "../../../subxt/subxt" }
 nexis-wasm-checker = { path = "../../nexis-wasm-checker" }
 
 [dev-dependencies]
