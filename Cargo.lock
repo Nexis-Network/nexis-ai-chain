@@ -8894,6 +8894,7 @@ dependencies = [
  "parity-scale-codec",
  "paste",
  "phactory-api",
+ "nexis-git-revision",
  "nexis-pallets",
  "nexis-types",
  "phaxt",
