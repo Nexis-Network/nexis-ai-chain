@@ -87,6 +87,7 @@ members = [
 	"crates/rustfmt-snippet",
 	"crates/reqwest-env-proxy",
 	"crates/nexis-scheduler",
+	"crates/this-crate",
 	"pallets/nexis",
 	"pallets/nexis/mq-runtime-api",
 	"pallets/offchain-rollup",
