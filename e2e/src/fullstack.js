@@ -548,7 +548,7 @@ describe('A full stack', function () {
             }, 4 * 6000), 'system contract instantiation failed');
             // ContractSystem = await createContractApi(api, pruntime[0].uri, systemContract, systemMetadata);
             const systemContractId = systemContract
-            registry = await Nexis.OnChainRegistry.create(api, { clusterId, pruntimeURL: pruntime[0].uri, systemContractId, workerId: runtime0.system.publicKey })
+            registry = await Nexis.OnChainRegistry.create(api, { clusterId, pruntimeURL: pruntime[0].uri, systemContractId, workerId: runtime0.system.publicKey, skipCheck: true })
             registry.clusterInfo = { ...clusterInfo.toJSON(), gasPrice: new BN(1) }
             const contractKey = await registry.getContractKeyOrFail(systemContractId)
             ContractSystem = new Nexis.PinkContractPromise(api, registry, systemMetadata, systemContractId, contractKey)
