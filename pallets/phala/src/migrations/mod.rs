@@ -66,7 +66,7 @@ fn get_versions<T: NexisPallets>() -> Versions {
 }
 
 #[allow(dead_code)]
-fn unified_versions<T: NexisPallets>(version: u16) -> Versions {
+fn unified_versions(version: u16) -> Versions {
 	(
 		StorageVersion::new(version),
 		StorageVersion::new(version),
