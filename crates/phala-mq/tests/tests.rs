@@ -1,5 +1,5 @@
-use nexis_mq::MessageOrigin;
 use nexis_mq::traits::MessageChannel;
+use nexis_mq::MessageOrigin;
 
 #[cfg(feature = "queue")]
 #[test]

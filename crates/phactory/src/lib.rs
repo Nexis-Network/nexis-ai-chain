@@ -48,7 +48,7 @@ use nexis_crypto::{
     ecdh::EcdhKey,
     sr25519::{Persistence, Sr25519SecretKey, KDF, SEED_BYTES},
 };
-use nexis_mq::{BindTopic, ChannelState, MessageDispatcher, MessageSendQueue, MessageOrigin};
+use nexis_mq::{BindTopic, ChannelState, MessageDispatcher, MessageOrigin, MessageSendQueue};
 use nexis_scheduler::RequestScheduler;
 use nexis_serde_more as more;
 use std::time::Instant;
