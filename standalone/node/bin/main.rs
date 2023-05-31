@@ -21,5 +21,5 @@
 #![warn(missing_docs)]
 
 fn main() -> sc_cli::Result<()> {
-	nexis_node::run()
+    nexis_node::run()
 }
