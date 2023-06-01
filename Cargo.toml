@@ -47,6 +47,7 @@ members = [
 	"standalone/headers-cache",
 	"standalone/justification-validate",
 	"standalone/sfq-test",
+	"standalone/phat-poller",
 	"crates/nexis-trie-storage",
 	"crates/nexis-mq",
 	"crates/nexis-crypto",
