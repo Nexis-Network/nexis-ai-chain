@@ -64,6 +64,7 @@ members = [
 	"crates/nexis-allocator",
 	"crates/nexis-sanitized-logger",
 	"crates/nexis-wasm-checker",
+	"crates/nexis-clap-parsers",
 	"crates/wasmer-tunables",
 	"crates/nexis-rocket-middleware",
 	"crates/pink/runner",
