@@ -8,6 +8,7 @@ phaxt = { path = "../../crates/phaxt" }
 phactory-api = { path = "../../crates/phactory/api", features = ["pruntime-client"] }
 nexis-crypto = { path = "../../crates/nexis-crypto" }
 nexis-types = { path = "../../crates/nexis-types" }
+nexis-clap-parsers = { path = "../../crates/nexis-clap-parsers" }
 
 sp-runtime = { git = "https://github.com/paritytech/substrate", branch = "polkadot-v0.9.42" }
 sp-core = { git = "https://github.com/paritytech/substrate", branch = "polkadot-v0.9.42" }

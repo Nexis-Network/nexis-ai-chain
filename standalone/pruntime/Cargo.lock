@@ -4524,6 +4524,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "nexis-clap-parsers"
+version = "0.1.0"
+
+[[package]]
 name = "nexis-crypto"
 version = "0.1.0"
 dependencies = [
@@ -5204,6 +5208,7 @@ dependencies = [
  "phactory-api",
  "phactory-pal",
  "nexis-allocator",
+ "nexis-clap-parsers",
  "nexis-git-revision",
  "nexis-rocket-middleware",
  "nexis-sanitized-logger",
