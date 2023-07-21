@@ -2459,6 +2459,7 @@ dependencies = [
  "nexis-crypto",
  "nexis-pallets",
  "nexis-types",
+ "pink",
  "sc-consensus-grandpa",
  "sp-core",
  "sp-runtime",
