@@ -51,14 +51,11 @@ function humanToTyped(api, data) {
 }
 
 function createUpdateCall(api, data) {
-    return api.tx.nexisMining.updateTokenomic(data)
+    return api.tx.nexisComputation.updateTokenomic(data)
 }
 
-async function readFromChain(api, hash) {
-    const params = await (hash
-        ? api.query.nexisMining.tokenomicParameters.at(hash)
-        : api.query.nexisMining.tokenomicParameters()
-    );
+async function readFromChain(api) {
+    const params = await api.query.nexisComputation.tokenomicParameters();
     return toHuman(params.unwrap());
 }
 
