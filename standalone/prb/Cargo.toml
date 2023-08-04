@@ -32,7 +32,7 @@ jsonrpsee = { version = "0.16", features = ["full"] }
 paste = "1.0.12"
 axum = { version = "0.6.17", features = ["macros"] }
 chrono = "0.4.24"
-hex = { version = "*" }
+hex = "0.4.3"
 nexis-types = { path = "../../crates/nexis-types" }
 nexis-git-revision = { path = "../../crates/nexis-git-revision" }
 rand = "0.8.5"
