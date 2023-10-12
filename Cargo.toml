@@ -89,6 +89,7 @@ members = [
 	"crates/reqwest-env-proxy",
 	"crates/nexis-scheduler",
 	"crates/this-crate",
+	"crates/sgx-attestation",
 	"pallets/nexis",
 	"pallets/nexis/mq-runtime-api",
 	"pallets/offchain-rollup",
