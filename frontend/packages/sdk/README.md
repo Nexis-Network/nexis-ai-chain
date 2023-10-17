@@ -19,7 +19,7 @@ import { ApiPromise, WsProvider, Keyring } from '@polkadot/api'
 import { options, OnChainRegistry, signCertificate, PinkContractPromise } from '@nexis/sdk'
 
 const RPC_MAINNET_URL = 'wss://api.nexis.network/ws'
-const RPC_TESTNET_URL = 'wss://poc5.nexis.network/ws'
+const RPC_TESTNET_URL = 'wss://poc6.nexis.network/ws'
 
 async function main() {
   const api = await ApiPromise.create(
