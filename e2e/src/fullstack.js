@@ -526,10 +526,6 @@ describe('A full stack', function () {
         it('can upload system code', async function () {
             const systemCode = systemMetadata.source.wasm;
             await assert.txAccepted(
-                api.tx.sudo.sudo(api.tx.nexisPhatContracts.setPinkRuntimeVersion([1, 2])),
-                alice,
-            );
-            await assert.txAccepted(
                 api.tx.sudo.sudo(api.tx.nexisPhatContracts.setPinkSystemCode(systemCode)),
                 alice,
             );
