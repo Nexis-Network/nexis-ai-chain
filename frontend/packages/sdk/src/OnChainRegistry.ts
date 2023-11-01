@@ -177,7 +177,7 @@ export class OnChainRegistry {
       }
       _clusterId = clusters[0][0] as string
     }
-    const result = await this.api.query.nexisPhatContracts.clusterWorkers(clusterId)
+    const result = await this.api.query.nexisPhatContracts.clusterWorkers(_clusterId)
     const workerIds = result.toJSON() as string[]
     const infos = await this.api.query.nexisRegistry.endpoints.multi(workerIds)
     return infos.map((info, idx) => {
