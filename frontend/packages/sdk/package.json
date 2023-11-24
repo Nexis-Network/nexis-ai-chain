@@ -1,6 +1,6 @@
 {
   "name": "@nexis/sdk",
-  "version": "0.6.0-nightly-20231122",
+  "version": "0.6.0-nightly-20231125",
   "description": "Nexis Phat Contract JS SDK",
   "license": "Apache-2.0",
   "author": [
