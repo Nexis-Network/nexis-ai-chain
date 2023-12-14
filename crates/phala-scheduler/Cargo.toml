@@ -1,4 +1,7 @@
 [package]
+description = "The task scheduler for Nexis pruntime"
+license = "Apache-2.0"
+homepage = "https://github.com/Nexis-Network/nexis-blockchain"
 name = "nexis-scheduler"
 version = "0.1.0"
 edition = "2021"
