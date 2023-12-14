@@ -90,6 +90,7 @@ members = [
 	"crates/nexis-scheduler",
 	"crates/this-crate",
 	"crates/sgx-attestation",
+	"crates/type-info-stringify",
 	"pallets/nexis",
 	"pallets/nexis/mq-runtime-api",
 	"pallets/offchain-rollup",
