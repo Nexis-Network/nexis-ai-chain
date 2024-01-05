@@ -5,10 +5,10 @@ import { privateKeyToAccount } from 'viem/accounts'
 import { mainnet } from 'viem/chains'
 import { describe, expect, it } from 'vitest'
 import {
-  evmPublicKeyToSubstratePubkey,
+  evmPublicKeyToSubstrateRawAddressU8a,
   recoverEvmPubkey,
-  substrateAddressToEvmAddress,
-} from '../../src/pruntime/eip712'
+  substrateRawAddressToEvmAddress,
+} from '../../src/utils/addressConverter'
 
 describe('eip712', () => {
   it('can satisfy formula `origin = keccak256(pubkey)[12..] + b"@evm_address"`', () => {
@@ -22,7 +22,7 @@ describe('eip712', () => {
     const raw = new Uint8Array([...h20, ...suffix])
 
     expect(raw).toEqual(hexToU8a('77bb3d64ea13e4f0beafdd5d92508d4643bb09cb4065766d5f61646472657373'))
-    const result = evmPublicKeyToSubstratePubkey(hex)
+    const result = evmPublicKeyToSubstrateRawAddressU8a(hex)
     expect(raw).toEqual(result)
 
     expect(encodeAddress(raw)).toEqual('5EmhBEe8vsSfqYseKctWsaQqNKCF9FFao6Mqa9hNfcdF25oE')
@@ -30,7 +30,7 @@ describe('eip712', () => {
 
   it('can convert compressed pubkey into substrate address', () => {
     const hex = '027cf2fa7bfe66adad4149481ff86794ce7e1ab2f7ed615ad3918f91581d2c00f1'
-    const result = evmPublicKeyToSubstratePubkey(hex)
+    const result = evmPublicKeyToSubstrateRawAddressU8a(hex)
     expect('5DT96geTS2iLpkH8fAhYAAphNpxddKCV36s5ShVFavf1xQiF').toEqual(encodeAddress(result))
   })
 
@@ -38,7 +38,7 @@ describe('eip712', () => {
     const evmAddress = '0x77bb3d64ea13e4f0beafdd5d92508d4643bb09cb'
     const substrateAddress = '5EmhBEe8vsSfqYseKctWsaQqNKCF9FFao6Mqa9hNfcdF25oE'
 
-    const result = substrateAddressToEvmAddress(substrateAddress)
+    const result = substrateRawAddressToEvmAddress(substrateAddress)
     expect(evmAddress).toEqual(result)
   })
 
