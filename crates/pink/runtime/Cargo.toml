@@ -36,7 +36,7 @@ scale-info = { version = "2.10.0", default-features = false, features = [
 
 nexis-types = { path = "../../nexis-types" }
 nexis-crypto = { path = "../../nexis-crypto" }
-pink-extension = { path = "../pink-extension" }
+pink = { path = "../pink" }
 pink-extension-runtime = { path = "../pink-extension-runtime" }
 pink-capi = { path = "../capi" }
 nexis-sanitized-logger = { path = "../../nexis-sanitized-logger" }
