@@ -27,7 +27,7 @@ nexis-serde-more = { path = "../nexis-serde-more" }
 
 nexis-crypto = { path = "../nexis-crypto", features = ["getrandom", "stream"] }
 prpc = { path = "../prpc" }
-pink = { path = "../pink/loader", package = "pink-loader" }
+pink-loader = { path = "../pink/loader" }
 pink-extension-runtime = { path = "../pink/pink-extension-runtime" }
 pink-extension = { path = "../pink/pink-extension" }
 
