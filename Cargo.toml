@@ -66,7 +66,7 @@ members = [
 	"crates/nexis-clap-parsers",
 	"crates/nexis-wasmer-tunables",
 	"crates/nexis-rocket-middleware",
-	"crates/pink/runner",
+	"crates/pink/loader",
 	"crates/pink/runtime",
 	"crates/pink/capi",
 	"crates/pink/macro",
