@@ -8,11 +8,11 @@ import { WorkerAgreementKey } from '../pruntime/WorkerAgreementKey'
 import type { AbiLike, AnyProvider } from '../types'
 import { toAbi } from '../utils/abi/toAbi'
 
-export type SendPinkQueryParameters = {
+export type SendPinkQueryParameters<TArgs = any[]> = {
   address: string
   abi: AbiLike
   functionName: string
-  args?: any[]
+  args?: TArgs
   provider: AnyProvider
 }
 
