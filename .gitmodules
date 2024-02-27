@@ -1,6 +1,3 @@
-[submodule "crates/phactory/api/proto"]
-	path = crates/phactory/api/proto
-	url = https://github.com/Nexis-Network/prpc-protos.git
 [submodule "subxt"]
 	path = subxt
 	url = https://github.com/Nexis-Network/substrate-subxt.git
