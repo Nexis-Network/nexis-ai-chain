@@ -40,6 +40,7 @@ nexis-types = { path = "../../crates/nexis-types", features = ["enable_serde", "
 nexis-git-revision = { path = "../../crates/nexis-git-revision" }
 nexis-clap-parsers = { path = "../../crates/nexis-clap-parsers" }
 sgx-api-lite = { path = "../../crates/sgx-api-lite" }
+sgx-attestation = { path = "../../crates/sgx-attestation" }
 sidevm-host-runtime = { path = "../../crates/sidevm/host-runtime" }
 tracing = "0.1"
 hex_fmt = "0.3.0"
