@@ -52,5 +52,3 @@ pub struct InitArgs {
     /// The timeout of a single contract query.
     pub query_timeout: u64,
 }
-
-pub use nexis_git_revision::git_revision;

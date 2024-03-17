@@ -5969,7 +5969,6 @@ dependencies = [
  "log",
  "parity-scale-codec",
  "nexis-crypto",
- "nexis-git-revision",
  "nexis-node-runtime",
  "nexis-trie-storage",
  "nexis-types",
