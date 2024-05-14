@@ -1,6 +1,6 @@
 # Nexis Blockchain
 
-![Rust](https://github.com/Nexis-Network/nexis-blockchain/workflows/Build/badge.svg)
+![Build](https://github.com/Nexis-Network/nexis-blockchain/actions/workflows/build.yml/badge.svg)
 
 Nexis Network is the offchain computing protocol, powering the decentralized execution layer for AI agents.
 
