@@ -19,6 +19,29 @@
   dependencies:
     lodash "^4.17.21"
 
+"@nexis/sdk@file:../frontend/packages/sdk":
+  version "0.6.0-beta.16"
+  dependencies:
+    "@polkadot/api" "~10.11.1"
+    "@polkadot/api-contract" "~10.11.1"
+    "@polkadot/extension-inject" "~0.46.6"
+    "@polkadot/keyring" "~12.6.1"
+    "@polkadot/networks" "~12.6.1"
+    "@polkadot/types" "~10.11.1"
+    "@polkadot/types-augment" "~10.11.1"
+    "@polkadot/types-codec" "~10.11.1"
+    "@polkadot/ui-keyring" "~3.6.4"
+    "@polkadot/ui-settings" "~3.6.4"
+    "@polkadot/util" "~12.6.1"
+    "@polkadot/util-crypto" "~12.6.1"
+    browserify-cipher "^1.0.1"
+    cross-fetch "^4.0.0"
+    protobufjs "^7.2.4"
+    ramda "^0.29.1"
+    randombytes "^2.1.0"
+    rxjs "^7.8.1"
+    viem "^1.5.0"
+
 "@noble/curves@1.2.0", "@noble/curves@~1.2.0":
   version "1.2.0"
   resolved "https://registry.yarnpkg.com/@noble/curves/-/curves-1.2.0.tgz#92d7e12e4e49b23105a2555c6984d41733d65c35"
@@ -42,29 +65,6 @@
   version "1.8.0"
   resolved "https://registry.yarnpkg.com/@noble/hashes/-/hashes-1.8.0.tgz#cee43d801fcef9644b11b8194857695acd5f815a"
   integrity sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==
-
-"@nexis/sdk@file:../frontend/packages/sdk":
-  version "0.6.0-beta.16"
-  dependencies:
-    "@polkadot/api" "~10.11.1"
-    "@polkadot/api-contract" "~10.11.1"
-    "@polkadot/extension-inject" "~0.46.6"
-    "@polkadot/keyring" "~12.6.1"
-    "@polkadot/networks" "~12.6.1"
-    "@polkadot/types" "~10.11.1"
-    "@polkadot/types-augment" "~10.11.1"
-    "@polkadot/types-codec" "~10.11.1"
-    "@polkadot/ui-keyring" "~3.6.4"
-    "@polkadot/ui-settings" "~3.6.4"
-    "@polkadot/util" "~12.6.1"
-    "@polkadot/util-crypto" "~12.6.1"
-    browserify-cipher "^1.0.1"
-    cross-fetch "^4.0.0"
-    protobufjs "^7.2.4"
-    ramda "^0.29.1"
-    randombytes "^2.1.0"
-    rxjs "^7.8.1"
-    viem "^1.5.0"
 
 "@polkadot-api/client@0.0.1-12c4b0432a814086c3c1a3b8052b31c72c2c9ad3.1.0":
   version "0.0.1-12c4b0432a814086c3c1a3b8052b31c72c2c9ad3.1.0"
@@ -2006,9 +2006,9 @@ pathval@^1.1.1:
   integrity sha512-Dp6zGqpTdETdR63lehJYPeIOqpiNBNtc7BpWSLrOje7UaIsE5aY92r/AunQA7rsXvet3lrJ3JnZX29UPTKXyKQ==
 
 picomatch@^2.0.4, picomatch@^2.2.1:
-  version "2.3.1"
-  resolved "https://registry.npmjs.org/picomatch/-/picomatch-2.3.1.tgz"
-  integrity sha512-JU3teHTNjmE2VCGFzuY8EXzCDVwEqB2a8fsIvwaStHhAWJEeVd1o1QD80CU6+ZdEXXSLbSsuLwJjkCBWqRQUVA==
+  version "2.3.2"
+  resolved "https://registry.yarnpkg.com/picomatch/-/picomatch-2.3.2.tgz#5a942915e26b372dc0f0e6753149a16e6b1c5601"
+  integrity sha512-V7+vQEJ06Z+c5tSye8S+nHUfI51xoXIXjHQ99cQtKUkQqqO1kO/KCJUfZXuB47h/YBlDhah2H3hdUGXn8ie0oA==
 
 portfinder@^1.0.28:
   version "1.0.32"
