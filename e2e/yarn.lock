@@ -19,6 +19,29 @@
   dependencies:
     lodash "^4.17.21"
 
+"@nexis/sdk@file:../frontend/packages/sdk":
+  version "0.6.0-beta.16"
+  dependencies:
+    "@polkadot/api" "~10.11.1"
+    "@polkadot/api-contract" "~10.11.1"
+    "@polkadot/extension-inject" "~0.46.6"
+    "@polkadot/keyring" "~12.6.1"
+    "@polkadot/networks" "~12.6.1"
+    "@polkadot/types" "~10.11.1"
+    "@polkadot/types-augment" "~10.11.1"
+    "@polkadot/types-codec" "~10.11.1"
+    "@polkadot/ui-keyring" "~3.6.4"
+    "@polkadot/ui-settings" "~3.6.4"
+    "@polkadot/util" "~12.6.1"
+    "@polkadot/util-crypto" "~12.6.1"
+    browserify-cipher "^1.0.1"
+    cross-fetch "^4.0.0"
+    protobufjs "^7.2.4"
+    ramda "^0.29.1"
+    randombytes "^2.1.0"
+    rxjs "^7.8.1"
+    viem "^1.5.0"
+
 "@noble/curves@1.2.0", "@noble/curves@~1.2.0":
   version "1.2.0"
   resolved "https://registry.yarnpkg.com/@noble/curves/-/curves-1.2.0.tgz#92d7e12e4e49b23105a2555c6984d41733d65c35"
@@ -42,29 +65,6 @@
   version "1.8.0"
   resolved "https://registry.yarnpkg.com/@noble/hashes/-/hashes-1.8.0.tgz#cee43d801fcef9644b11b8194857695acd5f815a"
   integrity sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==
-
-"@nexis/sdk@file:../frontend/packages/sdk":
-  version "0.6.0-beta.16"
-  dependencies:
-    "@polkadot/api" "~10.11.1"
-    "@polkadot/api-contract" "~10.11.1"
-    "@polkadot/extension-inject" "~0.46.6"
-    "@polkadot/keyring" "~12.6.1"
-    "@polkadot/networks" "~12.6.1"
-    "@polkadot/types" "~10.11.1"
-    "@polkadot/types-augment" "~10.11.1"
-    "@polkadot/types-codec" "~10.11.1"
-    "@polkadot/ui-keyring" "~3.6.4"
-    "@polkadot/ui-settings" "~3.6.4"
-    "@polkadot/util" "~12.6.1"
-    "@polkadot/util-crypto" "~12.6.1"
-    browserify-cipher "^1.0.1"
-    cross-fetch "^4.0.0"
-    protobufjs "^7.2.4"
-    ramda "^0.29.1"
-    randombytes "^2.1.0"
-    rxjs "^7.8.1"
-    viem "^1.5.0"
 
 "@polkadot-api/client@0.0.1-12c4b0432a814086c3c1a3b8052b31c72c2c9ad3.1.0":
   version "0.0.1-12c4b0432a814086c3c1a3b8052b31c72c2c9ad3.1.0"
@@ -1741,9 +1741,9 @@ locate-path@^6.0.0:
     p-locate "^5.0.0"
 
 lodash@^4.17.14, lodash@^4.17.15, lodash@^4.17.21:
-  version "4.17.21"
-  resolved "https://registry.yarnpkg.com/lodash/-/lodash-4.17.21.tgz#679591c564c3bffaae8454cf0b3df370c3d6911c"
-  integrity sha512-v2kDEe57lecTulaDIuNTPy3Ry4gLGJ6Z1O3vE1krgXZNrsQ+LFTGHVxVjcXPs17LhbZVGedAJv8XZ1tvj5FvSg==
+  version "4.18.1"
+  resolved "https://registry.yarnpkg.com/lodash/-/lodash-4.18.1.tgz#ff2b66c1f6326d59513de2407bf881439812771c"
+  integrity sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==
 
 log-symbols@4.1.0:
   version "4.1.0"
